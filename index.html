@@ -1055,6 +1055,7 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
     <p class="muted">Promedios por asignatura, criterios de promoción Mineduc, riesgo de repitencia, asistencia y cartas de compromiso. Solo el profesor la modifica; abajo puedes dar acceso de <b>solo lectura</b> a otras personas registradas.</p>
     <details class="sc-box" id="plAcc"></details>
     <div class="sc-box" id="plShare"></div>
+    <div class="sc-box" id="plSige"><h2>📥 Cargar desde el SIGE</h2><p class="note">Elige uno o varios PDF «Lista de Curso» descargados del SIGE. Se cargan solos los <b>nombres y apellidos, RUT, curso y profesor(a) jefe</b> en la pestaña del nivel que corresponde (1° a 8° básico), en el orden del número de lista. Si el estudiante ya estaba (mismo RUT), solo se actualizan sus datos y <b>se conservan sus notas y asistencia</b>. Los estudiantes retirados no se incluyen.</p><label class="btn">📄 Elegir PDF del SIGE<input type="file" id="plSigeIn" accept=".pdf,application/pdf" multiple hidden></label><div class="note" id="plSigeMsg"></div></div>
     <div id="plHost"></div>
   </div>
   <div id="sub-asg" class="panel hidden">
@@ -18784,6 +18785,30 @@ async function plOpenViewer(host){if(!host)return;host.innerHTML='<p class="mute
   host.innerHTML=`<div class="sc-box" style="max-width:520px"><h2>🔐 Clave de lectura</h2><p class="note">Escribe la clave de lectura que te entregó el profesor. Se pide una sola vez en este computador.</p><input id="plKeyIn" type="password" autocomplete="off" style="width:100%;font-family:monospace" placeholder="clave"><div class="actions"><button class="btn" type="button" id="plKeyGo">🔓 Ver planilla</button></div><div class="note" id="plKeyErr"></div></div>`;
   const go=async()=>{const v=document.getElementById('plKeyIn').value.trim();if(!v)return;document.getElementById('plKeyErr').textContent='Comprobando…';if(!(await tryOpen(v))){const e=document.getElementById('plKeyErr');if(e)e.innerHTML='<span class="sc-bad">❌ La clave no es correcta.</span>';}};
   document.getElementById('plKeyGo').onclick=go;document.getElementById('plKeyIn').onkeydown=e=>{if(e.key==='Enter')go();};}
+// ---------- 📥 cargar nombres, RUT, curso y profesor jefe desde la «Lista de Curso» del SIGE (PDF) ----------
+function plSigeCourse(c){const m=/(\d{1,2})\s*°?\s*(b[aá]sic[oa]|medi[oa])\s*([A-Z])?\s*$/i.exec(String(c||'').trim());if(!m)return null;const g=+m[1],medio=/^medi/i.test(m[2]);return {g,medio,letter:(m[3]||'').toUpperCase(),short:g+'°'+(medio?'M':'')+(m[3]||'').toUpperCase()};}
+function plRutKey(x){return String(x||'').replace(/[^0-9kK]/g,'').toUpperCase().replace(/^0+/,'');}
+function plNameKey(x){return String(x||'').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Z ]/g,' ').replace(/\s+/g,' ').trim();}
+async function plImportSige(files){const out=[];let lastCid=null;
+  for(const f of files){try{const L=await stuParseSigePdf(f),C=plSigeCourse(L.course);
+      if(!C)throw new Error(`no se reconoció el curso «${L.course}»`);if(C.medio||C.g<1||C.g>8)throw new Error(`«${L.course}»: la planilla es de 1° a 8° básico`);
+      const cid=C.g+'_basico',KD='liceo_edison_planilla_v3_'+cid,KM='liceo_edison_meta_v3_'+cid;
+      let rows=[];try{rows=JSON.parse(localStorage.getItem(KD)||'[]')||[];}catch(e){rows=[];}while(rows.length<45)rows.push({name:'',rut:'',curso:'',att:'',grades:{}});
+      let meta={};try{meta=JSON.parse(localStorage.getItem(KM)||'{}')||{};}catch(e){meta={};}
+      const used=rows.filter(r=>r.name||r.rut).length;
+      if(used&&meta.curso&&plSigeCourse(meta.curso)&&plSigeCourse(meta.curso).short!==C.short&&!confirm(`La pestaña «${C.g}° básico» ya tiene ${used} estudiante(s) de «${meta.curso}».\n¿Agregar ahí los de «${L.course}»? (La planilla tiene una sola pestaña por nivel.)`)){out.push(`⏭ ${esc(L.course)}: no se cargó.`);continue;}
+      const act=L.rows.filter(r=>!/^RET/i.test(r.obs)).sort((a,b)=>a.nl-b.nl),nRet=L.rows.length-act.length;
+      const has=r=>!!(r.name||r.rut||r.att||Object.values(r.grades||{}).some(g=>g&&(g.s1||g.s2)));let add=0,upd=0,full=0;
+      act.forEach(s=>{let i=rows.findIndex(r=>r.rut&&plRutKey(r.rut)===plRutKey(s.run));if(i<0)i=rows.findIndex(r=>!r.rut&&r.name&&plNameKey(r.name)===plNameKey(s.full));
+        if(i>=0)upd++;else{i=rows.findIndex(r=>!has(r));if(i<0){full++;return;}add++;}
+        Object.assign(rows[i],{name:s.full,rut:s.run,curso:C.short});});
+      localStorage.setItem(KD,JSON.stringify(rows.slice(0,45)));
+      if(L.jefe){const sp=stuSplit(L.jefe);meta.profesor=acTitle((sp.nom+' '+sp.ap).trim())||meta.profesor;}meta.curso=C.g+'° básico'+(C.letter?' '+C.letter:'');meta.anio=meta.anio||String(new Date().getFullYear());localStorage.setItem(KM,JSON.stringify(meta));
+      lastCid=cid;out.push(`✅ ${esc(L.course)} → pestaña «${C.g}° básico»: ${add} nuevos, ${upd} actualizados${nRet?`, ${nRet} retirado(s) no incluidos`:''}${full?` · ⚠️ ${full} no cupieron (máximo 45)`:''}${L.jefe?` · Profesor(a) jefe: ${esc(meta.profesor)}`:''}.`);}
+    catch(e){console.error(e);out.push(`❌ ${esc(f.name)}: ${esc(e.message||String(e))}`);}}
+  const m=document.getElementById('plSigeMsg');if(m)m.innerHTML=out.join('<br>')+(lastCid?'<br>Las notas y la asistencia que ya tenías se conservan.':'');
+  if(lastCid){const host=document.getElementById('plHost');if(host){host.innerHTML='';plMount(host);const fr=host.querySelector('iframe.pl-frame');if(fr)fr.addEventListener('load',()=>{try{fr.contentWindow.switchCourse(lastCid);}catch(e){}},{once:true});}plSchedulePublish();}}
+{const i=document.getElementById('plSigeIn');if(i)i.addEventListener('change',()=>{const fs=[...i.files];i.value='';if(fs.length){const m=document.getElementById('plSigeMsg');if(m)m.textContent='📥 Leyendo '+fs.length+' PDF…';plImportSige(fs);}});}
 
 function stuAssignForm(c,nsel){const A=STU.assign,groups={};RT_BANK.forEach(r=>{const g=(r.tenses||[]).map(t=>AB_LABEL[t]||t).join(' + ')||'Otras';(groups[g]=groups[g]||[]).push(r);});
   return `<div class="stu-form"><b>📝 Asignar una lectura a ${nsel?`los ${nsel} estudiantes seleccionados`:`todo el curso (${STU.list.filter(s=>s.course===c&&s.estado==='activo').length} activos)`}</b>
