@@ -4961,10 +4961,16 @@ function startListener(){
 }
 
 // ---------- configuración del profesor (compartida con los alumnos) ----------
+let cfgPending = null;
 function saveConfig(cfg){
-  clearTimeout(cfgTimer);
-  cfgTimer = setTimeout(() => { const c = Object.assign({}, cfg); delete c.pin;
-    setDoc(doc(db, 'config', 'main'), { json: JSON.stringify(c), updated: Date.now() }).catch(e => toast('⚠️ No se guardó la configuración. ' + friendly(e).message)); }, 1200);
+  clearTimeout(cfgTimer); cfgPending = cfg;
+  cfgTimer = setTimeout(writeConfigNow, 1200);
+}
+function writeConfigNow(){
+  clearTimeout(cfgTimer); const cfg = cfgPending; cfgPending = null;
+  if(!cfg || FBX.role !== 'teacher') return Promise.resolve();
+  const c = Object.assign({}, cfg); delete c.pin;
+  return setDoc(doc(db, 'config', 'main'), { json: JSON.stringify(c), updated: Date.now() }).catch(e => toast('⚠️ No se guardó la configuración. ' + friendly(e).message));
 }
 function saveBank(bank){
   const json = JSON.stringify(bank);
@@ -4995,13 +5001,13 @@ async function setRole(user, profile){
   notify();
 }
 async function signOut(){
-  await Promise.race([flush(), new Promise(r => setTimeout(r, 4000))]);
+  await Promise.race([Promise.all([flush(), writeConfigNow()]), new Promise(r => setTimeout(r, 4000))]);
   stopListener(); await fbSignOut(auth).catch(() => {}); await setRole(null);
 }
 async function studentLogin(username, password){
   const u = normUser(username);
   if(!u || !password) throw new Error('Escribe tu usuario y tu clave. · Enter your username and password.');
-  await flush(); stopListener();
+  await Promise.all([flush(), writeConfigNow()]); stopListener();
   let cred; try{ cred = await signInWithEmailAndPassword(auth, emailOf(u), password); }catch(e){ throw friendly(e); }
   await setRole(cred.user);
   if(FBX.role !== 'student'){ await signOut(); throw new Error('Tu cuenta no tiene perfil. Usa "Crear cuenta" con el mismo usuario y clave. · Use "Sign up" with the same username and password.'); }
@@ -5011,7 +5017,7 @@ async function studentRegister({ first, last, course, username, password }){
   const u = normUser(username);
   if(!/^[a-z0-9._-]{3,30}$/.test(u)) throw new Error('Usuario: 3 a 30 caracteres, solo letras, números, punto, guion o guion bajo (sin ñ ni tildes). · Username: 3-30 letters/numbers.');
   if(String(password || '').length < 6) throw new Error('La clave debe tener al menos 6 caracteres. · Password: 6+ characters.');
-  await flush(); stopListener();
+  await Promise.all([flush(), writeConfigNow()]); stopListener();
   let user;
   try{ user = (await createUserWithEmailAndPassword(auth, emailOf(u), password)).user; }
   catch(e){
@@ -5029,7 +5035,7 @@ async function studentRegister({ first, last, course, username, password }){
 }
 async function teacherLogin(email, password){
   if(String(email).trim().toLowerCase() !== TEACHER_EMAIL) throw new Error('Ese correo no corresponde al profesor.');
-  await flush(); stopListener();
+  await Promise.all([flush(), writeConfigNow()]); stopListener();
   let cred; try{ cred = await signInWithEmailAndPassword(auth, TEACHER_EMAIL, password); }catch(e){ throw friendly(e); }
   await setRole(cred.user);
 }
@@ -17426,7 +17432,7 @@ $('#asgFilter').onchange=renderAsgPanel;$('#asgRefresh').onclick=()=>{ASG_FETCH=
 // ---------- lado del estudiante ----------
 var ASG_READY,ASG_REFRESHED=0;
 function renderStudentAssign(){const box=$('#studentAssign');if(!ASG_READY)return;if(!box||!STUDENT_SESSION){if(box)box.innerHTML='';document.body.classList.remove('ecep-only');try{plStudentCard();}catch(e){}return;}try{plStudentCard();}catch(e){}
-  if(window.FBX&&FBX.refreshConfig&&Date.now()-ASG_REFRESHED>20000){ASG_REFRESHED=Date.now();FBX.refreshConfig().then(c=>{if(!c)return;CFG.assign=Array.isArray(c.assign)?c.assign:[];['test','exig','min'].forEach(k=>{if(c[k]!==undefined)CFG[k]=c[k];});if(CURRENT_VIEW==='student')renderStudentAssign();}).catch(()=>{});}
+  if(window.FBX&&FBX.refreshConfig&&(Date.now()-ASG_REFRESHED>20000||window.__asgWho!==asgStudentKey())){ASG_REFRESHED=Date.now();window.__asgWho=asgStudentKey();FBX.refreshConfig().then(c=>{if(!c)return;CFG.assign=Array.isArray(c.assign)?c.assign:[];['test','exig','min','planillaAccess','ecep','ecepPeople'].forEach(k=>{if(c[k]!==undefined)CFG[k]=c[k];});if(CURRENT_VIEW==='student')renderStudentAssign();}).catch(()=>{});}
   const ck=courseKey(STUDENT_SESSION.course),mine=ecepOnlyFilter(asgList().filter(a=>a.kind==='ecep'?!!(a.only&&a.only.length&&asgForMe(a)):(a.ck===ck||sameCourse(a.course,STUDENT_SESSION.course))&&asgForMe(a)).sort((a,b)=>b.created-a.created));
   if(!mine.length){box.innerHTML='';asgPendingModal([]);return;}
   box.innerHTML=`<h2>📋 Evaluaciones asignadas · Assigned work</h2>`+mine.map(a=>{const x=asgSubmissions(a).get(asgStudentKey()),parts=a.kind==='ecep'?['ecep']:a.kind==='reading'?['reading']:(a.parts||[]);
