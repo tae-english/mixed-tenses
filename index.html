@@ -542,6 +542,9 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
 .ecep-pick{max-height:320px;overflow:auto;border:1px solid #e5e7eb;border-radius:10px;padding:6px;margin-top:8px;background:#fff}body.ecep-only header nav [data-v=start],body.ecep-only header nav [data-v=practice],body.ecep-only header nav [data-v=games],body.ecep-only #studentPracticeBtn,body.ecep-only #studentEvalBarBtn,body.ecep-only #v-student>:not(.hero):not(#studentAssign):not(#studentPlanilla){display:none!important}
 @media (max-width:700px){.ecep-bar{position:static!important;box-shadow:none}}
 .pl-frame{display:block;width:100%;height:calc(100vh - 140px);min-height:620px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;margin-top:10px}.pl-chip{display:inline-flex;align-items:center;gap:4px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:2px 4px 2px 10px;margin:3px 2px}
+.rk-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.rk-t th,.rk-t td{text-align:center;white-space:nowrap;padding:4px 6px}.rk-t td.rk-name{text-align:left;white-space:normal;min-width:200px}.rk-t .rk-ex{color:#94a3b8;background:#f8fafc}.rk-t .rk-red{color:#b91c1c;font-weight:700}.rk-t .rk-pf{background:#ecfeff}
+.rk-p1{background:#fef3c7!important}.rk-p2{background:#eef2f7!important}.rk-p3{background:#fde7d6!important}.rk-top td{font-weight:600}.rk-medal{font-weight:800;white-space:nowrap}
+.rk-honor .rk-hd{display:flex;gap:12px;align-items:center;margin:8px 0}.rk-honor .rk-hd img{height:56px}.rk-honor .rk-sc{color:#64748b;font-weight:700}.rk-honor h2{margin:0}.rk-card{border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}.rk-card h3{margin:0 0 6px;color:#0f766e}.rk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 12px}.rk-hon{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;margin:4px 0}.rk-m{font-weight:800;white-space:nowrap}.nb-wrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.nb-sheet{overflow-x:auto;max-width:100%}.nb-cap{font-weight:800;margin:4px 0}.nb-t{border-collapse:collapse;background:#fff}.nb-t th,.nb-t td{border:1px solid #94a3b8;padding:2px 5px;text-align:center;font-size:.86em;white-space:nowrap}.nb-t .nb-subj,.nb-t .nb-nh,.nb-t th.nb-ps,.nb-t .nb-av{background:#fde047;color:#111}.nb-t th.nb-s1{background:#f1f5f9}.nb-t th.nb-s2{background:#e0f2fe}.nb-t td.nb-name{text-align:left;min-width:220px}.nb-red{color:#dc2626;font-weight:700}.nb-blue{color:#1d7fe0;font-weight:700}.nb-cr{border-collapse:collapse;background:#fff}.nb-cr th,.nb-cr td{border:1px solid #dc2626;padding:3px 7px;text-align:center;font-size:.88em}.nb-cr td:first-child{text-align:left;white-space:nowrap}.nb-tot td{font-weight:800}.nb-subs .chip{font-size:.85em}.rk-cur{display:inline-block;background:#0f766e;color:#fff;border-radius:999px;padding:1px 9px;font-size:.85em;font-weight:700;margin-left:4px}.rk-cur{display:inline-block;background:#0f766e;color:#fff;border-radius:999px;padding:1px 9px;font-size:.85em;font-weight:700;margin-left:4px}
 .ecep-pick label{display:flex;gap:8px;align-items:center;padding:5px 6px;border-bottom:1px solid #f1f5f9;cursor:pointer}
 .asg-card.pend{border-left-color:#dc2626;background:#fef2f2;box-shadow:0 0 0 2px #fecaca}
 .asg-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -918,7 +921,7 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
 </section>
 
 <section id="v-teacher" class="hidden">
-  <div class="subtabs"><button class="chip on" data-sub="res">📊 Results</button><button class="chip" data-sub="stu">👥 Estudiantes · Students</button><button class="chip" data-sub="test">🎯 Test setup</button><button class="chip" data-sub="sen">📝 Sentences</button><button class="chip" data-sub="bank">📚 Worksheets &amp; answer key</button><button class="chip" data-sub="tensepacks">📘 Tense guides · Guías</button><button class="chip" data-sub="study">📘 Study questionnaires · Cuestionarios</button><button class="chip" data-sub="assess">🧾 Tests &amp; reading</button><button class="chip" data-sub="scan">📷 Corregir hojas · Scan</button><button class="chip" data-sub="asg">📋 Asignaciones · Assignments</button><button class="chip" data-sub="ecep">📝 ECEP</button><button class="chip" data-sub="planilla">📑 Planilla</button><button class="chip" data-sub="set">⚙ Settings</button><button class="chip" id="lockBtn" style="margin-left:auto">🔒 Lock</button></div>
+  <div class="subtabs"><button class="chip on" data-sub="res">📊 Results</button><button class="chip" data-sub="stu">👥 Estudiantes · Students</button><button class="chip" data-sub="test">🎯 Test setup</button><button class="chip" data-sub="sen">📝 Sentences</button><button class="chip" data-sub="bank">📚 Worksheets &amp; answer key</button><button class="chip" data-sub="tensepacks">📘 Tense guides · Guías</button><button class="chip" data-sub="study">📘 Study questionnaires · Cuestionarios</button><button class="chip" data-sub="assess">🧾 Tests &amp; reading</button><button class="chip" data-sub="scan">📷 Corregir hojas · Scan</button><button class="chip" data-sub="asg">📋 Asignaciones · Assignments</button><button class="chip" data-sub="ecep">📝 ECEP</button><button class="chip" data-sub="planilla">📑 Planilla</button><button class="chip" data-sub="ranking">🏆 Promedios</button><button class="chip" data-sub="notebook">📒 Libro de notas</button><button class="chip" data-sub="set">⚙ Settings</button><button class="chip" id="lockBtn" style="margin-left:auto">🔒 Lock</button></div>
 
   <div id="sub-res" class="panel">
     <h1>Students' results</h1>
@@ -1058,6 +1061,20 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
     <div class="sc-box" id="plSige"><h2>📥 Cargar desde el SIGE</h2><p class="note">Elige uno o varios PDF «Lista de Curso» descargados del SIGE. Se cargan solos los <b>nombres y apellidos, RUT, curso y profesor(a) jefe</b> en la pestaña del nivel que corresponde (1° a 8° básico), en el orden del número de lista. Si el estudiante ya estaba (mismo RUT), solo se actualizan sus datos y <b>se conservan sus notas y asistencia</b>. Los estudiantes retirados no se incluyen.</p><label class="btn">📄 Elegir PDF del SIGE<input type="file" id="plSigeIn" accept=".pdf,application/pdf" multiple hidden></label><div class="note" id="plSigeMsg"></div></div>
     <div class="sc-box" id="plReg"><h2>📊 Cargar notas desde Excel</h2><p class="note">Sube el Excel <b>«Registro de Promedios y Situación Final»</b> con todas las pestañas de cursos. Se cargan solos, en el curso y la asignatura que corresponde, los promedios <b>X̄1</b> y <b>X̄2</b> de cada asignatura y la <b>Asistencia anual</b>. Cada estudiante se reconoce por su RUT (o por su nombre completo si no hay RUT), sin importar en qué número de lista parta el curso. Antes de cargar verás un resumen para elegir los cursos.</p><label class="btn">📊 Elegir Excel (.xlsx)<input type="file" id="plRegIn" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label><div class="note" id="plRegMsg"></div></div>
     <div id="plHost"></div>
+  </div>
+  <div id="sub-ranking" class="panel hidden">
+    <h1>🏆 Promedios y mejores promedios</h1>
+    <p class="muted">Sube el Excel <b>«Registro de Promedios y Situación Final»</b> con todos los cursos. Para cada estudiante se calcula el promedio del <b>1er semestre</b>, del <b>2° semestre</b> y el <b>promedio final</b> con <b>3 decimales</b> (promedio de las asignaturas sin Religión ni Orientación, igual que el Excel), y se marcan los <b>3 mejores promedios</b> de cada curso. La asistencia no se considera.</p>
+    <div class="sc-box"><div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label class="btn">📊 Subir Excel (.xlsx)<input type="file" id="rkIn" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label><button type="button" class="btn" data-rk="honor">🏆 Destacar mejores promedios</button><button type="button" class="btn ghost sm" data-rk="print">🖨 Imprimir curso</button><button type="button" class="btn ghost sm" data-rk="csv">⬇ Exportar a Excel (CSV)</button><button type="button" class="btn ghost sm" data-rk="clear">🗑 Borrar datos</button></div><div class="note" id="rkInfo"></div><div class="note" id="rkMsg"></div></div>
+    <details id="rkAcc" class="sc-box"></details>
+    <div id="rkBody"></div>
+  </div>
+  <div id="sub-notebook" class="panel hidden">
+    <h1>📒 Libro de notas</h1>
+    <p class="muted">Sube el mismo Excel <b>«Registro de Promedios y Situación Final»</b> (notas N1, N2… → X̄1, luego N1, N2… → X̄2, y X̄F). Por curso y asignatura verás la hoja tipo libro de clases: notas del 1er semestre, notas del 2° semestre, <b>PS1</b>, <b>PS2</b> y <b>X</b> (final), con el <b>cuadro de rendimiento</b>. Notas bajo 4,0 en rojo.</p>
+    <div class="sc-box"><div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label class="btn">📊 Subir Excel (.xlsx)<input type="file" id="nbIn" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label><button type="button" class="btn ghost sm" data-nb="print">🖨 Imprimir esta asignatura</button><button type="button" class="btn ghost sm" data-nb="printall">🖨 Imprimir todas las asignaturas del curso</button><button type="button" class="btn ghost sm" data-nb="clear">🗑 Borrar datos</button></div><div class="note" id="nbInfo"></div><div class="note" id="nbMsg"></div></div>
+    <details id="nbAcc" class="sc-box"></details>
+    <div id="nbBody"></div>
   </div>
   <div id="sub-asg" class="panel hidden">
     <h1>📋 Evaluaciones asignadas · Assigned work</h1>
@@ -6551,9 +6568,9 @@ async function tryPinFB(){
 $('#pinBtn').onclick = tryPin;
 ['pin1','pin2'].forEach(id => $('#'+id).addEventListener('keydown', e => { if(e.key === 'Enter') tryPin(); }));
 $('#lockBtn').onclick = async () => { unlocked = false; if(window.FBX){ await FBX.signOut(); show('student-login'); } else { renderStart(); show('start'); } };
-function showSub(k){ ['res','stu','test','sen','bank','tensepacks','study','assess','scan','asg','ecep','planilla','set'].forEach(x => $('#sub-'+x).classList.toggle('hidden', x !== k));
+function showSub(k){ ['res','stu','test','sen','bank','tensepacks','study','assess','scan','asg','ecep','planilla','ranking','notebook','set'].forEach(x => $('#sub-'+x).classList.toggle('hidden', x !== k));
   $$('.subtabs .chip[data-sub]').forEach(c => c.classList.toggle('on', c.dataset.sub === k));
-  if(k === 'res') renderResults(); if(k === 'test'){ renderTestSetup(); renderGSetup(); } if(k === 'sen') renderTable(); if(k === 'bank') renderSheet(); if(k === 'tensepacks'){} if(k === 'study') renderStudyQuestionnaire(); if(k === 'assess') initAssessmentBuilder(); if(k === 'set') renderSettings(); if(k === 'asg') renderAsgPanel(); if(k === 'scan') renderScan(); if(k === 'ecep') renderEcep(); if(k === 'planilla') renderPlanilla(); if(k === 'stu') renderStu(); if(k === 'bank') stuMatRender('worksheet'); if(k === 'tensepacks') stuMatRender('guide'); if(k === 'study') stuMatRender('study'); if(k === 'bank' || k === 'assess') renderAsgBoxes(); }
+  if(k === 'res') renderResults(); if(k === 'test'){ renderTestSetup(); renderGSetup(); } if(k === 'sen') renderTable(); if(k === 'bank') renderSheet(); if(k === 'tensepacks'){} if(k === 'study') renderStudyQuestionnaire(); if(k === 'assess') initAssessmentBuilder(); if(k === 'set') renderSettings(); if(k === 'asg') renderAsgPanel(); if(k === 'scan') renderScan(); if(k === 'ecep') renderEcep(); if(k === 'planilla') renderPlanilla(); if(k === 'ranking') rkOpenSection(); if(k === 'notebook') nbOpenSection(); if(k === 'stu') renderStu(); if(k === 'bank') stuMatRender('worksheet'); if(k === 'tensepacks') stuMatRender('guide'); if(k === 'study') stuMatRender('study'); if(k === 'bank' || k === 'assess') renderAsgBoxes(); }
 $$('.subtabs .chip[data-sub]').forEach(c => c.onclick = () => showSub(c.dataset.sub));
 
 // ---------- results ----------
@@ -17433,7 +17450,7 @@ $('#asgFilter').onchange=renderAsgPanel;$('#asgRefresh').onclick=()=>{ASG_FETCH=
 // ---------- lado del estudiante ----------
 var ASG_READY,ASG_REFRESHED=0;
 function renderStudentAssign(){const box=$('#studentAssign');if(!ASG_READY)return;if(!box||!STUDENT_SESSION){if(box)box.innerHTML='';document.body.classList.remove('ecep-only');try{plStudentCard();}catch(e){}return;}try{plStudentCard();}catch(e){}
-  if(window.FBX&&FBX.refreshConfig&&(Date.now()-ASG_REFRESHED>20000||window.__asgWho!==asgStudentKey())){ASG_REFRESHED=Date.now();window.__asgWho=asgStudentKey();FBX.refreshConfig().then(c=>{if(!c)return;CFG.assign=Array.isArray(c.assign)?c.assign:[];['test','exig','min','planillaAccess','ecep','ecepPeople'].forEach(k=>{if(c[k]!==undefined)CFG[k]=c[k];});if(CURRENT_VIEW==='student')renderStudentAssign();}).catch(()=>{});}
+  if(window.FBX&&FBX.refreshConfig&&(Date.now()-ASG_REFRESHED>20000||window.__asgWho!==asgStudentKey())){ASG_REFRESHED=Date.now();window.__asgWho=asgStudentKey();FBX.refreshConfig().then(c=>{if(!c)return;CFG.assign=Array.isArray(c.assign)?c.assign:[];['test','exig','min','planillaAccess','ecep','ecepPeople','rankAccess','bookAccess'].forEach(k=>{if(c[k]!==undefined)CFG[k]=c[k];});if(CURRENT_VIEW==='student')renderStudentAssign();}).catch(()=>{});}
   const ck=courseKey(STUDENT_SESSION.course),mine=ecepOnlyFilter(asgList().filter(a=>a.kind==='ecep'?!!(a.only&&a.only.length&&asgForMe(a)):(a.ck===ck||sameCourse(a.course,STUDENT_SESSION.course))&&asgForMe(a)).sort((a,b)=>b.created-a.created));
   if(!mine.length){box.innerHTML='';asgPendingModal([]);return;}
   box.innerHTML=`<h2>📋 Evaluaciones asignadas · Assigned work</h2>`+mine.map(a=>{const x=asgSubmissions(a).get(asgStudentKey()),parts=a.kind==='ecep'?['ecep']:a.kind==='reading'?['reading']:(a.parts||[]);
@@ -18698,7 +18715,7 @@ function ecepInput(e){const t=e.target;if(t.id==='ecepQ'){ECEP_UI.q=t.value;ecep
 {const p=document.getElementById('sub-ecep');if(p){p.addEventListener('click',ecepClick);p.addEventListener('change',ecepChange);p.addEventListener('input',ecepInput);p.addEventListener('toggle',e=>{if(e.target&&e.target.id==='ecepImp')ECEP_UI.impOpen=e.target.open;},true);}}
 
 // Personas con ECEP asignada y/o acceso a la planilla: solo ven eso (nada de práctica, juegos, tests ni otras tareas)
-function ecepOnlyFilter(L){const em=L.filter(a=>a.kind==='ecep');let pl=false;try{pl=plHasAccess();}catch(e){}const r=(!!em.length||pl)&&!!STUDENT_SESSION;document.body.classList.toggle('ecep-only',r);return r?em:L;}
+function ecepOnlyFilter(L){const em=L.filter(a=>a.kind==='ecep');let pl=false;try{pl=plHasAccess()||accHas(CFG.rankAccess)||accHas(CFG.bookAccess);}catch(e){}const r=(!!em.length||pl)&&!!STUDENT_SESSION;document.body.classList.toggle('ecep-only',r);return r?em:L;}
 {const _sh=show;show=function(v){if(!STUDENT_SESSION)document.body.classList.remove('ecep-only');else if(document.body.classList.contains('ecep-only')&&['start','pstart','gstart','game','play','end'].includes(v))v='student';return _sh(v);};}
 
 // ================= 📑 Planilla de notas y promoción (riesgo de repitencia) =================
@@ -18714,7 +18731,7 @@ function plAccess(){return Array.isArray(CFG.planillaAccess)?CFG.planillaAccess:
 function plHasAccess(){const S=STUDENT_SESSION;if(!S)return false;const u=S.uid||(window.FBX&&FBX.uid)||null;
   return plAccess().some(p=>p.uid?(u&&p.uid===u):stuNK(p.first,p.last)===stuNK(S.first,S.last)&&(!p.course||!S.course||sameCourse(p.course,S.course)));}
 function plStudentCard(){const box=document.getElementById('studentPlanilla');if(!box)return;
-  box.innerHTML=plHasAccess()?`<div class="asg-card"><b>📑 Planilla de notas y promoción</b><div class="note">Tu profesor te dio acceso para <b>ver</b> la planilla: notas, promedios, riesgo de repitencia y cartas de compromiso. Es de solo lectura.</div><div class="actions"><button class="btn" type="button" id="plOpenS">📑 Abrir planilla</button></div></div>`:'';
+  box.innerHTML=plHasAccess()?`<div class="asg-card"><b>📑 Planilla de notas y promoción</b><div class="note">Tu profesor te dio acceso para <b>ver</b> la planilla: notas, promedios, riesgo de repitencia y cartas de compromiso. Es de solo lectura.</div><div class="actions"><button class="btn" type="button" id="plOpenS">📑 Abrir planilla</button></div></div>`:'';try{box.innerHTML+=accCardsHTML();}catch(e){}
   const b=document.getElementById('plOpenS');if(b)b.onclick=()=>{if(!plHasAccess())return;show('planilla');plOpenViewer(document.getElementById('plHostS'));};}
 {const b=document.getElementById('plBack');if(b)b.onclick=()=>{show('student');try{renderStudentDashboard();}catch(e){}};}
 function plPeopleKey(p){return p.uid||('n:'+ckLoose(p.course)+'|'+stuNK(p.first,p.last));}
@@ -18832,13 +18849,15 @@ function plAttStr(v){if(v===null||v===undefined||v==='')return null;let n=typeof
 function plParseRegSheet(sh){const R=sh.rows;let hi=-1;for(let i=0;i<Math.min(R.length,25);i++){if((R[i]||[]).some(v=>/^apellido paterno$/i.test(String(v||'').trim()))){hi=i;break;}}if(hi<0)return null;
   const H=R[hi]||[],S=R[hi+1]||[],f=re=>H.findIndex(v=>re.test(String(v||'').trim())),xl=v=>String(v||'').normalize('NFD').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
   const c={ap:f(/^apellido paterno$/i),am:f(/^apellido materno$/i),nom:f(/^nombres?$/i),run:f(/^run$/i),dv:f(/^d[ií]gito/i),nl:f(/^n.{0,3}de lista$/i),curso:f(/^curso$/i),nivel:f(/^nivel/i),att:f(/^asistencia anual$/i),sit:f(/^situaci[oó]n final$/i),obs:f(/^observaciones$/i)};
-  const subs=[];for(let j=0;j<H.length;j++){const h=String(H[j]||'').trim();if(!h||/^(periodo|promedio)/i.test(h)||xl(S[j])!=='X1')continue;subs.push({name:h,id:plSubId(h),c1:j,c2:xl(S[j+1])==='X2'?j+1:-1});}
+  // cada asignatura ocupa desde su encabezado hasta el siguiente: dentro de ese tramo se buscan X̄1 y X̄2 (sirve con o sin columnas N1, N2…)
+  const info=Math.max(...Object.values(c),f(/^d[ií]as/i),f(/^promedio general/i),f(/^periodo/i));const W=Math.max(H.length,S.length),st=[];for(let j=info+1;j<W;j++)if(String(H[j]??'').trim())st.push(j);
+  const subs=st.map((a,k)=>{const b=k+1<st.length?st[k+1]:W;let c1=-1,c2=-1;for(let j=a;j<b;j++){const l=xl(S[j]);if(l==='X1'&&c1<0)c1=j;if(l==='X2'&&c2<0)c2=j;}const h=String(H[a]).trim();return {name:h,id:plSubId(h),c1,c2};}).filter(x=>x.c1>=0||x.c2>=0);
   const studs=[];let curso='',nivel='';
   for(let i=hi+2;i<R.length;i++){const r=R[i]||[];const ap=String(r[c.ap]??'').trim(),nom=String(r[c.nom]??'').trim();if(!ap||!nom)continue;if(c.nl>=0&&typeof r[c.nl]!=='number')continue;
     if(c.curso>=0&&r[c.curso])curso=curso||String(r[c.curso]);if(c.nivel>=0&&r[c.nivel])nivel=nivel||String(r[c.nivel]);
     const am=c.am>=0?String(r[c.am]??'').trim():'',run=c.run>=0&&r[c.run]!=null&&r[c.run]!==''?String(r[c.run]).replace(/\D/g,'')+(c.dv>=0&&r[c.dv]!=null?'-'+String(r[c.dv]).trim().toUpperCase():''):'';
     const sit=c.sit>=0?String(r[c.sit]??''):'',obs=c.obs>=0?String(r[c.obs]??''):'';
-    const g={};subs.forEach(s=>{if(s.id)g[s.id]={s1:plGradeStr(r[s.c1]),s2:s.c2>=0?plGradeStr(r[s.c2]):null};});
+    const g={};subs.forEach(s=>{if(s.id)g[s.id]={s1:s.c1>=0?plGradeStr(r[s.c1]):null,s2:s.c2>=0?plGradeStr(r[s.c2]):null};});
     studs.push({nl:c.nl>=0?r[c.nl]:null,name:[ap,am,nom].filter(Boolean).join(' '),ap,am,nom,run,att:c.att>=0?plAttStr(r[c.att]):null,ret:/retir/i.test(sit)||/^RET/i.test(obs),g});}
   if(/media/i.test(nivel))return {sheet:sh.name,err:'es de Enseñanza Media'};
   const C=plRegCourse(curso)||plRegCourse(sh.name);if(!C)return {sheet:sh.name,err:'no se reconoció el curso'};if(C.medio||C.g<1||C.g>8)return {sheet:sh.name,err:'la planilla es de 1° a 8° básico'};
@@ -18872,6 +18891,191 @@ function plRegApply(list){const out=[];let last=null;
   const msg=document.getElementById('plRegMsg');msg.innerHTML=out.join('<br>')+'<br>Las asignaturas que no están en el Excel y las celdas vacías del Excel no se tocaron.';PL_REG=null;
   if(last){const host=document.getElementById('plHost');if(host){host.innerHTML='';plMount(host);const fr=host.querySelector('iframe.pl-frame');if(fr)fr.addEventListener('load',()=>{try{fr.contentWindow.switchCourse(last);}catch(e){}},{once:true});}plSchedulePublish();}}
 {const i=document.getElementById('plRegIn');if(i)i.addEventListener('change',()=>{const f=i.files[0];i.value='';if(f)plRegLoad(f);});}
+
+// ================= 🏆 Promedios y mejores promedios (desde el Excel «Registro de Promedios y Situación Final») =================
+// Promedio = media de los promedios de asignatura, SIN Religión ni Orientación (igual que el «Promedio General» del Excel).
+// Se muestran con 3 decimales para desempatar. Datos solo en el navegador del profesor.
+const RK_KEY='tae.ranking.v1',RK_UI={tab:null,sort:'nl',honor:false,view:null};
+function rkData(){return RK_UI.view||rkLoad();}
+function rkLoad(){try{return JSON.parse(localStorage.getItem(RK_KEY)||'null');}catch(e){return null;}}
+function rkSave(d){try{localStorage.setItem(RK_KEY,JSON.stringify(d));return true;}catch(e){alert('No se pudo guardar en este navegador: '+e.message);return false;}}
+function rkF3(v){return v==null||isNaN(v)?'—':v.toFixed(3).replace('.',',');}
+function rkF1(v){return v==null||v===''||isNaN(v)?'':(+v).toFixed(1).replace('.',',');}
+function rkNum(v){if(v===null||v===undefined||v==='')return null;const n=typeof v==='number'?v:parseFloat(String(v).replace(',','.'));return isNaN(n)||n<1||n>7?null:n;}
+function rkExcluded(name){const t=String(name||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');return /religion|orientacion/.test(t);}
+function rkAbbr(name){const id=plSubId(name);const M={len:'Leng.',ing:'Inglés',mat:'Mat.',nat:'Cs. Nat.',his:'Hist.',tec:'Tecn.',art:'Artes',mus:'Música',efi:'Ed. Fís.',rel:'Relig.',ori:'Orient.'};if(id&&M[id])return M[id];const t=String(name);return /gimnas/i.test(t)?'Gimnasia':/taller dep/i.test(t)?'T. Deport.':t.slice(0,9);}
+function rkParseSheet(sh){const R=sh.rows;let hi=-1;for(let i=0;i<Math.min(R.length,25);i++){if((R[i]||[]).some(v=>/^apellido paterno$/i.test(String(v||'').trim()))){hi=i;break;}}if(hi<0)return null;
+  const H=R[hi]||[],S=R[hi+1]||[],f=re=>H.findIndex(v=>re.test(String(v||'').trim())),lab=v=>String(v||'').normalize('NFD').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+  const c={ap:f(/^apellido paterno$/i),am:f(/^apellido materno$/i),nom:f(/^nombres?$/i),run:f(/^run$/i),dv:f(/^d[ií]gito/i),nl:f(/^n.{0,3}de lista$/i),curso:f(/^curso$/i),nivel:f(/^nivel/i),sit:f(/^situaci[oó]n final$/i),obs:f(/^observaciones$/i),pg:f(/^promedio general$/i)};
+  const info=Math.max(...Object.values(c),f(/^asistencia/i),f(/^d[ií]as/i));
+  const starts=[];for(let j=info+1;j<Math.max(H.length,S.length);j++)if(String(H[j]??'').trim())starts.push(j);
+  const subs=starts.map((a,k)=>{const b=k+1<starts.length?starts[k+1]:Math.max(H.length,S.length);const L={};for(let j=a;j<b;j++){const l=lab(S[j]);if(/^X[12F]$/.test(l)&&L[l]===undefined)L[l]=j;}return {name:String(H[a]).trim(),x1:L.X1,x2:L.X2,xf:L.XF,ex:rkExcluded(H[a])};}).filter(s=>s.xf!==undefined||s.x1!==undefined);
+  if(!subs.length)return null;
+  const studs=[];let curso='',nivel='';
+  for(let i=hi+2;i<R.length;i++){const r=R[i]||[];const ap=String(r[c.ap]??'').trim(),nom=String(r[c.nom]??'').trim();if(!ap||!nom)continue;if(c.nl>=0&&typeof r[c.nl]!=='number'&&!(c.run>=0&&r[c.run]))continue;
+    if(c.curso>=0&&r[c.curso])curso=curso||String(r[c.curso]);if(c.nivel>=0&&r[c.nivel])nivel=nivel||String(r[c.nivel]);
+    const sit=c.sit>=0?String(r[c.sit]??''):'',obs=c.obs>=0?String(r[c.obs]??''):'';if(/retir/i.test(sit)||/^RET/i.test(obs))continue;
+    const g={},v1=[],v2=[],vf=[];subs.forEach(s=>{const a=s.x1!==undefined?rkNum(r[s.x1]):null,b=s.x2!==undefined?rkNum(r[s.x2]):null,F=s.xf!==undefined?rkNum(r[s.xf]):null;g[s.name]=[a,b,F];if(!s.ex){if(a!==null)v1.push(a);if(b!==null)v2.push(b);if(F!==null)vf.push(F);}});
+    const avg=v=>v.length?v.reduce((x,y)=>x+y,0)/v.length:null;
+    studs.push({nl:c.nl>=0?r[c.nl]:null,ap,am:c.am>=0?String(r[c.am]??'').trim():'',nom,run:c.run>=0&&r[c.run]?String(r[c.run]).replace(/\D/g,'')+(c.dv>=0&&r[c.dv]!=null?'-'+String(r[c.dv]).trim().toUpperCase():''):'',
+      p1:avg(v1),p2:avg(v2),pf:avg(vf),pg:c.pg>=0?rkNum(r[c.pg]):null,g});}
+  const C=plRegCourse(curso)||plRegCourse(sh.name);
+  const label=C?`${C.g}° ${C.medio?'Medio':'Básico'}${C.letter?' '+C.letter:''}`:sh.name;
+  return {key:C?(C.medio?'m':'b')+String(C.g).padStart(2,'0')+(C.letter||''):sh.name,label,nivel,subs:subs.map(s=>({name:s.name,ex:s.ex})),studs};}
+function rkRank(studs){const r3=v=>v==null?null:Math.round(v*1000)/1000;const L=studs.filter(s=>s.pf!=null).slice().sort((a,b)=>r3(b.pf)-r3(a.pf));const pl=new Map();let prev=null,place=0;L.forEach((s,i)=>{const v=r3(s.pf);if(v!==prev){place=i+1;prev=v;}pl.set(s,place);});return pl;}
+function rkFull(s){return [s.nom,s.ap,s.am].filter(Boolean).join(' ');}
+function rkMedal(p){return p===1?'🥇 1°':p===2?'🥈 2°':p===3?'🥉 3°':'';}
+async function rkImport(file){const msg=document.getElementById('rkMsg');msg.innerHTML='📊 Leyendo el Excel…';
+  let sheets;try{sheets=await plXlsxSheets(file);}catch(e){msg.innerHTML='❌ No se pudo leer el archivo: '+esc(e.message||String(e));return;}
+  const seen=new Set(),courses=[];sheets.filter(s=>!/todos|promedios|riesgo/i.test(s.name)).forEach(sh=>{const p=rkParseSheet(sh);if(!p||!p.studs.length||seen.has(p.key))return;seen.add(p.key);courses.push(p);});
+  if(!courses.length){msg.innerHTML='❌ No encontré pestañas de cursos con «Apellido paterno» y promedios X̄1 / X̄2 / X̄F.';return;}
+  courses.sort((a,b)=>a.key.localeCompare(b.key,'es',{numeric:true}));
+  const d={file:file.name,loaded:Date.now(),courses};if(!rkSave(d))return;RK_UI.tab=courses[0].key;RK_UI.honor=false;RK_UI.view=null;rkPublish(d);
+  msg.innerHTML=`✅ ${courses.length} curso(s), ${courses.reduce((a,c)=>a+c.studs.length,0)} estudiantes. Promedios calculados con 3 decimales (sin Religión ni Orientación).`;renderRanking();}
+function rkCourseTable(c){const pl=rkRank(c.studs);const subs=c.subs;
+  const L=c.studs.slice();if(RK_UI.sort==='pf'){const r3=v=>v==null?-1:Math.round(v*1000)/1000;L.sort((a,b)=>r3(b.pf)-r3(a.pf)||(a.nl??999)-(b.nl??999));}else L.sort((a,b)=>(a.nl??999)-(b.nl??999));
+  return `<div style="overflow:auto"><table class="tt rk-t"><thead><tr><th>N°</th><th>Estudiante</th>${subs.map(s=>`<th title="${esc(s.name)}${s.ex?' (no cuenta para el promedio)':''}" class="${s.ex?'rk-ex':''}">${esc(rkAbbr(s.name))}<br><small>X̄F</small></th>`).join('')}<th>Prom.<br>1er sem.</th><th>Prom.<br>2° sem.</th><th>Promedio<br>final</th><th>Final<br><small>Excel</small></th><th>Mejores<br>promedios</th></tr></thead><tbody>
+    ${L.map(s=>{const p=pl.get(s);return `<tr class="${p&&p<=3?'rk-top rk-p'+p:''}"><td>${s.nl??''}</td><td class="rk-name">${esc(s.ap+' '+s.am+' '+s.nom)}</td>${subs.map(x=>{const F=(s.g[x.name]||[])[2];return `<td class="${x.ex?'rk-ex':''}${F!=null&&F<4?' rk-red':''}">${rkF1(F)}</td>`;}).join('')}<td>${rkF3(s.p1)}</td><td>${rkF3(s.p2)}</td><td class="rk-pf"><b>${rkF3(s.pf)}</b></td><td>${rkF1(s.pg)}</td><td class="rk-medal">${p&&p<=3?rkMedal(p):''}</td></tr>`;}).join('')}</tbody></table></div>`;}
+function rkSchoolTable(d){const all=[];d.courses.forEach(c=>c.studs.forEach(s=>all.push(Object.assign({},s,{course:c.label}))));const pl=rkRank(all);const r3=v=>v==null?-1:Math.round(v*1000)/1000;
+  const L=all.filter(s=>s.pf!=null).sort((a,b)=>r3(b.pf)-r3(a.pf));
+  return `<p class="note">Ranking de todo el liceo según el promedio final (3 decimales). Se muestran los 30 mejores.</p><div style="overflow:auto"><table class="tt rk-t"><thead><tr><th>Lugar</th><th>Estudiante</th><th>Curso</th><th>Prom. 1er sem.</th><th>Prom. 2° sem.</th><th>Promedio final</th></tr></thead><tbody>${L.slice(0,30).map(s=>{const p=pl.get(s);return `<tr class="${p<=3?'rk-top rk-p'+p:''}"><td class="rk-medal">${p<=3?rkMedal(p):p+'°'}</td><td class="rk-name">${esc(rkFull(s))}</td><td>${esc(s.course)}</td><td>${rkF3(s.p1)}</td><td>${rkF3(s.p2)}</td><td class="rk-pf"><b>${rkF3(s.pf)}</b></td></tr>`;}).join('')}</tbody></table></div>`;}
+function rkHonorHTML(d){const all=[];d.courses.forEach(c=>c.studs.forEach(s=>all.push(Object.assign({},s,{course:c.label}))));const plA=rkRank(all);
+  const card=(title,list,pl,showCourse)=>{pl=pl||rkRank(list);return `<div class="rk-card"><h3>${esc(title)}</h3>${[1,2,3].map(p=>{const w=list.filter(s=>pl.get(s)===p);return w.map(s=>`<div class="rk-hon rk-p${p}"><span class="rk-m">${rkMedal(p)}</span><span><b>${esc(rkFull(s))}</b>${showCourse?` <span class="rk-cur">${esc(s.course)}</span>`:''}<br><small>Promedio final ${rkF3(s.pf)} · 1er sem. ${rkF3(s.p1)} · 2° sem. ${rkF3(s.p2)}</small></span></div>`).join('');}).join('')||'<p class="muted">Sin datos.</p>'}</div>`;};
+  return `<div class="rk-honor"><div class="rk-hd"><img src="${LOGO}" alt=""><div><div class="rk-sc">Liceo Thomas Alva Edison</div><h2>🏆 Mejores promedios ${new Date().getFullYear()}</h2></div></div>
+    ${card('🏫 Todo el liceo',all,plA,true)}<div class="rk-grid">${d.courses.map(c=>card(c.label,c.studs.map(s=>Object.assign({},s,{course:c.label})),null,true)).join('')}</div>
+    <p class="note">Promedio final = promedio de las asignaturas sin Religión ni Orientación, con 3 decimales. Si dos estudiantes empatan en los 3 decimales, comparten el lugar.</p></div>`;}
+function renderRanking(){const box=document.getElementById(RK_UI.view?'rkViewBody':'rkBody');if(!box)return;const d=rkData();
+  const info=RK_UI.view?null:document.getElementById('rkInfo');if(info)info.innerHTML=d?`Archivo cargado: <b>${esc(d.file)}</b> · ${new Date(d.loaded).toLocaleString('es-CL')}`:'';
+  if(!d){box.innerHTML='<p class="muted">Sube el Excel «Registro de Promedios y Situación Final» para ver los promedios.</p>';return;}
+  if(!RK_UI.tab||!(RK_UI.tab==='__all'||d.courses.some(c=>c.key===RK_UI.tab)))RK_UI.tab=d.courses[0].key;
+  if(RK_UI.honor){box.innerHTML=`<div class="actions"><button type="button" class="btn ghost" data-rk="back">← Volver a la planilla</button><button type="button" class="btn" data-rk="printhonor">🖨 Imprimir cuadro de honor</button></div>`+rkHonorHTML(d);return;}
+  const c=d.courses.find(x=>x.key===RK_UI.tab);
+  box.innerHTML=`<div class="rk-tabs">${d.courses.map(x=>`<button type="button" class="chip${x.key===RK_UI.tab?' on':''}" data-rk="tab" data-k="${esc(x.key)}">${esc(x.label)}</button>`).join('')}<button type="button" class="chip${RK_UI.tab==='__all'?' on':''}" data-rk="tab" data-k="__all">🏫 Todo el liceo</button></div>
+    ${c?`<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0"><b>${esc(c.label)}</b> · ${c.studs.length} estudiantes · Ordenar por: <button type="button" class="chip${RK_UI.sort==='nl'?' on':''}" data-rk="sort" data-s="nl">N° de lista</button><button type="button" class="chip${RK_UI.sort==='pf'?' on':''}" data-rk="sort" data-s="pf">Promedio final</button></div>${rkCourseTable(c)}
+      <p class="note">Las columnas grises (Religión y Orientación) no cuentan para el promedio, igual que en el Excel. Notas bajo 4,0 en rojo. «Final Excel» es el promedio general redondeado que trae el archivo, para comparar.</p>`:rkSchoolTable(d)}`;}
+function rkPrint(html,title){const w=window.open('','_blank');if(!w){alert('El navegador bloqueó la ventana: permite las ventanas emergentes para imprimir.');return;}
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;margin:10mm;color:#111}table{border-collapse:collapse;width:100%;font-size:9.5pt}th,td{border:1px solid #999;padding:3px 5px;text-align:center}td.rk-name{text-align:left}.rk-ex{color:#888;background:#f3f4f6}.rk-red{color:#b91c1c}.rk-p1{background:#fef3c7}.rk-p2{background:#e5e7eb}.rk-p3{background:#fde2cf}
+    .rk-hd{display:flex;gap:12px;align-items:center;border-bottom:2px solid #0f766e;margin-bottom:10px}.rk-hd img{height:56px}.rk-sc{color:#555}.rk-hd h2{margin:2px 0 6px}.rk-card{border:1px solid #ccc;border-radius:8px;padding:6px 10px;margin:8px 0;break-inside:avoid}.rk-card h3{margin:2px 0 6px;color:#0f766e}.rk-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.rk-hon{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:6px;margin:3px 0}.rk-m{font-weight:bold;white-space:nowrap}.rk-cur{border:1px solid #0f766e;color:#0f766e;border-radius:10px;padding:0 6px;font-size:9pt;font-weight:bold;margin-left:4px}.note{font-size:9pt;color:#555}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:letter;margin:10mm}</style></head><body>${html}<script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close();}
+function rkCSV(){const d=rkData();if(!d)return;const rows=[['Curso','N° lista','RUN','Apellido paterno','Apellido materno','Nombres','Prom. 1er sem.','Prom. 2° sem.','Promedio final','Lugar en el curso']];
+  d.courses.forEach(c=>{const pl=rkRank(c.studs);c.studs.slice().sort((a,b)=>(a.nl??999)-(b.nl??999)).forEach(s=>{const p=pl.get(s);rows.push([c.label,s.nl??'',s.run,s.ap,s.am,s.nom,rkF3(s.p1),rkF3(s.p2),rkF3(s.pf),p&&p<=3?p+'°':'']);});});
+  const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='Mejores_promedios_'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);}
+function rkClick(e){const b=e.target.closest('[data-rk]');if(!b)return;const a=b.dataset.rk,d=rkData();
+    if(a==='tab'){RK_UI.tab=b.dataset.k;renderRanking();return;}
+    if(a==='sort'){RK_UI.sort=b.dataset.s;renderRanking();return;}
+    if(a==='honor'){if(!d){alert('Primero sube el Excel.');return;}RK_UI.honor=true;renderRanking();return;}
+    if(a==='back'){RK_UI.honor=false;renderRanking();return;}
+    if(a==='printhonor'){if(d)rkPrint(rkHonorHTML(d),'Mejores promedios');return;}
+    if(a==='print'){if(!d)return;const c=d.courses.find(x=>x.key===RK_UI.tab);rkPrint(`<h2>Promedios · ${esc(c?c.label:'Todo el liceo')}</h2>`+(c?rkCourseTable(c):rkSchoolTable(d)),'Promedios');return;}
+    if(a==='csv'){rkCSV();return;}
+    if(a==='clear'){if(RK_UI.view)return;if(confirm('¿Borrar los promedios cargados en este navegador?')){try{localStorage.removeItem(RK_KEY);}catch(err){}renderRanking();document.getElementById('rkMsg').textContent='';}return;}}
+{const p=document.getElementById('sub-ranking');if(p){p.addEventListener('click',rkClick);
+  const i=document.getElementById('rkIn');if(i)i.addEventListener('change',()=>{const f=i.files[0];i.value='';if(f)rkImport(f);});}}
+
+// ---------- compartir 🏆 Promedios (solo lectura) ----------
+async function rkPublish(d){if(!(window.FBX&&FBX.role==='teacher'&&FBX.setConfigDoc))return;const m=document.getElementById('rkMsg');
+  try{const json=JSON.stringify(d);if(json.length>950000)throw new Error('los datos son demasiado grandes');await FBX.setConfigDoc('rk_data',{json,updated:Date.now()});if(m)m.innerHTML+='<br>☁️ Publicado: las personas con acceso ya ven esta versión.';}
+  catch(e){if(m)m.innerHTML+='<br>⚠️ No se pudo publicar para las personas con acceso: '+esc(e.message||String(e));}}
+async function rkOpenSection(){RK_UI.view=null;renderRanking();accBox('rkAcc','rankAccess','🏆 Promedios');
+  if(!rkLoad()&&window.FBX&&FBX.role==='teacher'&&FBX.getConfigDoc){try{const doc=await FBX.getConfigDoc('rk_data');if(doc&&doc.json){rkSave(JSON.parse(doc.json));renderRanking();}}catch(e){}}}
+async function rkOpenViewer(host){host.innerHTML='<p class="muted">Cargando…</p>';let d=null;
+  if(window.FBX&&FBX.uid&&FBX.getConfigDoc){try{const doc=await FBX.getConfigDoc('rk_data');if(doc&&doc.json)d=JSON.parse(doc.json);}catch(e){host.innerHTML='<p class="sc-bad">⚠️ No se pudo cargar. Revisa tu conexión.</p>';return;}}else d=rkLoad();
+  if(!d){host.innerHTML='<p class="muted">El profesor todavía no ha publicado los promedios.</p>';return;}
+  RK_UI.view=d;RK_UI.honor=false;RK_UI.tab=null;
+  host.innerHTML=`<h2>🏆 Promedios y mejores promedios</h2><div class="ro-note">👁 Solo lectura · actualizado el ${new Date(d.loaded).toLocaleString('es-CL')}</div><div class="actions"><button type="button" class="btn" data-rk="honor">🏆 Destacar mejores promedios</button><button type="button" class="btn ghost sm" data-rk="print">🖨 Imprimir curso</button><button type="button" class="btn ghost sm" data-rk="csv">⬇ Exportar a Excel (CSV)</button></div><div id="rkViewBody"></div>`;
+  host.onclick=rkClick;renderRanking();}
+
+// ================= 🔐 accesos de solo lectura reutilizables (🏆 Promedios y 📒 Libro de notas) =================
+const ACC_UI={};
+function accHas(list){const S=STUDENT_SESSION;if(!S||!Array.isArray(list))return false;const u=S.uid||(window.FBX&&FBX.uid)||null;
+  return list.some(p=>p.uid?(u&&p.uid===u):stuNK(p.first,p.last)===stuNK(S.first,S.last)&&(!p.course||!S.course||sameCourse(p.course,S.course)));}
+function accBox(boxId,key,label){const box=document.getElementById(boxId);if(!box)return;const st=ACC_UI[key]=ACC_UI[key]||{pick:null,q:''};
+  const cur=Array.isArray(CFG[key])?CFG[key]:[];if(!st.pick)st.pick=new Set(cur.map(plPeopleKey));
+  const L=ecepRegistered().map(p=>Object.assign({},p,{pk:plPeopleKey(p)}));cur.forEach(p=>{const k=plPeopleKey(p);if(!L.some(x=>x.pk===k))L.push(Object.assign({},p,{pk:k}));});st.all=L;
+  const q=st.q.trim().toLowerCase(),vis=L.filter(p=>!q||`${p.first} ${p.last} ${p.user||''} ${p.course||''}`.toLowerCase().includes(q));const fb=!!(window.FBX&&FBX.role==='teacher');
+  box.innerHTML=`<summary><b>🔐 Acceso de otras personas</b> · ${cur.length?`${cur.length} persona(s) con acceso`:'nadie más tiene acceso'}</summary>
+   <p class="note">Solo tú (modo profesor) puedes cargar o cambiar ${esc(label)}. Marca a las personas registradas que podrán <b>verlo</b> (solo lectura): les aparecerá el botón en su espacio al entrar con su usuario. Lo que ya tengan asignado (ECEP, planilla, etc.) se mantiene. ${fb?'':'<b>Archivo sin conexión:</b> ven los datos de este mismo computador.'}</p>
+   ${cur.length?`<div class="ecep-card"><b>Con acceso ahora:</b> ${cur.map(p=>`<span class="pl-chip">${esc(p.last+', '+p.first)}${p.course?' · '+esc(p.course):''} <button type="button" class="btn ghost sm" data-acc="rm" data-key="${key}" data-k="${esc(plPeopleKey(p))}" title="Quitar acceso">✖</button></span>`).join(' ')}</div>`:''}
+   <div style="margin-top:8px"><label class="lbl">Buscar persona registrada</label><input data-accq="${key}" placeholder="nombre, apellido o usuario" value="${esc(st.q)}" style="width:100%"></div>
+   <div class="ecep-pick">${vis.length?vis.map(p=>`<label><input type="checkbox" data-acck="${key}" data-pk="${esc(p.pk)}"${st.pick.has(p.pk)?' checked':''}> <span><b>${esc(p.last)}, ${esc(p.first)}</b> <small class="muted">· ${esc(p.course||'sin curso')}${p.user?' · usuario '+esc(p.user):''}</small></span></label>`).join(''):'<p class="muted">No hay personas registradas con ese nombre.</p>'}</div>
+   <div class="actions"><button type="button" class="btn" data-acc="save" data-key="${key}">💾 Guardar accesos</button><span class="note" data-accmsg="${key}">${st.pick.size} marcada(s)</span></div>`;
+  box.dataset.label=label;}
+function accSave(key){const st=ACC_UI[key];if(!st)return;CFG[key]=(st.all||[]).filter(p=>st.pick.has(p.pk)).map(p=>({uid:p.uid||null,first:p.first,last:p.last,course:p.course||'',user:p.user||''}));saveCFG();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;const key=b.dataset.key,box=b.closest('details');const st=ACC_UI[key];if(!st)return;
+  if(b.dataset.acc==='save'){accSave(key);accBox(box.id,key,box.dataset.label);const m=box.querySelector(`[data-accmsg="${key}"]`);if(m)m.textContent=`✅ Accesos guardados: ${(CFG[key]||[]).length} persona(s).`;return;}
+  if(b.dataset.acc==='rm'){st.pick.delete(b.dataset.k);accSave(key);accBox(box.id,key,box.dataset.label);}});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.acck)return;const st=ACC_UI[t.dataset.acck];if(!st)return;if(t.checked)st.pick.add(t.dataset.pk);else st.pick.delete(t.dataset.pk);const m=t.closest('details').querySelector(`[data-accmsg="${t.dataset.acck}"]`);if(m)m.textContent=`${st.pick.size} marcada(s) · presiona «Guardar accesos»`;});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.accq)return;const key=t.dataset.accq,st=ACC_UI[key],box=t.closest('details');st.q=t.value;const pos=t.selectionStart;accBox(box.id,key,box.dataset.label);const i=box.querySelector(`[data-accq="${key}"]`);if(i){i.focus();try{i.setSelectionRange(pos,pos);}catch(_){}}});
+function accCardsHTML(){let h='';
+  if(accHas(CFG.rankAccess))h+=`<div class="asg-card"><b>🏆 Promedios y mejores promedios</b><div class="note">Promedios de cada estudiante por semestre con 3 decimales y cuadro de honor. Solo lectura.</div><div class="actions"><button class="btn" type="button" data-opentool="rank">🏆 Abrir promedios</button></div></div>`;
+  if(accHas(CFG.bookAccess))h+=`<div class="asg-card"><b>📒 Libro de notas</b><div class="note">Notas por asignatura de ambos semestres, promedios y cuadro de rendimiento. Solo lectura.</div><div class="actions"><button class="btn" type="button" data-opentool="book">📒 Abrir libro de notas</button></div></div>`;
+  return h;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-opentool]');if(!b)return;const t=b.dataset.opentool,host=document.getElementById('plHostS');
+  if(t==='rank'&&accHas(CFG.rankAccess)){show('planilla');rkOpenViewer(host);}
+  if(t==='book'&&accHas(CFG.bookAccess)){show('planilla');nbOpenViewer(host);}});
+// ================= 📒 Libro de notas (notas N1…, X̄1, X̄2, X̄F por asignatura + cuadro de rendimiento) =================
+const NB_KEY='tae.notebook.v1',NB_UI={tab:null,sub:null,view:null};
+function nbLoad(){try{return JSON.parse(localStorage.getItem(NB_KEY)||'null');}catch(e){return null;}}
+function nbSave(d){try{localStorage.setItem(NB_KEY,JSON.stringify(d));return true;}catch(e){alert('No se pudo guardar en este navegador: '+e.message);return false;}}
+function nbData(){return NB_UI.view||nbLoad();}
+function nbParseSheet(sh){const R=sh.rows;let hi=-1;for(let i=0;i<Math.min(R.length,25);i++){if((R[i]||[]).some(v=>/^apellido paterno$/i.test(String(v||'').trim()))){hi=i;break;}}if(hi<0)return null;
+  const H=R[hi]||[],S=R[hi+1]||[],f=re=>H.findIndex(v=>re.test(String(v||'').trim())),lab=v=>String(v||'').normalize('NFD').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+  const c={ap:f(/^apellido paterno$/i),am:f(/^apellido materno$/i),nom:f(/^nombres?$/i),run:f(/^run$/i),dv:f(/^d[ií]gito/i),nl:f(/^n.{0,3}de lista$/i),curso:f(/^curso$/i),nivel:f(/^nivel/i),sit:f(/^situaci[oó]n final$/i),obs:f(/^observaciones$/i),pg:f(/^promedio general$/i)};
+  const info=Math.max(...Object.values(c),f(/^asistencia/i),f(/^d[ií]as/i)),W=Math.max(H.length,S.length),st=[];for(let j=info+1;j<W;j++)if(String(H[j]??'').trim())st.push(j);
+  const subs=st.map((a,k)=>{const b=k+1<st.length?st[k+1]:W,o={name:String(H[a]).trim(),c1:[],c2:[],x1:-1,x2:-1,xf:-1};let sem=1;
+    for(let j=a;j<b;j++){const l=lab(S[j]);if(/^N\d+$/.test(l))(sem===1?o.c1:o.c2).push(j);else if(l==='X1'){o.x1=j;sem=2;}else if(l==='X2'){o.x2=j;sem=3;}else if(l==='XF')o.xf=j;}return o;}).filter(o=>o.x1>=0||o.x2>=0||o.xf>=0);
+  if(!subs.length)return null;const studs=[],rows=subs.map(()=>[]);let curso='';
+  for(let i=hi+2;i<R.length;i++){const r=R[i]||[];const ap=String(r[c.ap]??'').trim(),nom=String(r[c.nom]??'').trim();if(!ap||!nom)continue;if(c.nl>=0&&typeof r[c.nl]!=='number'&&!(c.run>=0&&r[c.run]))continue;
+    const sit=c.sit>=0?String(r[c.sit]??''):'',obs=c.obs>=0?String(r[c.obs]??''):'';if(/retir/i.test(sit)||/^RET/i.test(obs))continue;if(c.curso>=0&&r[c.curso])curso=curso||String(r[c.curso]);
+    studs.push({nl:c.nl>=0?r[c.nl]:null,name:[ap,c.am>=0?String(r[c.am]??'').trim():'',nom].filter(Boolean).join(' ')});
+    subs.forEach((o,k)=>rows[k].push([o.c1.map(j=>rkNum(r[j])),o.c2.map(j=>rkNum(r[j])),o.x1>=0?rkNum(r[o.x1]):null,o.x2>=0?rkNum(r[o.x2]):null,o.xf>=0?rkNum(r[o.xf]):null]));}
+  const C=plRegCourse(curso)||plRegCourse(sh.name),label=C?`${C.g}° ${C.medio?'Medio':'Básico'}${C.letter?' '+C.letter:''}`:sh.name;
+  return {key:C?(C.medio?'m':'b')+String(C.g).padStart(2,'0')+(C.letter||''):sh.name.replace(/[^A-Za-z0-9]/g,''),label,studs,subs:subs.map((o,k)=>({name:o.name,n1:o.c1.length,n2:o.c2.length,rows:rows[k]}))};}
+async function nbImport(file){const msg=document.getElementById('nbMsg');msg.innerHTML='📊 Leyendo el Excel…';
+  let sheets;try{sheets=await plXlsxSheets(file);}catch(e){msg.innerHTML='❌ No se pudo leer el archivo: '+esc(e.message||String(e));return;}
+  const seen=new Set(),courses=[];sheets.filter(s=>!/todos|promedios|riesgo/i.test(s.name)).forEach(sh=>{const p=nbParseSheet(sh);if(!p||!p.studs.length||seen.has(p.key))return;seen.add(p.key);courses.push(p);});
+  if(!courses.length){msg.innerHTML='❌ No encontré pestañas de cursos con «Apellido paterno» y notas N1… / X̄1 / X̄2 / X̄F.';return;}
+  courses.sort((a,b)=>a.key.localeCompare(b.key,'es',{numeric:true}));const d={file:file.name,loaded:Date.now(),courses};if(!nbSave(d))return;
+  NB_UI.view=null;NB_UI.tab=courses[0].key;NB_UI.sub=null;msg.innerHTML=`✅ ${courses.length} curso(s), ${courses.reduce((a,c)=>a+c.studs.length,0)} estudiantes, ${courses.reduce((a,c)=>a+c.subs.length,0)} hojas de asignatura.`;renderNotebook();nbPublish(d);}
+const NB_RANGES=[['6,1 – 7,0',v=>v>6],['5,1 – 6,0',v=>v>5&&v<=6],['4,1 – 5,0',v=>v>4&&v<=5],['3,1 – 4,0',v=>v>3&&v<=4],['2,1 – 3,0',v=>v>2&&v<=3],['1,0 – 2,0',v=>v<=2]];
+function nbG(v){return v==null?'':`<span class="${v<4?'nb-red':'nb-blue'}">${(+v).toFixed(1).replace('.',',')}</span>`;}
+function nbSheetHTML(c,s){const N1=Math.max(s.n1,0),N2=Math.max(s.n2,0);
+  const head=`<tr><th class="nb-subj">${esc(s.name.toUpperCase())}</th>${N1?`<th class="nb-s1" colspan="${N1}">PRIMER SEMESTRE</th>`:''}${N2?`<th class="nb-s2" colspan="${N2}">SEGUNDO SEMESTRE</th>`:''}<th class="nb-av" colspan="3">PROMEDIOS</th></tr>
+    <tr><th class="nb-nh">Nombre del Estudiante</th>${Array.from({length:N1},(_,i)=>`<th class="nb-s1">Nota ${i+1}</th>`).join('')}${Array.from({length:N2},(_,i)=>`<th class="nb-s2">Nota ${i+1}</th>`).join('')}<th class="nb-ps">PS1</th><th class="nb-ps">PS2</th><th class="nb-ps">X</th></tr>`;
+  const body=c.studs.map((st,i)=>{const r=s.rows[i]||[[],[],null,null,null];return `<tr><td class="nb-name">${esc(st.name)}</td>${Array.from({length:N1},(_,k)=>`<td class="nb-s1">${nbG(r[0][k])}</td>`).join('')}${Array.from({length:N2},(_,k)=>`<td class="nb-s2">${nbG(r[1][k])}</td>`).join('')}<td class="nb-ps">${nbG(r[2])}</td><td class="nb-ps">${nbG(r[3])}</td><td class="nb-ps"><b>${nbG(r[4])}</b></td></tr>`;}).join('');
+  const cnt=k=>NB_RANGES.map(([,t])=>s.rows.filter(r=>r[k]!=null&&t(r[k])).length),tot=k=>s.rows.filter(r=>r[k]!=null).length;const A=[cnt(2),cnt(3),cnt(4)],T=[tot(2),tot(3),tot(4)],pc=(n,t)=>t?(n/t*100).toFixed(1).replace('.',','):'0,0';
+  const cuadro=`<table class="nb-cr"><thead><tr><th colspan="7">Cuadro de rendimiento</th></tr><tr><th>Rango de calificaciones</th><th>1° P.</th><th>%</th><th>2° P.</th><th>%</th><th>P. F.</th><th>%</th></tr></thead><tbody>${NB_RANGES.map(([l],i)=>`<tr><td>${l}</td>${[0,1,2].map(k=>`<td>${A[k][i]}</td><td>${pc(A[k][i],T[k])}</td>`).join('')}</tr>`).join('')}<tr class="nb-tot"><td>Total</td>${[0,1,2].map(k=>`<td>${T[k]}</td><td>${T[k]?'100,0':'0,0'}</td>`).join('')}</tr></tbody></table>
+    <p class="note" style="max-width:340px">1° P. = promedio 1er semestre (PS1) · 2° P. = promedio 2° semestre (PS2) · P. F. = promedio final (X). El % es sobre los estudiantes con promedio en cada columna.</p>`;
+  return `<div class="nb-wrap"><div class="nb-sheet"><div class="nb-cap">${esc(c.label)} · ${esc(s.name)}</div><table class="nb-t"><thead>${head}</thead><tbody>${body}</tbody></table></div><div class="nb-side">${cuadro}</div></div>`;}
+function renderNotebook(){const box=document.getElementById(NB_UI.view?'nbViewBody':'nbBody');if(!box)return;const d=nbData();
+  const info=NB_UI.view?null:document.getElementById('nbInfo');if(info)info.innerHTML=d?`Archivo cargado: <b>${esc(d.file)}</b> · ${new Date(d.loaded).toLocaleString('es-CL')}`:'';
+  if(!d){box.innerHTML='<p class="muted">Sube el Excel «Registro de Promedios y Situación Final» (con las notas N1, N2…) para ver el libro de notas.</p>';return;}
+  if(!d.courses.some(c=>c.key===NB_UI.tab))NB_UI.tab=d.courses[0].key;const c=d.courses.find(x=>x.key===NB_UI.tab);if(!c.subs.some(s=>s.name===NB_UI.sub))NB_UI.sub=c.subs[0].name;const s=c.subs.find(x=>x.name===NB_UI.sub);
+  box.innerHTML=`<div class="rk-tabs">${d.courses.map(x=>`<button type="button" class="chip${x.key===NB_UI.tab?' on':''}" data-nb="tab" data-k="${esc(x.key)}">${esc(x.label)}</button>`).join('')}</div>
+    <div class="rk-tabs nb-subs">${c.subs.map(x=>`<button type="button" class="chip${x.name===NB_UI.sub?' on':''}" data-nb="sub" data-k="${esc(x.name)}">${esc(rkAbbr(x.name))}</button>`).join('')}</div>${nbSheetHTML(c,s)}`;}
+const NB_PRINT_CSS=`body{font-family:Arial,sans-serif;margin:0;color:#111}.pg{page-break-after:always;break-after:page;padding:2mm}.nb-wrap{display:flex;gap:6mm;align-items:flex-start}.nb-cap{font-weight:bold;margin:0 0 3px}table{border-collapse:collapse}th,td{border:1px solid #333;padding:1.5px 3px;text-align:center;font-size:8pt}.nb-name{text-align:left;white-space:nowrap;font-size:8pt}.nb-subj{background:#ffff00}.nb-nh{background:#ffff00;text-align:center}.nb-s1,.nb-s2{border-color:#333}.nb-av,.nb-ps{background:#ffff00}td.nb-ps{background:#fff}.nb-red{color:#e00000;font-weight:bold}.nb-blue{color:#1d7fe0;font-weight:bold}.nb-cr th{background:#fff;border:1px solid #c00}.nb-cr td{border:1px solid #c00}.nb-tot td{font-weight:bold}.note{font-size:7.5pt;color:#555}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:letter landscape;margin:7mm}`;
+function nbPrint(all){const d=nbData();if(!d)return;const c=d.courses.find(x=>x.key===NB_UI.tab);if(!c)return;const subs=all?c.subs:c.subs.filter(s=>s.name===NB_UI.sub);
+  const w=window.open('','_blank');if(!w){alert('El navegador bloqueó la ventana: permite las ventanas emergentes para imprimir.');return;}
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Libro de notas · ${esc(c.label)}</title><style>${NB_PRINT_CSS}</style></head><body>${subs.map(s=>`<div class="pg">${nbSheetHTML(c,s)}</div>`).join('')}<script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close();}
+function nbClick(e){const b=e.target.closest('[data-nb]');if(!b)return;const a=b.dataset.nb;
+  if(a==='tab'){NB_UI.tab=b.dataset.k;NB_UI.sub=null;renderNotebook();return;}
+  if(a==='sub'){NB_UI.sub=b.dataset.k;renderNotebook();return;}
+  if(a==='print'){nbPrint(false);return;}if(a==='printall'){nbPrint(true);return;}
+  if(a==='clear'){if(NB_UI.view)return;if(confirm('¿Borrar el libro de notas cargado en este navegador?')){try{localStorage.removeItem(NB_KEY);}catch(err){}document.getElementById('nbMsg').textContent='';renderNotebook();}return;}}
+async function nbPublish(d){if(!(window.FBX&&FBX.role==='teacher'&&FBX.setConfigDoc))return;const m=document.getElementById('nbMsg');
+  try{for(const c of d.courses){const json=JSON.stringify(c);if(json.length>950000)throw new Error(`${c.label} es demasiado grande`);await FBX.setConfigDoc('nb_c_'+c.key,{json,updated:Date.now()});}
+    await FBX.setConfigDoc('nb_index',{json:JSON.stringify({file:d.file,loaded:d.loaded,courses:d.courses.map(c=>c.key)}),updated:Date.now()});if(m)m.innerHTML+='<br>☁️ Publicado: las personas con acceso ya ven esta versión.';}
+  catch(e){if(m)m.innerHTML+='<br>⚠️ No se pudo publicar para las personas con acceso: '+esc(e.message||String(e));}}
+async function nbFromCloud(){const ix=await FBX.getConfigDoc('nb_index');if(!ix||!ix.json)return null;const I=JSON.parse(ix.json),courses=[];for(const k of I.courses){const doc=await FBX.getConfigDoc('nb_c_'+k);if(doc&&doc.json)courses.push(JSON.parse(doc.json));}return courses.length?{file:I.file,loaded:I.loaded,courses}:null;}
+async function nbOpenSection(){NB_UI.view=null;renderNotebook();accBox('nbAcc','bookAccess','📒 el libro de notas');
+  if(!nbLoad()&&window.FBX&&FBX.role==='teacher'&&FBX.getConfigDoc){try{const d=await nbFromCloud();if(d){nbSave(d);renderNotebook();}}catch(e){}}}
+async function nbOpenViewer(host){host.innerHTML='<p class="muted">Cargando…</p>';let d=null;
+  if(window.FBX&&FBX.uid&&FBX.getConfigDoc){try{d=await nbFromCloud();}catch(e){host.innerHTML='<p class="sc-bad">⚠️ No se pudo cargar. Revisa tu conexión.</p>';return;}}else d=nbLoad();
+  if(!d){host.innerHTML='<p class="muted">El profesor todavía no ha publicado el libro de notas.</p>';return;}
+  NB_UI.view=d;NB_UI.tab=null;NB_UI.sub=null;
+  host.innerHTML=`<h2>📒 Libro de notas</h2><div class="ro-note">👁 Solo lectura · actualizado el ${new Date(d.loaded).toLocaleString('es-CL')}</div><div class="actions"><button type="button" class="btn ghost sm" data-nb="print">🖨 Imprimir esta asignatura</button><button type="button" class="btn ghost sm" data-nb="printall">🖨 Imprimir todas las asignaturas del curso</button></div><div id="nbViewBody"></div>`;
+  host.onclick=nbClick;renderNotebook();}
+{const p=document.getElementById('sub-notebook');if(p){p.addEventListener('click',nbClick);const i=document.getElementById('nbIn');if(i)i.addEventListener('change',()=>{const f=i.files[0];i.value='';if(f)nbImport(f);});}}
 
 function stuAssignForm(c,nsel){const A=STU.assign,groups={};RT_BANK.forEach(r=>{const g=(r.tenses||[]).map(t=>AB_LABEL[t]||t).join(' + ')||'Otras';(groups[g]=groups[g]||[]).push(r);});
   return `<div class="stu-form"><b>📝 Asignar una lectura a ${nsel?`los ${nsel} estudiantes seleccionados`:`todo el curso (${STU.list.filter(s=>s.course===c&&s.estado==='activo').length} activos)`}</b>
