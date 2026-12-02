@@ -18924,7 +18924,7 @@ function rkParseSheet(sh){const R=sh.rows;let hi=-1;for(let i=0;i<Math.min(R.len
   const C=plRegCourse(curso)||plRegCourse(sh.name);
   const label=C?`${C.g}° ${C.medio?'Medio':'Básico'}${C.letter?' '+C.letter:''}`:sh.name;
   return {key:C?(C.medio?'m':'b')+String(C.g).padStart(2,'0')+(C.letter||''):sh.name,label,nivel,subs:subs.map(s=>({name:s.name,ex:s.ex})),studs};}
-function rkRank(studs){const r3=v=>v==null?null:Math.round(v*1000)/1000;const L=studs.filter(s=>s.pf!=null).slice().sort((a,b)=>r3(b.pf)-r3(a.pf));const pl=new Map();let prev=null,place=0;L.forEach((s,i)=>{const v=r3(s.pf);if(v!==prev){place=i+1;prev=v;}pl.set(s,place);});return pl;}
+function rkRank(studs){const r3=v=>v==null?null:Math.round(v*1000)/1000;const L=studs.filter(s=>s.pf!=null).slice().sort((a,b)=>r3(b.pf)-r3(a.pf));const pl=new Map();let prev=null,place=0;L.forEach(s=>{const v=r3(s.pf);if(v!==prev){place++;prev=v;}pl.set(s,place);});return pl;}
 function rkFull(s){return [s.nom,s.ap,s.am].filter(Boolean).join(' ');}
 function rkMedal(p){return p===1?'🥇 1°':p===2?'🥈 2°':p===3?'🥉 3°':'';}
 async function rkImport(file){const msg=document.getElementById('rkMsg');msg.innerHTML='📊 Leyendo el Excel…';
