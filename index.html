@@ -1056,6 +1056,7 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
     <details class="sc-box" id="plAcc"></details>
     <div class="sc-box" id="plShare"></div>
     <div class="sc-box" id="plSige"><h2>📥 Cargar desde el SIGE</h2><p class="note">Elige uno o varios PDF «Lista de Curso» descargados del SIGE. Se cargan solos los <b>nombres y apellidos, RUT, curso y profesor(a) jefe</b> en la pestaña del nivel que corresponde (1° a 8° básico), en el orden del número de lista. Si el estudiante ya estaba (mismo RUT), solo se actualizan sus datos y <b>se conservan sus notas y asistencia</b>. Los estudiantes retirados no se incluyen.</p><label class="btn">📄 Elegir PDF del SIGE<input type="file" id="plSigeIn" accept=".pdf,application/pdf" multiple hidden></label><div class="note" id="plSigeMsg"></div></div>
+    <div class="sc-box" id="plReg"><h2>📊 Cargar notas desde Excel</h2><p class="note">Sube el Excel <b>«Registro de Promedios y Situación Final»</b> con todas las pestañas de cursos. Se cargan solos, en el curso y la asignatura que corresponde, los promedios <b>X̄1</b> y <b>X̄2</b> de cada asignatura y la <b>Asistencia anual</b>. Cada estudiante se reconoce por su RUT (o por su nombre completo si no hay RUT), sin importar en qué número de lista parta el curso. Antes de cargar verás un resumen para elegir los cursos.</p><label class="btn">📊 Elegir Excel (.xlsx)<input type="file" id="plRegIn" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label><div class="note" id="plRegMsg"></div></div>
     <div id="plHost"></div>
   </div>
   <div id="sub-asg" class="panel hidden">
@@ -18810,6 +18811,67 @@ async function plImportSige(files){const out=[];let lastCid=null;
   const m=document.getElementById('plSigeMsg');if(m)m.innerHTML=out.join('<br>')+(lastCid?'<br>Las notas y la asistencia que ya tenías se conservan.':'');
   if(lastCid){const host=document.getElementById('plHost');if(host){host.innerHTML='';plMount(host);const fr=host.querySelector('iframe.pl-frame');if(fr)fr.addEventListener('load',()=>{try{fr.contentWindow.switchCourse(lastCid);}catch(e){}},{once:true});}plSchedulePublish();}}
 {const i=document.getElementById('plSigeIn');if(i)i.addEventListener('change',()=>{const fs=[...i.files];i.value='';if(fs.length){const m=document.getElementById('plSigeMsg');if(m)m.textContent='📥 Leyendo '+fs.length+' PDF…';plImportSige(fs);}});}
+// ---------- 📊 cargar notas X̄1 / X̄2 y asistencia anual desde el Excel «Registro de Promedios y Situación Final» ----------
+function plColIdx(ref){const m=/^([A-Z]+)/.exec(ref||'');if(!m)return 0;let n=0;for(const ch of m[1])n=n*26+ch.charCodeAt(0)-64;return n-1;}
+async function plXlsxSheets(file){const z=await ecepUnzip(await file.arrayBuffer());const P=x=>new DOMParser().parseFromString(x,'application/xml');
+  const ssx=await z.read('xl/sharedStrings.xml'),strs=[];if(ssx)[...P(ssx).getElementsByTagName('si')].forEach(si=>strs.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join('')));
+  const wbx=await z.read('xl/workbook.xml'),relx=await z.read('xl/_rels/workbook.xml.rels');if(!wbx)throw new Error('no es un archivo Excel (.xlsx) válido');
+  const rmap={};if(relx)[...P(relx).getElementsByTagName('Relationship')].forEach(r=>rmap[r.getAttribute('Id')]=r.getAttribute('Target'));
+  const out=[];for(const s of [...P(wbx).getElementsByTagName('sheet')]){const rid=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+    let t=(rmap[rid]||'').replace(/^\//,'');if(t&&!t.startsWith('xl/'))t='xl/'+t;const x=t?await z.read(t):null;if(!x)continue;const rows=[];
+    [...P(x).getElementsByTagName('row')].forEach(r=>{const ri=(+r.getAttribute('r')||rows.length+1)-1,arr=[];[...r.getElementsByTagName('c')].forEach(c=>{const col=plColIdx(c.getAttribute('r')),ty=c.getAttribute('t'),v=c.getElementsByTagName('v')[0],is=c.getElementsByTagName('is')[0];let val=null;
+      if(ty==='s'&&v)val=strs[+v.textContent];else if(ty==='inlineStr'&&is)val=is.textContent;else if((ty==='str'||ty==='e')&&v)val=v.textContent;else if(v){const n=parseFloat(v.textContent);val=isNaN(n)?v.textContent:n;}arr[col]=val;});rows[ri]=arr;});
+    out.push({name:s.getAttribute('name'),rows});}
+  return out;}
+function plSubId(h){const t=String(h||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  if(/lengua/.test(t))return 'len';if(/ingl/.test(t))return 'ing';if(/matem/.test(t))return 'mat';if(/ciencias nat/.test(t))return 'nat';if(/historia/.test(t))return 'his';if(/tecnolog/.test(t))return 'tec';
+  if(/^artes/.test(t))return 'art';if(/musica/.test(t))return 'mus';if(/educacion fisica/.test(t))return 'efi';if(/religion/.test(t))return 'rel';if(/orientacion/.test(t))return 'ori';return null;}
+function plRegCourse(c){const a=plSigeCourse(c);if(a)return a;const m=/^\s*(\d{1,2})\s*°\s*([A-Z])?\s*$/i.exec(String(c||''));return m?{g:+m[1],medio:false,letter:(m[2]||'').toUpperCase(),short:m[1]+'°'+(m[2]||'').toUpperCase()}:null;}
+function plGradeStr(v){if(v===null||v===undefined||v==='')return null;const n=typeof v==='number'?v:parseFloat(String(v).replace(',','.'));if(isNaN(n)||n<1||n>7)return null;return (Math.round((n+Number.EPSILON)*10)/10).toFixed(1).replace('.',',');}
+function plAttStr(v){if(v===null||v===undefined||v==='')return null;let n=typeof v==='number'?v:parseFloat(String(v).replace('%','').replace(',','.'));if(isNaN(n))return null;if(typeof v==='number'&&n<=1)n*=100;return String(Math.round(n));}
+function plParseRegSheet(sh){const R=sh.rows;let hi=-1;for(let i=0;i<Math.min(R.length,25);i++){if((R[i]||[]).some(v=>/^apellido paterno$/i.test(String(v||'').trim()))){hi=i;break;}}if(hi<0)return null;
+  const H=R[hi]||[],S=R[hi+1]||[],f=re=>H.findIndex(v=>re.test(String(v||'').trim())),xl=v=>String(v||'').normalize('NFD').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+  const c={ap:f(/^apellido paterno$/i),am:f(/^apellido materno$/i),nom:f(/^nombres?$/i),run:f(/^run$/i),dv:f(/^d[ií]gito/i),nl:f(/^n.{0,3}de lista$/i),curso:f(/^curso$/i),nivel:f(/^nivel/i),att:f(/^asistencia anual$/i),sit:f(/^situaci[oó]n final$/i),obs:f(/^observaciones$/i)};
+  const subs=[];for(let j=0;j<H.length;j++){const h=String(H[j]||'').trim();if(!h||/^(periodo|promedio)/i.test(h)||xl(S[j])!=='X1')continue;subs.push({name:h,id:plSubId(h),c1:j,c2:xl(S[j+1])==='X2'?j+1:-1});}
+  const studs=[];let curso='',nivel='';
+  for(let i=hi+2;i<R.length;i++){const r=R[i]||[];const ap=String(r[c.ap]??'').trim(),nom=String(r[c.nom]??'').trim();if(!ap||!nom)continue;if(c.nl>=0&&typeof r[c.nl]!=='number')continue;
+    if(c.curso>=0&&r[c.curso])curso=curso||String(r[c.curso]);if(c.nivel>=0&&r[c.nivel])nivel=nivel||String(r[c.nivel]);
+    const am=c.am>=0?String(r[c.am]??'').trim():'',run=c.run>=0&&r[c.run]!=null&&r[c.run]!==''?String(r[c.run]).replace(/\D/g,'')+(c.dv>=0&&r[c.dv]!=null?'-'+String(r[c.dv]).trim().toUpperCase():''):'';
+    const sit=c.sit>=0?String(r[c.sit]??''):'',obs=c.obs>=0?String(r[c.obs]??''):'';
+    const g={};subs.forEach(s=>{if(s.id)g[s.id]={s1:plGradeStr(r[s.c1]),s2:s.c2>=0?plGradeStr(r[s.c2]):null};});
+    studs.push({nl:c.nl>=0?r[c.nl]:null,name:[ap,am,nom].filter(Boolean).join(' '),ap,am,nom,run,att:c.att>=0?plAttStr(r[c.att]):null,ret:/retir/i.test(sit)||/^RET/i.test(obs),g});}
+  if(/media/i.test(nivel))return {sheet:sh.name,err:'es de Enseñanza Media'};
+  const C=plRegCourse(curso)||plRegCourse(sh.name);if(!C)return {sheet:sh.name,err:'no se reconoció el curso'};if(C.medio||C.g<1||C.g>8)return {sheet:sh.name,err:'la planilla es de 1° a 8° básico'};
+  return {sheet:sh.name,C,cid:C.g+'_basico',subs,studs};}
+function plFindRow(rows,s){let i=s.run?rows.findIndex(r=>r.rut&&plRutKey(r.rut)===plRutKey(s.run)):-1;if(i>=0)return i;const k=plNameKey(s.name);i=rows.findIndex(r=>r.name&&plNameKey(r.name)===k);if(i>=0)return i;
+  const tk=new Set(k.split(' '));const fn=plNameKey(s.nom).split(' ')[0];i=rows.findIndex(r=>{if(!r.name)return false;const t=plNameKey(r.name).split(' ');return t.length>=2&&t.includes(plNameKey(s.ap))&&(!s.am||t.includes(plNameKey(s.am)))&&t.includes(fn);});return i;}
+let PL_REG=null;
+async function plRegLoad(file){const msg=document.getElementById('plRegMsg');msg.innerHTML='📊 Leyendo el Excel…';
+  let sheets;try{sheets=await plXlsxSheets(file);}catch(e){msg.innerHTML='❌ No se pudo leer el archivo: '+esc(e.message||String(e));return;}
+  const seen=new Set(),list=[];sheets.filter(s=>!/todos|promedios|riesgo/i.test(s.name)).forEach(sh=>{const p=plParseRegSheet(sh);if(!p)return;if(p.err){list.push(p);return;}if(seen.has(p.cid))return;seen.add(p.cid);list.push(p);});
+  if(!list.some(p=>!p.err)){msg.innerHTML='❌ No encontré pestañas de cursos con columnas «Apellido paterno», «X̄1» y «X̄2».';return;}
+  PL_REG=list;
+  msg.innerHTML=`<b>Revisa y elige qué cursos cargar:</b><table class="tt" style="margin-top:6px"><thead><tr><th></th><th>Pestaña</th><th>Curso en la planilla</th><th>Estudiantes</th><th>Asignaturas que se cargan (X̄1 y X̄2)</th><th>Ya tiene notas</th></tr></thead><tbody>${list.map((p,i)=>{if(p.err)return `<tr><td></td><td>${esc(p.sheet)}</td><td colspan="4" class="muted">No se carga: ${esc(p.err)}</td></tr>`;
+      let rows=[];try{rows=JSON.parse(localStorage.getItem('liceo_edison_planilla_v3_'+p.cid)||'[]')||[];}catch(e){}const had=rows.filter(r=>r&&r.grades&&Object.values(r.grades).some(g=>g&&(g.s1||g.s2))).length;
+      const act=p.studs.filter(s=>!s.ret).length,nret=p.studs.length-act,ok=p.subs.filter(s=>s.id),no=p.subs.filter(s=>!s.id);
+      return `<tr><td><input type="checkbox" data-plreg="${i}" checked></td><td>${esc(p.sheet)}</td><td>${p.C.g}° básico</td><td>${act}${nret?` <small class="muted">(+${nret} retirado/s, no se cargan)</small>`:''}</td><td>${ok.map(s=>esc(s.name)).join(', ')}${no.length?`<br><small class="muted">Sin columna en la planilla: ${no.map(s=>esc(s.name)).join(', ')}</small>`:''}</td><td>${had?`⚠️ ${had} estudiante(s) con notas: se reemplazan por las del Excel`:'—'}</td></tr>`;}).join('')}</tbody></table>
+    <div class="actions"><button type="button" class="btn" id="plRegGo">✅ Cargar notas y asistencia de los cursos marcados</button><button type="button" class="btn ghost" id="plRegNo">Cancelar</button></div>`;
+  document.getElementById('plRegNo').onclick=()=>{PL_REG=null;msg.innerHTML='';};
+  document.getElementById('plRegGo').onclick=()=>{const pick=[...msg.querySelectorAll('[data-plreg]')].filter(x=>x.checked).map(x=>PL_REG[+x.dataset.plreg]);if(!pick.length){alert('Marca al menos un curso.');return;}plRegApply(pick);};}
+function plRegApply(list){const out=[];let last=null;
+  list.forEach(p=>{const KD='liceo_edison_planilla_v3_'+p.cid,KM='liceo_edison_meta_v3_'+p.cid;let rows=[];try{rows=JSON.parse(localStorage.getItem(KD)||'[]')||[];}catch(e){rows=[];}
+    while(rows.length<45)rows.push({name:'',rut:'',curso:'',att:'',grades:{}});rows.forEach(r=>{r.grades=r.grades||{};});
+    const has=r=>!!(r.name||r.rut||r.att||Object.values(r.grades||{}).some(g=>g&&(g.s1||g.s2)));let upd=0,add=0,full=0,ng=0;
+    p.studs.filter(s=>!s.ret).sort((a,b)=>(a.nl||0)-(b.nl||0)).forEach(s=>{let i=plFindRow(rows,s);
+      if(i<0){i=rows.findIndex(r=>!has(r));if(i<0){full++;return;}Object.assign(rows[i],{name:s.name,rut:s.run,curso:p.C.short});add++;}else upd++;
+      const r=rows[i];if(!r.rut&&s.run)r.rut=s.run;if(!r.curso)r.curso=p.C.short;if(s.att!==null)r.att=s.att;
+      Object.entries(s.g).forEach(([id,g])=>{const cur=r.grades[id]||{s1:'',s2:''};if(g.s1!==null){cur.s1=g.s1;ng++;}if(g.s2!==null){cur.s2=g.s2;ng++;}r.grades[id]=cur;});});
+    localStorage.setItem(KD,JSON.stringify(rows.slice(0,45)));
+    let meta={};try{meta=JSON.parse(localStorage.getItem(KM)||'{}')||{};}catch(e){}if(!meta.curso){meta.curso=p.C.g+'° básico'+(p.C.letter?' '+p.C.letter:'');localStorage.setItem(KM,JSON.stringify(meta));}
+    last=p.cid;out.push(`✅ ${p.C.g}° básico: ${upd} estudiante(s) actualizados${add?`, ${add} agregados`:''} · ${ng} notas cargadas${full?` · ⚠️ ${full} no cupieron (máx. 45)`:''}.`);});
+  const msg=document.getElementById('plRegMsg');msg.innerHTML=out.join('<br>')+'<br>Las asignaturas que no están en el Excel y las celdas vacías del Excel no se tocaron.';PL_REG=null;
+  if(last){const host=document.getElementById('plHost');if(host){host.innerHTML='';plMount(host);const fr=host.querySelector('iframe.pl-frame');if(fr)fr.addEventListener('load',()=>{try{fr.contentWindow.switchCourse(last);}catch(e){}},{once:true});}plSchedulePublish();}}
+{const i=document.getElementById('plRegIn');if(i)i.addEventListener('change',()=>{const f=i.files[0];i.value='';if(f)plRegLoad(f);});}
 
 function stuAssignForm(c,nsel){const A=STU.assign,groups={};RT_BANK.forEach(r=>{const g=(r.tenses||[]).map(t=>AB_LABEL[t]||t).join(' + ')||'Otras';(groups[g]=groups[g]||[]).push(r);});
   return `<div class="stu-form"><b>📝 Asignar una lectura a ${nsel?`los ${nsel} estudiantes seleccionados`:`todo el curso (${STU.list.filter(s=>s.course===c&&s.estado==='activo').length} activos)`}</b>
