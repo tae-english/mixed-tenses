@@ -4907,7 +4907,7 @@ const FBX = window.FBX = {
   teacherEmail: TEACHER_EMAIL, onResultsChange: null, toast,
   results: () => [...RES.values()],
   saveResult, replaceResults, flush, saveConfig, saveBank,
-  studentLogin, studentRegister, teacherLogin, signOut, resetTeacherPassword, refreshConfig, listStudents, logAccess, createStudentAccount, getConfigDoc, setConfigDoc, delConfigDocs
+  studentLogin, studentRegister, teacherLogin, signOut, resetTeacherPassword, refreshConfig, listStudents, logAccess, listAccess, createStudentAccount, getConfigDoc, setConfigDoc, delConfigDocs
 };
 
 function friendly(e){
@@ -4980,6 +4980,7 @@ function startListener(){
     snap.docChanges().forEach(ch => {
       const id = ch.doc.id;
       if(ch.type === 'removed'){ RES.delete(id); return; }
+      if(id.startsWith('acc_')) return;        // registro de accesos: no es un resultado
       if(PENDING.has(id)) return;              // hay una versión local más nueva
       try{ RES.set(id, JSON.parse(ch.doc.data().data)); }catch(e){}
     });
@@ -5014,15 +5015,33 @@ async function delConfigDocs(names){ if(FBX.role !== 'teacher') return; const b 
 let IPP = null, PAGE_LOGGED = null, LOGQ = Promise.resolve();
 function myIP(){ if(!IPP) IPP = Promise.race([fetch('https://api.ipify.org?format=json', { cache: 'no-store' }).then(r => r.json()).then(j => String(j.ip || '')), new Promise(r => setTimeout(() => r(''), 5000))]).catch(() => ''); return IPP; }
 function myDevice(){ const u = navigator.userAgent || ''; return /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac OS/.test(u) ? 'Mac' : /CrOS/.test(u) ? 'Chromebook' : /Linux/.test(u) ? 'Linux' : 'otro'; }
+function accAdd(cur, ev){ const n = Object.assign({}, (cur && cur.n) || {}); n[ev.s] = (n[ev.s] || 0) + 1; return { n, last: [ev].concat(Array.isArray(cur && cur.last) ? cur.last : []).slice(0, 60) }; }
+// Se guarda donde cada uno ya tiene permiso de escribir: el estudiante en su propio documento de «results» (acc_<uid>),
+// con los mismos campos que un resultado normal; el profesor en config/acc_teacher.
 async function logAccessNow(sec){
   try{
-    if(FBX.role !== 'student' || !FBX.uid) return;
-    const ref = doc(db, 'students', FBX.uid), ip = (await myIP()) || 'desconocida';
-    const s = await getDoc(ref); const cur = (s.exists() && s.data().acc) || {};
-    const n = Object.assign({}, cur.n || {}); n[sec] = (n[sec] || 0) + 1;
-    const last = [{ t: Date.now(), s: sec, ip, d: myDevice() }].concat(Array.isArray(cur.last) ? cur.last : []).slice(0, 60);
-    await setDoc(ref, { acc: { n, last } }, { merge: true });
+    if(!FBX.uid) return;
+    const ev = { t: Date.now(), s: sec, ip: (await myIP()) || 'desconocida', d: myDevice() };
+    if(FBX.role === 'teacher'){
+      const ref = doc(db, 'config', 'acc_teacher'); let cur = {};
+      try{ const s = await getDoc(ref); if(s.exists()) cur = JSON.parse(s.data().json || '{}'); }catch(e){}
+      await setDoc(ref, { json: JSON.stringify(accAdd(cur, ev)), updated: Date.now() }); return;
+    }
+    if(FBX.role !== 'student') return;
+    const P = FBX.profile || {}, id = 'acc_' + FBX.uid, ref = doc(db, 'results', id); let cur = {};
+    try{ const s = await getDoc(ref); if(s.exists()) cur = (JSON.parse(s.data().data || '{}').acc) || {}; }catch(e){}
+    const acc = accAdd(cur, ev);
+    await setDoc(ref, { uid: FBX.uid, first: P.first || '', last: P.last || '', course: P.course || '', start: 0, updated: Date.now(), status: 'access', grade: null,
+      data: JSON.stringify({ id, uid: FBX.uid, first: P.first || '', last: P.last || '', course: P.course || '', username: P.username || '', kind: 'access', acc }) });
   }catch(e){ console.warn('No se registró el acceso:', e); }
+}
+async function listAccess(){
+  if(FBX.role !== 'teacher') return { people: [], teacher: null };
+  const people = []; let teacher = null;
+  const s = await getDocs(query(collection(db, 'results'), where('status', '==', 'access')));
+  s.docs.forEach(d => { if(!d.id.startsWith('acc_')) return; try{ people.push(JSON.parse(d.data().data)); }catch(e){} });
+  try{ const c = await getDoc(doc(db, 'config', 'acc_teacher')); if(c.exists()) teacher = JSON.parse(c.data().json || '{}'); }catch(e){}
+  return { people, teacher };
 }
 function logAccess(sec){ LOGQ = LOGQ.then(() => logAccessNow(sec)); return LOGQ; }
 async function listStudents(){ if(FBX.role !== 'teacher') return []; const s = await getDocs(collection(db, 'students')); return s.docs.map(d => Object.assign({ uid: d.id }, d.data())); }
@@ -5033,7 +5052,7 @@ async function setRole(user, profile){
   FBX.uid = user ? user.uid : null; FBX.profile = null; FBX.role = 'none';
   if(user){
     const em = (user.email || '').toLowerCase();
-    if(em === TEACHER_EMAIL) FBX.role = 'teacher';
+    if(em === TEACHER_EMAIL){ FBX.role = 'teacher'; if(PAGE_LOGGED !== user.uid){ PAGE_LOGGED = user.uid; logAccess('page'); } }
     else{
       if(!profile){ try{ const s = await getDoc(doc(db, 'students', user.uid)); if(s.exists()) profile = s.data(); }catch(e){ console.error(e); } }
       if(profile){ FBX.role = 'student'; FBX.profile = { first: profile.first, last: profile.last, course: profile.course, username: profile.username, uid: user.uid }; if(PAGE_LOGGED !== user.uid){ PAGE_LOGGED = user.uid; logAccess('page'); } }
@@ -19119,8 +19138,15 @@ function axLog(sec){try{if(window.FBX&&FBX.role==='student'&&FBX.logAccess)FBX.l
 function axWhen(t){try{return new Date(t).toLocaleString('es-CL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch(e){return '';}}
 async function renderAccess(){const box=document.getElementById('axBody');if(!box)return;
   if(!(window.FBX&&FBX.role==='teacher')){box.innerHTML='<p class="muted">El registro de accesos funciona solo con la página en línea (GitHub Pages) y con tu sesión de profesor.</p>';return;}
-  box.innerHTML='<p class="muted">Cargando accesos…</p>';let L=[];try{L=await FBX.listStudents();}catch(e){box.innerHTML='<p class="sc-bad">⚠️ No se pudo leer el registro: '+esc(e.message||String(e))+'</p>';return;}
-  AX_UI.data=L;axPaint();}
+  box.innerHTML='<p class="muted">Cargando accesos…</p>';let L=[],A={people:[],teacher:null};
+  try{L=await FBX.listStudents();}catch(e){}
+  try{A=await FBX.listAccess();}catch(e){box.innerHTML='<p class="sc-bad">⚠️ No se pudo leer el registro: '+esc(e.message||String(e))+'</p>';return;}
+  const by=new Map(L.map(p=>[p.uid,Object.assign({},p,{acc:p.acc||{}})]));
+  A.people.forEach(o=>{const p=by.get(o.uid)||{uid:o.uid,first:o.first||'',last:o.last||'',course:o.course||'',username:o.username||''};const old=(by.get(o.uid)||{}).acc||{};
+    const n=Object.assign({},old.n||{});Object.entries((o.acc||{}).n||{}).forEach(([k,v])=>n[k]=(n[k]||0)+v);
+    p.acc={n,last:((o.acc||{}).last||[]).concat(old.last||[]).sort((x,y)=>y.t-x.t).slice(0,60)};by.set(o.uid,p);});
+  const out=[...by.values()];if(A.teacher&&A.teacher.last&&A.teacher.last.length)out.unshift({uid:'__teacher',first:'modo teacher',last:'👨‍🏫 Profesor',course:'',username:'',acc:A.teacher});
+  AX_UI.data=out;axPaint();}
 function axPaint(){const box=document.getElementById('axBody');if(!box||!AX_UI.data)return;const K=Object.keys(AX_SEC);
   const q=AX_UI.q.trim().toLowerCase();let L=AX_UI.data.map(p=>Object.assign({},p,{acc:p.acc||{}}));
   const tot={};K.forEach(k=>tot[k]=L.reduce((a,p)=>a+((p.acc.n||{})[k]||0),0));
