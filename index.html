@@ -1081,7 +1081,7 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
   <div id="sub-access" class="panel hidden">
     <h1>📊 Accesos</h1>
     <p class="muted">Quién entró, desde qué <b>IP</b> y cuántas veces abrió la página, la 📝 ECEP, la 📑 Planilla, los 🏆 Promedios y el 📒 Libro de notas. Se registra cada vez que alguien entra con su usuario (las visitas sin iniciar sesión no se pueden registrar). Solo tú ves esta pestaña.</p>
-    <div class="sc-box"><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-ax="refresh">🔄 Actualizar</button><button type="button" class="btn ghost sm" data-ax="csv">⬇️ Descargar CSV</button></div>
+    <div class="sc-box"><div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-ax="refresh">🔄 Actualizar</button><button type="button" class="btn ghost sm" data-ax="csv">⬇️ Descargar CSV</button><button type="button" class="btn ghost sm" data-ax="diag">🔧 Probar el registro</button></div><div id="axDiag"></div>
     <p class="note">La IP muestra la conexión a internet, no a la persona: todos los equipos del liceo suelen salir con la misma IP, y en celulares con datos móviles la IP cambia seguido. Úsala como pista, no como prueba.</p></div>
     <div id="axBody"></div>
   </div>
@@ -4907,7 +4907,7 @@ const FBX = window.FBX = {
   teacherEmail: TEACHER_EMAIL, onResultsChange: null, toast,
   results: () => [...RES.values()],
   saveResult, replaceResults, flush, saveConfig, saveBank,
-  studentLogin, studentRegister, teacherLogin, signOut, resetTeacherPassword, refreshConfig, listStudents, logAccess, listAccess, createStudentAccount, getConfigDoc, setConfigDoc, delConfigDocs
+  studentLogin, studentRegister, teacherLogin, signOut, resetTeacherPassword, refreshConfig, listStudents, logAccess, listAccess, accDiag, createStudentAccount, getConfigDoc, setConfigDoc, delConfigDocs
 };
 
 function friendly(e){
@@ -5018,22 +5018,37 @@ function myDevice(){ const u = navigator.userAgent || ''; return /iPhone|iPad/.t
 function accAdd(cur, ev){ const n = Object.assign({}, (cur && cur.n) || {}); n[ev.s] = (n[ev.s] || 0) + 1; return { n, last: [ev].concat(Array.isArray(cur && cur.last) ? cur.last : []).slice(0, 60) }; }
 // Se guarda donde cada uno ya tiene permiso de escribir: el estudiante en su propio documento de «results» (acc_<uid>),
 // con los mismos campos que un resultado normal; el profesor en config/acc_teacher.
+function accNote(k, o){ try{ localStorage.setItem(k + '.' + (FBX.role === 'teacher' ? 'teacher' : 'student'), JSON.stringify(Object.assign({ t: Date.now(), role: FBX.role, who: FBX.profile ? (FBX.profile.first + ' ' + FBX.profile.last) : (FBX.role === 'teacher' ? 'profesor' : '') }, o))); }catch(e){} }
 async function logAccessNow(sec){
+  let step = 'inicio';
   try{
     if(!FBX.uid) return;
     const ev = { t: Date.now(), s: sec, ip: (await myIP()) || 'desconocida', d: myDevice() };
     if(FBX.role === 'teacher'){
       const ref = doc(db, 'config', 'acc_teacher'); let cur = {};
       try{ const s = await getDoc(ref); if(s.exists()) cur = JSON.parse(s.data().json || '{}'); }catch(e){}
-      await setDoc(ref, { json: JSON.stringify(accAdd(cur, ev)), updated: Date.now() }); return;
+      step = 'guardar (profesor)'; await setDoc(ref, { json: JSON.stringify(accAdd(cur, ev)), updated: Date.now() }); accNote('tae.accOk', { sec, ip: ev.ip }); return;
     }
     if(FBX.role !== 'student') return;
     const P = FBX.profile || {}, id = 'acc_' + FBX.uid, ref = doc(db, 'results', id); let cur = {};
     try{ const s = await getDoc(ref); if(s.exists()) cur = (JSON.parse(s.data().data || '{}').acc) || {}; }catch(e){}
-    const acc = accAdd(cur, ev);
+    const acc = accAdd(cur, ev); step = 'guardar (estudiante)';
     await setDoc(ref, { uid: FBX.uid, first: P.first || '', last: P.last || '', course: P.course || '', start: 0, updated: Date.now(), status: 'access', grade: null,
       data: JSON.stringify({ id, uid: FBX.uid, first: P.first || '', last: P.last || '', course: P.course || '', username: P.username || '', kind: 'access', acc }) });
-  }catch(e){ console.warn('No se registró el acceso:', e); }
+    accNote('tae.accOk', { sec, ip: ev.ip });
+  }catch(e){ console.warn('No se registró el acceso:', e); accNote('tae.accErr', { sec, step, code: (e && e.code) || '', msg: String((e && e.message) || e).slice(0, 300) }); }
+}
+// Diagnóstico visible en 📊 Accesos: prueba cada paso y muestra el error exacto
+async function accDiag(){
+  const out = [], t0 = Date.now();
+  try{ const ip = await myIP(); out.push(['Consultar la IP (api.ipify.org)', ip ? 'OK · ' + ip : 'FALLÓ: no respondió (red del liceo o bloqueador de anuncios). El registro igual se guarda, con IP «desconocida».']); }catch(e){ out.push(['Consultar la IP', 'FALLÓ: ' + e.message]); }
+  out.push(['Sesión en la nube', FBX.uid ? 'OK · rol ' + FBX.role : 'FALLÓ: no hay sesión iniciada']);
+  try{ const ref = doc(db, 'config', 'acc_teacher'); let cur = {}; try{ const s = await getDoc(ref); if(s.exists()) cur = JSON.parse(s.data().json || '{}'); }catch(e){}
+    await setDoc(ref, { json: JSON.stringify(accAdd(cur, { t: Date.now(), s: 'test', ip: (await myIP()) || 'desconocida', d: myDevice() })), updated: Date.now() }); out.push(['Guardar registro del profesor', 'OK']); }
+  catch(e){ out.push(['Guardar registro del profesor', 'FALLÓ: ' + ((e && e.code) || '') + ' ' + String((e && e.message) || e).slice(0, 200)]); }
+  try{ const s = await getDocs(query(collection(db, 'results'), where('status', '==', 'access'))); out.push(['Leer registros de estudiantes', 'OK · ' + s.docs.length + ' persona(s) con registro']); }
+  catch(e){ out.push(['Leer registros de estudiantes', 'FALLÓ: ' + ((e && e.code) || '') + ' ' + String((e && e.message) || e).slice(0, 200)]); }
+  return out;
 }
 async function listAccess(){
   if(FBX.role !== 'teacher') return { people: [], teacher: null };
@@ -18988,15 +19003,15 @@ async function rkImport(file,also){const msg=document.getElementById('rkMsg');ms
 function rkCourseTable(c){const pl=rkRank(c.studs);const subs=c.subs;
   const L=c.studs.slice();if(RK_UI.sort==='pf'){const r3=v=>v==null?-1:Math.round(v*1000)/1000;L.sort((a,b)=>r3(b.pf)-r3(a.pf)||(a.nl??999)-(b.nl??999));}else L.sort((a,b)=>(a.nl??999)-(b.nl??999));
   return `<div style="overflow:auto"><table class="tt rk-t"><thead><tr><th>N°</th><th>Estudiante</th>${subs.map(s=>`<th title="${esc(s.name)}${s.ex?' (no cuenta para el promedio)':''}" class="${s.ex?'rk-ex':''}">${esc(rkAbbr(s.name))}<br><small>X̄F</small></th>`).join('')}<th>Prom.<br>1er sem.</th><th>Prom.<br>2° sem.</th><th>Promedio<br>final</th><th>Final<br><small>Excel</small></th><th>Mejores<br>promedios</th></tr></thead><tbody>
-    ${L.map(s=>{const p=pl.get(s);return `<tr class="${p&&p<=3?'rk-top rk-p'+p:''}"><td>${s.nl??''}</td><td class="rk-name">${esc(s.ap+' '+s.am+' '+s.nom)}</td>${subs.map(x=>{const F=(s.g[x.name]||[])[2];return `<td class="${x.ex?'rk-ex':''}${F!=null&&F<4?' rk-red':''}">${rkF1(F)}</td>`;}).join('')}<td>${rkF3(s.p1)}${rkLb(s.p1)}</td><td>${rkF3(s.p2)}${rkLb(s.p2)}</td><td class="rk-pf"><b>${rkF3(s.pf)}</b>${rkLb(s.pf)}</td><td>${rkF1(s.pg)}</td><td class="rk-medal">${p&&p<=3?rkMedal(p):''}</td></tr>`;}).join('')}</tbody></table></div>`;}
+    ${L.map(s=>{const p=pl.get(s);return `<tr class="${p&&p<=3?'rk-top rk-p'+p:''}"><td>${s.nl??''}</td><td class="rk-name">${esc(s.ap+' '+s.am+' '+s.nom)}</td>${subs.map(x=>{const F=(s.g[x.name]||[])[2];return `<td class="${x.ex?'rk-ex':''}${F!=null&&F<4?' rk-red':''}">${rkF1(F)}</td>`;}).join('')}<td>${rkF1(tRound1(s.p1))}</td><td>${rkF1(tRound1(s.p2))}</td><td class="rk-pf"><b>${rkF3(s.pf)}</b>${rkLb(s.pf)}</td><td>${rkF1(s.pg)}</td><td class="rk-medal">${p&&p<=3?rkMedal(p):''}</td></tr>`;}).join('')}</tbody></table></div>`;}
 function rkSchoolTable(d){const all=[];d.courses.forEach(c=>c.studs.forEach(s=>all.push(Object.assign({},s,{course:c.label}))));const pl=rkRank(all);const r3=v=>v==null?-1:Math.round(v*1000)/1000;
   const L=all.filter(s=>s.pf!=null).sort((a,b)=>r3(b.pf)-r3(a.pf));
-  return `<p class="note">Ranking de todo el liceo según el promedio final (3 decimales). Se muestran los 30 mejores.</p><div style="overflow:auto"><table class="tt rk-t"><thead><tr><th>Lugar</th><th>Estudiante</th><th>Curso</th><th>Prom. 1er sem.</th><th>Prom. 2° sem.</th><th>Promedio final</th></tr></thead><tbody>${L.slice(0,30).map(s=>{const p=pl.get(s);return `<tr class="${p<=3?'rk-top rk-p'+p:''}"><td class="rk-medal">${p<=3?rkMedal(p):p+'°'}</td><td class="rk-name">${esc(rkFull(s))}</td><td>${esc(s.course)}</td><td>${rkF3(s.p1)}${rkLb(s.p1)}</td><td>${rkF3(s.p2)}${rkLb(s.p2)}</td><td class="rk-pf"><b>${rkF3(s.pf)}</b>${rkLb(s.pf)}</td></tr>`;}).join('')}</tbody></table></div>`;}
+  return `<p class="note">Ranking de todo el liceo según el promedio final (3 decimales). Se muestran los 30 mejores.</p><div style="overflow:auto"><table class="tt rk-t"><thead><tr><th>Lugar</th><th>Estudiante</th><th>Curso</th><th>Prom. 1er sem.</th><th>Prom. 2° sem.</th><th>Promedio final</th></tr></thead><tbody>${L.slice(0,30).map(s=>{const p=pl.get(s);return `<tr class="${p<=3?'rk-top rk-p'+p:''}"><td class="rk-medal">${p<=3?rkMedal(p):p+'°'}</td><td class="rk-name">${esc(rkFull(s))}</td><td>${esc(s.course)}</td><td>${rkF1(tRound1(s.p1))}</td><td>${rkF1(tRound1(s.p2))}</td><td class="rk-pf"><b>${rkF3(s.pf)}</b>${rkLb(s.pf)}</td></tr>`;}).join('')}</tbody></table></div>`;}
 function rkHonorHTML(d){const all=[];d.courses.forEach(c=>c.studs.forEach(s=>all.push(Object.assign({},s,{course:c.label}))));const plA=rkRank(all);
-  const card=(title,list,pl,showCourse)=>{pl=pl||rkRank(list);return `<div class="rk-card"><h3>${esc(title)}</h3>${[1,2,3].map(p=>{const w=list.filter(s=>pl.get(s)===p);return w.map(s=>`<div class="rk-hon rk-p${p}"><span class="rk-m">${rkMedal(p)}</span><span><b>${esc(rkFull(s))}</b>${showCourse?` <span class="rk-cur">${esc(s.course)}</span>`:''}<br><small>Promedio final ${rkF3(s.pf)} (libro ${rkF1(tRound1(s.pf))}) · 1er sem. ${rkF3(s.p1)} (libro ${rkF1(tRound1(s.p1))}) · 2° sem. ${rkF3(s.p2)} (libro ${rkF1(tRound1(s.p2))})</small></span></div>`).join('');}).join('')||'<p class="muted">Sin datos.</p>'}</div>`;};
+  const card=(title,list,pl,showCourse)=>{pl=pl||rkRank(list);return `<div class="rk-card"><h3>${esc(title)}</h3>${[1,2,3].map(p=>{const w=list.filter(s=>pl.get(s)===p);return w.map(s=>`<div class="rk-hon rk-p${p}"><span class="rk-m">${rkMedal(p)}</span><span><b>${esc(rkFull(s))}</b>${showCourse?` <span class="rk-cur">${esc(s.course)}</span>`:''}<br><small>Promedio final ${rkF3(s.pf)} (libro ${rkF1(tRound1(s.pf))}) · 1er sem. ${rkF1(tRound1(s.p1))} · 2° sem. ${rkF1(tRound1(s.p2))}</small></span></div>`).join('');}).join('')||'<p class="muted">Sin datos.</p>'}</div>`;};
   return `<div class="rk-honor"><div class="rk-hd"><img src="${LOGO}" alt=""><div><div class="rk-sc">Liceo Thomas Alva Edison</div><h2>🏆 Mejores promedios ${new Date().getFullYear()}</h2></div></div>
     ${card('🏫 Todo el liceo',all,plA,true)}<div class="rk-grid">${d.courses.map(c=>card(c.label,c.studs.map(s=>Object.assign({},s,{course:c.label})),null,true)).join('')}</div>
-    <p class="note">Promedio final = promedio de las asignaturas sin Religión ni Orientación, con 3 decimales; «libro» = redondeado a 1 decimal (6,55 → 6,6). Si dos estudiantes empatan en los 3 decimales, comparten el lugar.</p></div>`;}
+    <p class="note">Promedio final = promedio de las notas finales de las asignaturas (sin Religión ni Orientación), con 3 decimales; «libro» = redondeado a 1 decimal (6,55 → 6,6). Los promedios del 1er y 2° semestre se muestran a 1 decimal. Ojo: el promedio final no es el promedio de esos dos números, sino de las notas finales de cada asignatura, por eso a veces no coinciden (ej.: 7,0 y 6,9 → final 6,9). Si dos estudiantes empatan en los 3 decimales, comparten el lugar.</p></div>`;}
 function renderRanking(){const box=document.getElementById(RK_UI.view?'rkViewBody':'rkBody');if(!box)return;const d=rkData();
   const info=RK_UI.view?null:document.getElementById('rkInfo');if(info)info.innerHTML=d?`Archivo cargado: <b>${esc(d.file)}</b> · ${new Date(d.loaded).toLocaleString('es-CL')}`:'';
   if(!d){box.innerHTML='<p class="muted">Sube el Excel «Registro de Promedios y Situación Final» para ver los promedios.</p>';return;}const old=d.v!==2&&!RK_UI.view?'<p class="sc-bad">⚠️ Estos promedios se cargaron con el cálculo anterior. Vuelve a subir el Excel para aplicar el cálculo nuevo (semestres a 1 decimal y final = promedio de los semestres).</p>':'';
@@ -19010,8 +19025,8 @@ function rkPrint(html,title){const w=window.open('','_blank');if(!w){alert('El n
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;margin:10mm;color:#111}table{border-collapse:collapse;width:100%;font-size:9.5pt}th,td{border:1px solid #999;padding:3px 5px;text-align:center}td.rk-name{text-align:left}.rk-ex{color:#888;background:#f3f4f6}.rk-red{color:#b91c1c}.rk-p1{background:#fef3c7}.rk-p2{background:#e5e7eb}.rk-p3{background:#fde2cf}
     .rk-hd{display:flex;gap:12px;align-items:center;border-bottom:2px solid #0f766e;margin-bottom:10px}.rk-hd img{height:56px}.rk-sc{color:#555}.rk-hd h2{margin:2px 0 6px}.rk-card{border:1px solid #ccc;border-radius:8px;padding:6px 10px;margin:8px 0;break-inside:avoid}.rk-card h3{margin:2px 0 6px;color:#0f766e}.rk-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.rk-hon{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:6px;margin:3px 0}.rk-m{font-weight:bold;white-space:nowrap}.rk-cur{border:1px solid #0f766e;color:#0f766e;border-radius:10px;padding:0 6px;font-size:9pt;font-weight:bold;margin-left:4px}.note{font-size:9pt;color:#555}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:letter;margin:10mm}</style></head><body>${html}<script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close();}
-function rkCSV(){const d=rkData();if(!d)return;const rows=[['Curso','N° lista','RUN','Apellido paterno','Apellido materno','Nombres','Prom. 1er sem.','1er sem. libro','Prom. 2° sem.','2° sem. libro','Promedio final','Final libro','Lugar en el curso']];
-  d.courses.forEach(c=>{const pl=rkRank(c.studs);c.studs.slice().sort((a,b)=>(a.nl??999)-(b.nl??999)).forEach(s=>{const p=pl.get(s);rows.push([c.label,s.nl??'',s.run,s.ap,s.am,s.nom,rkF3(s.p1),rkF1(tRound1(s.p1)),rkF3(s.p2),rkF1(tRound1(s.p2)),rkF3(s.pf),rkF1(tRound1(s.pf)),p&&p<=3?p+'°':'']);});});
+function rkCSV(){const d=rkData();if(!d)return;const rows=[['Curso','N° lista','RUN','Apellido paterno','Apellido materno','Nombres','Prom. 1er sem.','Prom. 2° sem.','Promedio final','Final libro','Lugar en el curso']];
+  d.courses.forEach(c=>{const pl=rkRank(c.studs);c.studs.slice().sort((a,b)=>(a.nl??999)-(b.nl??999)).forEach(s=>{const p=pl.get(s);rows.push([c.label,s.nl??'',s.run,s.ap,s.am,s.nom,rkF1(tRound1(s.p1)),rkF1(tRound1(s.p2)),rkF3(s.pf),rkF1(tRound1(s.pf)),p&&p<=3?p+'°':'']);});});
   const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='Mejores_promedios_'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);}
 function rkClick(e){const b=e.target.closest('[data-rk]');if(!b)return;const a=b.dataset.rk,d=rkData();
     if(a==='tab'){RK_UI.tab=b.dataset.k;renderRanking();return;}
@@ -19162,9 +19177,17 @@ function axCSV(){const L=(AX_UI.data||[]).filter(p=>p.acc&&p.acc.last&&p.acc.las
   L.forEach(p=>p.acc.last.forEach(x=>rows.push([p.last,p.first,p.course||'',p.username||'',axWhen(x.t),AX_SEC[x.s]||x.s,x.ip||'',x.d||''])));
   const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='Accesos_'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);}
 {const p=document.getElementById('sub-access');if(p){p.addEventListener('click',e=>{const b=e.target.closest('[data-ax]');if(!b)return;const a=b.dataset.ax;
-    if(a==='refresh')renderAccess();else if(a==='csv')axCSV();else if(a==='open'){AX_UI.open=AX_UI.open===b.dataset.uid?null:b.dataset.uid;axPaint();}});
+    if(a==='refresh')renderAccess();else if(a==='diag')axDiag();else if(a==='csv')axCSV();else if(a==='open'){AX_UI.open=AX_UI.open===b.dataset.uid?null:b.dataset.uid;axPaint();}});
   p.addEventListener('change',e=>{if(e.target.matches('[data-axonly]')){AX_UI.only=e.target.checked;axPaint();}});
   p.addEventListener('input',e=>{if(e.target.matches('[data-axq]')){AX_UI.q=e.target.value;const pos=e.target.selectionStart;axPaint();const i=p.querySelector('[data-axq]');if(i){i.focus();try{i.setSelectionRange(pos,pos);}catch(_){}}}});}}
+async function axDiag(){const box=document.getElementById('axDiag');if(!box)return;box.innerHTML='<p class="muted">Probando…</p>';
+  const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};let rows=[];
+  if(window.FBX&&FBX.accDiag){try{rows=await FBX.accDiag();}catch(e){rows=[['Prueba','FALLÓ: '+(e.message||e)]];}}else rows=[['Conexión con la nube','FALLÓ: la página está en modo local (sin Firebase)']];
+  [['student','estudiante / persona con acceso'],['teacher','profesor']].forEach(([r,l])=>{const ok=rd('tae.accOk.'+r),er=rd('tae.accErr.'+r);
+    rows.push([`Último registro guardado (${l}) en este navegador`,ok?`${axWhen(ok.t)} · ${esc(ok.who||ok.role)} · ${esc(AX_SEC[ok.sec]||ok.sec)}`:'ninguno']);
+    rows.push([`Último error (${l}) en este navegador`,er?`FALLÓ el ${axWhen(er.t)} · ${esc(er.who||er.role)} · paso «${esc(er.step)}» · ${esc(er.code)} ${esc(er.msg)}`:'ninguno']);});
+  box.innerHTML=`<table class="tt" style="margin-top:8px"><tbody>${rows.map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td class="${/FALLÓ/.test(v)?'sc-bad':''}">${v}</td></tr>`).join('')}</tbody></table><p class="note">Si algo dice FALLÓ, saca una captura de esta tabla y envíamela. Para probar el lado del estudiante: en este mismo computador entra con una cuenta de estudiante (por ejemplo Profesores), abre la Planilla, cierra sesión, vuelve a modo teacher y presiona otra vez «Probar el registro».</p>`;
+  renderAccess();}
 
 function stuAssignForm(c,nsel){const A=STU.assign,groups={};RT_BANK.forEach(r=>{const g=(r.tenses||[]).map(t=>AB_LABEL[t]||t).join(' + ')||'Otras';(groups[g]=groups[g]||[]).push(r);});
   return `<div class="stu-form"><b>📝 Asignar una lectura a ${nsel?`los ${nsel} estudiantes seleccionados`:`todo el curso (${STU.list.filter(s=>s.course===c&&s.estado==='activo').length} activos)`}</b>
