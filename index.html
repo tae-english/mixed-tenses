@@ -923,7 +923,7 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
 </section>
 
 <section id="v-teacher" class="hidden">
-  <div class="subtabs"><button class="chip on" data-sub="res">📊 Results</button><button class="chip" data-sub="stu">👥 Estudiantes · Students</button><button class="chip" data-sub="test">🎯 Test setup</button><button class="chip" data-sub="sen">📝 Sentences</button><button class="chip" data-sub="bank">📚 Worksheets &amp; answer key</button><button class="chip" data-sub="tensepacks">📘 Tense guides · Guías</button><button class="chip" data-sub="study">📘 Study questionnaires · Cuestionarios</button><button class="chip" data-sub="assess">🧾 Tests &amp; reading</button><button class="chip" data-sub="scan">📷 Corregir hojas · Scan</button><button class="chip" data-sub="asg">📋 Asignaciones · Assignments</button><button class="chip" data-sub="ecep">📝 ECEP</button><button class="chip" data-sub="planilla">📑 Planilla</button><button class="chip" data-sub="ranking">🏆 Promedios</button><button class="chip" data-sub="notebook">📒 Libro de notas</button><button class="chip" data-sub="access">📊 Accesos</button><button class="chip" data-sub="cuentas">👤 Cuentas y accesos</button><button class="chip" data-sub="inventario">🗄️ Inventario</button><button class="chip" data-sub="set">⚙ Settings</button><button class="chip" id="lockBtn" style="margin-left:auto">🔒 Lock</button></div>
+  <div class="subtabs"><button class="chip on" data-sub="res">📊 Results</button><button class="chip" data-sub="stu">👥 Estudiantes · Students</button><button class="chip" data-sub="test">🎯 Test setup</button><button class="chip" data-sub="sen">📝 Sentences</button><button class="chip" data-sub="bank">📚 Worksheets &amp; answer key</button><button class="chip" data-sub="tensepacks">📘 Tense guides · Guías</button><button class="chip" data-sub="study">📘 Study questionnaires · Cuestionarios</button><button class="chip" data-sub="assess">🧾 Tests &amp; reading</button><button class="chip" data-sub="scan">📷 Corregir hojas · Scan</button><button class="chip" data-sub="asg">📋 Asignaciones · Assignments</button><button class="chip" data-sub="ecep">📝 ECEP</button><button class="chip" data-sub="planilla">📑 Planilla</button><button class="chip" data-sub="ranking">🏆 Promedios</button><button class="chip" data-sub="notebook">📒 Libro de notas</button><button class="chip" data-sub="access">📊 Accesos</button><button class="chip" data-sub="cuentas">👤 Cuentas y accesos</button><button class="chip" data-sub="inventario">🗄️ Inventario</button><button class="chip" data-sub="sala" style="background:#0f766e;color:#fff;border-color:#0f766e">🏫 Inventario sala de clases</button><button class="chip" data-sub="set">⚙ Settings</button><button class="chip" id="lockBtn" style="margin-left:auto">🔒 Lock</button></div>
 
   <div id="sub-res" class="panel">
     <h1>Students' results</h1>
@@ -1086,14 +1086,21 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
     <div id="axBody"></div>
   </div>
   <div id="sub-cuentas" class="panel hidden">
-    <h1>👤 Cuentas y accesos <small class="muted" style="font-size:.5em">versión 5.88</small></h1>
+    <h1>👤 Cuentas y accesos <small class="muted" style="font-size:.5em">versión 5.92</small></h1>
     <p class="muted">Todas las cuentas de la nube (tu nómina, las que creaste y las que <b>se registraron solas</b>). Aquí puedes <b>crear usuarios y contraseñas</b>, <b>dar o quitar acceso</b> a la Planilla, Promedios y Libro de notas, <b>cambiar la clave</b>, <b>reemplazar</b> una cuenta cuya clave nadie recuerda, <b>bloquear</b> y <b>borrar</b> cuentas.</p>
     <div class="actions"><button type="button" class="btn" data-cu="refresh">🔄 Actualizar</button></div>
     <div id="cuBody"></div>
   </div>
+  <div id="sub-sala" class="panel hidden">
+    <h1>🏫 Inventario sala de clases</h1>
+    <p class="muted">Cada profesor(a) jefe llena el inventario de su sala por clics, lo guarda, lo imprime en hoja carta o lo descarga en Word. Aquí asignas quién tiene acceso y ves lo que hizo cada uno: qué guardó, cuándo imprimió y cuándo descargó.</p>
+    <details class="sc-box" open><summary><b>👥 Quién puede llenar el inventario</b></summary><div id="salaAcc"></div></details>
+    <div id="salaTBody"></div>
+  </div>
   <div id="sub-inventario" class="panel hidden">
     <h1>🗄️ Inventario · Sala de Proyectos</h1>
     <p class="muted">Control rápido (hay / no hay) e informe oficial imprimible en hoja carta o descargable en Word. Es solo para ti: no se comparte con nadie y no se sube a la nube; queda guardado en este navegador. La clave de los equipos no viene escrita en el programa: escríbela una vez en «Editar Consignas».</p>
+    <p><button type="button" class="btn" onclick="document.querySelector('.subtabs [data-sub=sala]').click()">🏫 Ir al Inventario sala de clases (profesores jefes)</button></p>
     <div id="invHost"></div>
   </div>
   <div id="sub-asg" class="panel hidden">
@@ -4919,7 +4926,7 @@ const FBX = window.FBX = {
   teacherEmail: TEACHER_EMAIL, onResultsChange: null, toast,
   results: () => [...RES.values()],
   saveResult, replaceResults, flush, saveConfig, saveBank,
-  studentLogin, studentRegister, teacherLogin, signOut, resetTeacherPassword, refreshConfig, listStudents, logAccess, listAccess, accDiag, changeStudentPassword, changeMyPassword, deleteStudentAccount, saveConfigNow, resultsOf, createStudentAccount, getConfigDoc, setConfigDoc, delConfigDocs
+  studentLogin, studentRegister, teacherLogin, signOut, resetTeacherPassword, refreshConfig, listStudents, logAccess, listAccess, accDiag, changeStudentPassword, changeMyPassword, deleteStudentAccount, saveConfigNow, resultsOf, salaGet, salaPut, salaList, createStudentAccount, getConfigDoc, setConfigDoc, delConfigDocs
 };
 
 function friendly(e){
@@ -4992,7 +4999,7 @@ function startListener(){
     snap.docChanges().forEach(ch => {
       const id = ch.doc.id;
       if(ch.type === 'removed'){ RES.delete(id); return; }
-      if(id.startsWith('acc_')) return;        // registro de accesos: no es un resultado
+      if(id.startsWith('acc_') || id.startsWith('sala_')) return;        // registros: no son resultados
       if(PENDING.has(id)) return;              // hay una versión local más nueva
       try{ RES.set(id, JSON.parse(ch.doc.data().data)); }catch(e){}
     });
@@ -5130,6 +5137,10 @@ async function listAccess(){
 }
 function logAccess(sec){ LOGQ = LOGQ.then(() => logAccessNow(sec)); return LOGQ; }
 async function resultsOf(uid){ if(FBX.role !== 'teacher' || !uid) return []; const s = await getDocs(query(collection(db, 'results'), where('uid', '==', uid))); const out = []; s.docs.forEach(d => { try{ const o = JSON.parse(d.data().data || '{}'); o.__id = d.id; o.__status = d.data().status; out.push(o); }catch(e){ out.push({ __id: d.id, __status: d.data().status, __bad: true }); } }); return out; }
+async function salaGet(id){ const s = await getDoc(doc(db, 'results', id)); if(!s.exists()) return null; const o = JSON.parse(s.data().data || '{}'); o.id = id; return o; }
+async function salaPut(id, st){ if(!FBX.uid) throw new Error('Inicia sesión para guardar en la nube.'); const ow = st.owner || {}; const uid = FBX.role === 'teacher' && ow.uid ? ow.uid : FBX.uid;
+  try{ await setDoc(doc(db, 'results', id), { uid, first: ow.first || '', last: ow.last || '', course: st.ck || '', start: 0, updated: Date.now(), status: 'sala', grade: null, data: JSON.stringify(st) }); }catch(e){ throw friendly(e); } }
+async function salaList(){ if(FBX.role !== 'teacher') return []; const s = await getDocs(query(collection(db, 'results'), where('status', '==', 'sala'))); const out = []; s.docs.forEach(d => { try{ const o = JSON.parse(d.data().data || '{}'); o.id = d.id; out.push(o); }catch(e){} }); return out; }
 async function listStudents(){ if(FBX.role !== 'teacher') return []; const s = await getDocs(collection(db, 'students')); return s.docs.map(d => Object.assign({ uid: d.id }, d.data())); }
 
 // ---------- sesiones ----------
@@ -6700,9 +6711,9 @@ async function tryPinFB(){
 $('#pinBtn').onclick = tryPin;
 ['pin1','pin2'].forEach(id => $('#'+id).addEventListener('keydown', e => { if(e.key === 'Enter') tryPin(); }));
 $('#lockBtn').onclick = async () => { unlocked = false; if(window.FBX){ await FBX.signOut(); show('student-login'); } else { renderStart(); show('start'); } };
-function showSub(k){ ['res','stu','test','sen','bank','tensepacks','study','assess','scan','asg','ecep','planilla','ranking','notebook','access','cuentas','inventario','set'].forEach(x => $('#sub-'+x).classList.toggle('hidden', x !== k));
+function showSub(k){ ['res','stu','test','sen','bank','tensepacks','study','assess','scan','asg','ecep','planilla','ranking','notebook','access','cuentas','inventario','sala','set'].forEach(x => $('#sub-'+x).classList.toggle('hidden', x !== k));
   $$('.subtabs .chip[data-sub]').forEach(c => c.classList.toggle('on', c.dataset.sub === k));
-  if(k === 'res') renderResults(); if(k === 'test'){ renderTestSetup(); renderGSetup(); } if(k === 'sen') renderTable(); if(k === 'bank') renderSheet(); if(k === 'tensepacks'){} if(k === 'study') renderStudyQuestionnaire(); if(k === 'assess') initAssessmentBuilder(); if(k === 'set') renderSettings(); if(k === 'asg') renderAsgPanel(); if(k === 'scan') renderScan(); if(k === 'ecep') renderEcep(); if(k === 'planilla') renderPlanilla(); if(k === 'ranking') rkOpenSection(); if(k === 'notebook') nbOpenSection(); if(k === 'access') renderAccess(); if(k === 'inventario') invMount(); if(k === 'cuentas') renderCuentas(); if(k === 'stu') renderStu(); if(k === 'bank') stuMatRender('worksheet'); if(k === 'tensepacks') stuMatRender('guide'); if(k === 'study') stuMatRender('study'); if(k === 'bank' || k === 'assess') renderAsgBoxes(); }
+  if(k === 'res') renderResults(); if(k === 'test'){ renderTestSetup(); renderGSetup(); } if(k === 'sen') renderTable(); if(k === 'bank') renderSheet(); if(k === 'tensepacks'){} if(k === 'study') renderStudyQuestionnaire(); if(k === 'assess') initAssessmentBuilder(); if(k === 'set') renderSettings(); if(k === 'asg') renderAsgPanel(); if(k === 'scan') renderScan(); if(k === 'ecep') renderEcep(); if(k === 'planilla') renderPlanilla(); if(k === 'ranking') rkOpenSection(); if(k === 'notebook') nbOpenSection(); if(k === 'access') renderAccess(); if(k === 'inventario') invMount(); if(k === 'sala') renderSalaTeacher(); if(k === 'cuentas') renderCuentas(); if(k === 'stu') renderStu(); if(k === 'bank') stuMatRender('worksheet'); if(k === 'tensepacks') stuMatRender('guide'); if(k === 'study') stuMatRender('study'); if(k === 'bank' || k === 'assess') renderAsgBoxes(); }
 $$('.subtabs .chip[data-sub]').forEach(c => c.onclick = () => showSub(c.dataset.sub));
 
 // ---------- results ----------
@@ -17582,7 +17593,7 @@ $('#asgFilter').onchange=renderAsgPanel;$('#asgRefresh').onclick=()=>{ASG_FETCH=
 // ---------- lado del estudiante ----------
 var ASG_READY,ASG_REFRESHED=0;
 function renderStudentAssign(){const box=$('#studentAssign');if(!ASG_READY)return;if(!box||!STUDENT_SESSION){if(box)box.innerHTML='';document.body.classList.remove('ecep-only');try{plStudentCard();}catch(e){}return;}try{plStudentCard();}catch(e){}
-  if(window.FBX&&FBX.refreshConfig&&(Date.now()-ASG_REFRESHED>20000||window.__asgWho!==asgStudentKey())){ASG_REFRESHED=Date.now();window.__asgWho=asgStudentKey();FBX.refreshConfig().then(c=>{if(!c)return;CFG.assign=Array.isArray(c.assign)?c.assign:[];['test','exig','min','planillaAccess','ecep','ecepPeople','rankAccess','bookAccess','staffUids','fullUids'].forEach(k=>{if(c[k]!==undefined)CFG[k]=c[k];});if(CURRENT_VIEW==='student')renderStudentAssign();}).catch(()=>{});}
+  if(window.FBX&&FBX.refreshConfig&&(Date.now()-ASG_REFRESHED>20000||window.__asgWho!==asgStudentKey())){ASG_REFRESHED=Date.now();window.__asgWho=asgStudentKey();FBX.refreshConfig().then(c=>{if(!c)return;CFG.assign=Array.isArray(c.assign)?c.assign:[];['test','exig','min','planillaAccess','ecep','ecepPeople','rankAccess','bookAccess','staffUids','fullUids','salaAccess','salaLogo','salaJefes','salaRecibe','salaTpl'].forEach(k=>{if(c[k]!==undefined)CFG[k]=c[k];});if(CURRENT_VIEW==='student')renderStudentAssign();}).catch(()=>{});}
   const ck=courseKey(STUDENT_SESSION.course),mine=ecepOnlyFilter(asgList().filter(a=>a.kind==='ecep'?!!(a.only&&a.only.length&&asgForMe(a)):(a.ck===ck||sameCourse(a.course,STUDENT_SESSION.course))&&asgForMe(a)).sort((a,b)=>b.created-a.created));
   if(!mine.length){box.innerHTML=window.__noAcc?'<div class="card" style="padding:16px"><h2>🔒 Tu cuenta todavía no tiene accesos</h2><p class="muted">Tu profesor debe darte acceso a la planilla, los promedios, el libro de notas o una prueba ECEP. Cuando lo haga, aparecerá aquí.</p></div>':'';asgPendingModal([]);return;}
   box.innerHTML=`<h2>📋 Evaluaciones asignadas · Assigned work</h2>`+mine.map(a=>{const x=asgSubmissions(a).get(asgStudentKey()),parts=a.kind==='ecep'?['ecep']:a.kind==='reading'?['reading']:(a.parts||[]);
@@ -18956,7 +18967,7 @@ function ecepInput(e){const t=e.target;if(t.id==='ecepQ'){ECEP_UI.q=t.value;ecep
 function isRestrictedUid(u,first,last){if(!u&&!first)return false;if(u&&(CFG.fullUids||[]).includes(u))return false;if(u&&(CFG.staffUids||[]).includes(u))return true;
   const nk=first?stuNK(first,last):'';return (CFG.ecepPeople||[]).some(p=>p&&((p.uid&&p.uid===u)||(nk&&stuNK(p.first,p.last)===nk)));}
 function isRestrictedMe(){const S=STUDENT_SESSION;if(!S)return false;return isRestrictedUid(S.uid||(window.FBX&&FBX.uid)||null,S.first,S.last);}
-function ecepOnlyFilter(L){const em=L.filter(a=>a.kind==='ecep');let pl=false;try{pl=plHasAccess()||accHas(CFG.rankAccess)||accHas(CFG.bookAccess);}catch(e){}const r=!!STUDENT_SESSION&&isRestrictedMe();document.body.classList.toggle('ecep-only',r);window.__noAcc=r&&!em.length&&!pl;return r?em:L;}
+function ecepOnlyFilter(L){const em=L.filter(a=>a.kind==='ecep');let pl=false;try{pl=plHasAccess()||accHas(CFG.rankAccess)||accHas(CFG.bookAccess)||accHas(CFG.salaAccess);}catch(e){}const r=!!STUDENT_SESSION&&isRestrictedMe();document.body.classList.toggle('ecep-only',r);window.__noAcc=r&&!em.length&&!pl;return r?em:L;}
 {const _sh=show;show=function(v){if(!STUDENT_SESSION)document.body.classList.remove('ecep-only');else if(document.body.classList.contains('ecep-only')&&['start','pstart','gstart','game','play','end'].includes(v))v='student';return _sh(v);};}
 
 // ================= 📑 Planilla de notas y promoción (riesgo de repitencia) =================
@@ -19249,7 +19260,7 @@ function accBox(boxId,key,label){const box=document.getElementById(boxId);if(!bo
   const L=ecepRegistered().map(p=>Object.assign({},p,{pk:plPeopleKey(p)}));cur.forEach(p=>{const k=plPeopleKey(p);if(!L.some(x=>x.pk===k))L.push(Object.assign({},p,{pk:k}));});st.all=L;
   const q=st.q.trim().toLowerCase(),vis=L.filter(p=>!q||`${p.first} ${p.last} ${p.user||''} ${p.course||''}`.toLowerCase().includes(q));const fb=!!(window.FBX&&FBX.role==='teacher');
   box.innerHTML=`<summary><b>🔐 Acceso de otras personas</b> · ${cur.length?`${cur.length} persona(s) con acceso`:'nadie más tiene acceso'}</summary>
-   <p class="note">Solo tú (modo profesor) puedes cargar o cambiar ${esc(label)}. Marca a las personas registradas que podrán <b>verlo</b> (solo lectura): les aparecerá el botón en su espacio al entrar con su usuario. Lo que ya tengan asignado (ECEP, planilla, etc.) se mantiene. ${fb?'':'<b>Archivo sin conexión:</b> ven los datos de este mismo computador.'}</p>
+   <p class="note">${key==='salaAccess'?'Marca a las personas registradas (profesores jefes) que podrán <b>llenar, guardar, imprimir y descargar</b> el inventario de su sala: les aparecerá el botón «🏫 Abrir inventario sala de clases» al entrar con su usuario.':`Solo tú (modo profesor) puedes cargar o cambiar ${esc(label)}. Marca a las personas registradas que podrán <b>verlo</b> (solo lectura): les aparecerá el botón en su espacio al entrar con su usuario.`} Lo que ya tengan asignado (ECEP, planilla, etc.) se mantiene. ${fb?'':'<b>Archivo sin conexión:</b> ven los datos de este mismo computador.'}</p>
    ${cur.length?`<div class="ecep-card"><b>Con acceso ahora:</b> ${cur.map(p=>`<span class="pl-chip">${esc(p.last+', '+p.first)}${p.course?' · '+esc(p.course):''} <button type="button" class="btn ghost sm" data-acc="rm" data-key="${key}" data-k="${esc(plPeopleKey(p))}" title="Quitar acceso">✖</button></span>`).join(' ')}</div>`:''}
    <div style="margin-top:8px"><label class="lbl">Buscar persona registrada</label><input data-accq="${key}" placeholder="nombre, apellido o usuario" value="${esc(st.q)}" style="width:100%"></div>
    <div class="ecep-pick">${vis.length?vis.map(p=>`<label><input type="checkbox" data-acck="${key}" data-pk="${esc(p.pk)}"${st.pick.has(p.pk)?' checked':''}> <span><b>${esc(p.last)}, ${esc(p.first)}</b> <small class="muted">· ${esc(p.course||'sin curso')}${p.user?' · usuario '+esc(p.user):''}</small></span></label>`).join(''):'<p class="muted">No hay personas registradas con ese nombre.</p>'}</div>
@@ -19264,10 +19275,12 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset
 function accCardsHTML(){let h='';
   if(accHas(CFG.rankAccess))h+=`<div class="asg-card"><b>🏆 Promedios y mejores promedios</b><div class="note">Promedios de cada estudiante por semestre con 3 decimales y cuadro de honor. Solo lectura.</div><div class="actions"><button class="btn" type="button" data-opentool="rank">🏆 Abrir promedios</button></div></div>`;
   if(accHas(CFG.bookAccess))h+=`<div class="asg-card"><b>📒 Libro de notas</b><div class="note">Notas por asignatura de ambos semestres, promedios y cuadro de rendimiento. Solo lectura.</div><div class="actions"><button class="btn" type="button" data-opentool="book">📒 Abrir libro de notas</button></div></div>`;
+  if(accHas(CFG.salaAccess))h+=`<div class="asg-card"><b>🏫 Inventario sala de clases</b><div class="note">Llena por clics el inventario de tu sala, guárdalo e imprímelo en hoja carta o descárgalo en Word.</div><div class="actions"><button class="btn" type="button" data-opentool="sala">🏫 Abrir inventario sala de clases</button></div></div>`;
   return h;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-opentool]');if(!b)return;const t=b.dataset.opentool,host=document.getElementById('plHostS');
   if(t==='rank'&&accHas(CFG.rankAccess)){show('planilla');rkOpenViewer(host);}
-  if(t==='book'&&accHas(CFG.bookAccess)){show('planilla');nbOpenViewer(host);}});
+  if(t==='book'&&accHas(CFG.bookAccess)){show('planilla');nbOpenViewer(host);}
+  if(t==='sala'&&accHas(CFG.salaAccess)){show('planilla');SALA.backFn=null;salaOpen(host,{});}});
 // ================= 📒 Libro de notas (notas N1…, X̄1, X̄2, X̄F por asignatura + cuadro de rendimiento) =================
 const NB_KEY='tae.notebook.v1',NB_UI={tab:null,sub:null,view:null};
 function nbLoad(){try{return JSON.parse(localStorage.getItem(NB_KEY)||'null');}catch(e){return null;}}
@@ -19386,8 +19399,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#studentPw
   catch(err){alert('⚠️ '+(err.message||err));}});
 // ================= 👤 Cuentas: crear, dar/quitar acceso, cambiar clave, bloquear y borrar (TODAS las cuentas de la nube) =================
 const CU_UI={q:'',course:'',data:null,msg:'',showDel:false};
-const CU_ACC=[['planillaAccess','📑 Planilla'],['rankAccess','🏆 Promedios'],['bookAccess','📒 Libro de notas']];
-const CU_KEYS=['planillaAccess','rankAccess','bookAccess','ecepPeople','assign','disabledUids','deletedUids','staffUids','fullUids','createdUids'];
+const CU_ACC=[['planillaAccess','📑 Planilla'],['rankAccess','🏆 Promedios'],['bookAccess','📒 Libro de notas'],['salaAccess','🏫 Inventario de sala']];
+const CU_KEYS=['planillaAccess','rankAccess','bookAccess','salaAccess','ecepPeople','assign','disabledUids','deletedUids','staffUids','fullUids','createdUids'];
 function cuBase(){CU_UI.snap=JSON.stringify(CU_KEYS.map(k=>CFG[k]===undefined?null:CFG[k]));}
 function cuStage(){if(!CU_UI.snap)cuBase();CU_UI.dirty=(CU_UI.dirty||0)+1;CU_UI.savedMsg='';cuBar();}
 function cuBar(){const b=document.getElementById('cuSaveBar');if(!b)return;const d=CU_UI.dirty||0;b.style.background=d?'#fff7ed':'#f0fdf4';b.style.borderColor=d?'#fb923c':'#86efac';
@@ -19450,9 +19463,9 @@ function cuPaint(){const box=document.getElementById('cuBody');if(!box||!CU_UI.d
       <td style="white-space:nowrap">${dl?`<button type="button" class="btn ghost sm" data-cu="undel" data-uid="${esc(p.uid)}">↩ Recuperar</button>`:`<button type="button" class="btn ghost sm" data-cu="pw" data-uid="${esc(p.uid)}" title="Requiere la clave actual">🔁 Clave</button> <button type="button" class="btn ghost sm" data-cu="repl" data-uid="${esc(p.uid)}" title="Si nadie recuerda la clave">♻️ Reemplazar</button><br>${bl?`<button type="button" class="btn ghost sm" data-cu="unblock" data-uid="${esc(p.uid)}">✅ Desbloquear</button>`:`<button type="button" class="btn ghost sm" data-cu="block" data-uid="${esc(p.uid)}">⛔ Bloquear</button>`} <button type="button" class="btn ghost sm" data-cu="del" data-uid="${esc(p.uid)}" title="Borrar la cuenta">🗑 Borrar</button>`}</td></tr>`;}).join('')||'<tr><td colspan="8" class="muted">No hay cuentas con ese filtro.</td></tr>'}
     </tbody></table></div>`;if(!CU_UI.dirty)cuBase();cuBar();}
 function cuMsg(h){CU_UI.msg=h;const m=document.getElementById('cuMsg');if(m)m.innerHTML=h;}
-function cuMoveAccess(oldU,newU,newUser){['staffUids','fullUids'].forEach(k=>{if(Array.isArray(CFG[k])&&CFG[k].includes(oldU))CFG[k]=CFG[k].map(x=>x===oldU?newU:x);});['planillaAccess','rankAccess','bookAccess','ecepPeople'].forEach(k=>{(CFG[k]||[]).forEach(p=>{if(p&&p.uid===oldU){p.uid=newU;p.user=newUser;}});});
+function cuMoveAccess(oldU,newU,newUser){['staffUids','fullUids'].forEach(k=>{if(Array.isArray(CFG[k])&&CFG[k].includes(oldU))CFG[k]=CFG[k].map(x=>x===oldU?newU:x);});['planillaAccess','rankAccess','bookAccess','salaAccess','ecepPeople'].forEach(k=>{(CFG[k]||[]).forEach(p=>{if(p&&p.uid===oldU){p.uid=newU;p.user=newUser;}});});
   (CFG.assign||[]).forEach(A=>{if(Array.isArray(A.only))A.only=A.only.map(x=>x===oldU?newU:x);(A.people||[]).forEach(p=>{if(p&&p.uid===oldU){p.uid=newU;p.user=newUser;}});});}
-function cuRemoveAccess(uid){['planillaAccess','rankAccess','bookAccess','ecepPeople'].forEach(k=>{if(Array.isArray(CFG[k]))CFG[k]=CFG[k].filter(p=>!(p&&p.uid===uid));});
+function cuRemoveAccess(uid){['planillaAccess','rankAccess','bookAccess','salaAccess','ecepPeople'].forEach(k=>{if(Array.isArray(CFG[k]))CFG[k]=CFG[k].filter(p=>!(p&&p.uid===uid));});
   (CFG.assign||[]).forEach(A=>{if(Array.isArray(A.only))A.only=A.only.filter(x=>x!==uid);if(Array.isArray(A.people))A.people=A.people.filter(p=>!(p&&p.uid===uid));});}
 function cuSetAccess(key,p,on){const L=Array.isArray(CFG[key])?CFG[key]:[];const rest=L.filter(x=>!(x&&x.uid===p.uid));CFG[key]=on?rest.concat([{uid:p.uid,first:p.first||'',last:p.last||'',course:p.course||'',user:p.username||''}]):rest;}
 async function cuClick(e){const b=e.target.closest('[data-cu]');if(!b)return;const a=b.dataset.cu,uid=b.dataset.uid;
@@ -19515,6 +19528,141 @@ function invMount(){const host=document.getElementById('invHost');if(!host||host
   host.innerHTML='<div class="actions" style="margin-top:8px"><button type="button" class="btn ghost sm" data-invfs="1">⛶ Pantalla completa (Esc para salir)</button></div>';
   const f=document.createElement('iframe');f.className='pl-frame';f.title='Inventario Sala de Proyectos';f.srcdoc=invHTML();host.appendChild(f);
   host.querySelector('[data-invfs]').onclick=()=>{const r=f.requestFullscreen||f.webkitRequestFullscreen;if(r)r.call(f);};}
+// ================= 🏫 Inventario de sala de clases (5.89) =================
+// Cada profesor jefe llena el inventario de su sala por clics; el profesor (modo teacher) asigna el acceso,
+// ve todo lo guardado, impreso y descargado. Se guarda en la nube: results/sala_<año>_<curso>_<uid>.
+const SALA_DEF_TPL=[['Sillas Alumnos'],['Mesas Alumnos'],['Pizarra acrílica'],['Mesón Profesor'],['Silla Profesor'],['Aire Acondicionado'],['Puerta de acceso a sala'],['Estante con puertas y candado'],['Estante de libros'],['Repisa para libros'],['Diario mural'],['Porta letras'],['Pizarra Cuadriculada'],['Chapa puerta de acceso'],['Interruptor iluminación sala'],['Enchufe(s) sala'],['Equipos Tubos Fluorescentes'],['Tubos Fluorescentes'],['Llave de la sala'],['Cerradura puerta sala'],['Cortinas'],['Vidrios'],['Proyector'],['Soporte proyector'],['Telón blanco'],['Estante con cajonera'],['Basurero'],['Dispensador de alcohol gel'],['Escoba'],['Pala']];
+const SALA_DEF_CUR=[['1b','1° básico','maria.mora@sleplosparques.gob.cl'],['2b','2° básico','maria.gonzales@sleplosparques.gob.cl'],['3b','3° básico','nidia.arriagada@sleplosparques.gob.cl'],['4b','4° básico','claudia.pizarro@sleplosparques.gob.cl'],['5b','5° básico','ingrid.diaz@sleplosparques.gob.cl'],['6b','6° básico','jessica.arriagada@sleplosparques.gob.cl'],['7b','7° básico','sandra.marchant@sleplosparques.gob.cl'],['8b','8° básico','marjorie.zapata@sleplosparques.gob.cl']];
+const SALA_EST=[['1','Bueno'],['2','Regular'],['3','Malo'],['4','No existe']];
+const SALA={st:null,host:null,teacher:false,edit:false,list:null,year:new Date().getFullYear(),openHist:null};
+function salaCur(){const J=CFG.salaJefes||{};return SALA_DEF_CUR.map(([k,l,e])=>({k,l,email:(J[k]||e).trim()}));}
+function salaNameOf(email){return String(email||'').split('@')[0].split(/[._-]+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');}
+function salaRecibe(){return (CFG.salaRecibe||'Eduardo Alfaro Fuentes - Inspector General').trim();}
+function salaTpl(){const T=Array.isArray(CFG.salaTpl)&&CFG.salaTpl.length?CFG.salaTpl:SALA_DEF_TPL.map(x=>({d:x[0]}));return T.map(x=>({d:x.d||x[0]||'',m:x.m||'',q:0,e:''}));}
+function salaToday(){return new Date().toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});}
+function salaFileName(st){const c=salaCur().find(x=>x.k===st.ck);return `Inventario sala de clases ${c?c.l:''} ${st.year}`;}
+function salaMe(){const S=STUDENT_SESSION||{};const P=(window.FBX&&FBX.profile)||{};return {uid:(window.FBX&&FBX.uid)||S.uid||'local',first:S.first||P.first||(FBX&&FBX.role==='teacher'?'Profesor':''),last:S.last||P.last||(FBX&&FBX.role==='teacher'?'(modo teacher)':''),user:P.username||''};}
+function salaNew(ck,year){return {ck,year:year||SALA.year,items:salaTpl(),obs:[''],log:[],owner:null,updated:0};}
+async function salaLoadMine(ck){const me=salaMe(),id=`sala_${SALA.year}_${ck}_${me.uid}`;try{const d=window.FBX&&FBX.salaGet?await FBX.salaGet(id):null;if(d&&d.items){d.id=id;return d;}}catch(e){}
+  try{const L=JSON.parse(localStorage.getItem('tae.sala.'+id)||'null');if(L&&L.items)return L;}catch(e){}const n=salaNew(ck);n.id=id;return n;}
+function salaCounts(st){const c={1:0,2:0,3:0,4:0,'':0};(st.items||[]).forEach(it=>c[it.e||'']++);return c;}
+// ---------- documento (pantalla, impresión y Word usan el mismo) ----------
+function salaDocHTML(st,o){o=o||{};const c=salaCur().find(x=>x.k===st.ck)||{l:'',email:''},jefe=salaNameOf(c.email),logoL=(typeof LOGO!=='undefined'?LOGO:''),logoR=CFG.salaLogo||'',ed=!!o.edit,live=!!o.live;
+  const X=(it,i,v)=>live?`<td class="sala-x${it.e===v?' on':''}" data-sx="${i}" data-v="${v}" title="${SALA_EST.find(s=>s[0]===v)[1]}">${it.e===v?'X':''}</td>`:`<td class="sala-x">${it.e===v?'X':''}</td>`;
+  const obs=(st.obs||[]).filter(x=>live||String(x).trim());
+  return `<div class="sala-doc">
+  <table class="sala-hd"><tr><td class="sala-lg">${logoL?`<img src="${logoL}" alt="Liceo Thomas Alva Edison">`:''}</td><td class="sala-ti"><div class="sala-t1">Inventario Sala de clases</div><div class="sala-t2">Liceo Thomas Alva Edison · ${esc(String(st.year))}</div></td><td class="sala-lg">${logoR?`<img src="${logoR}" alt="SLEP Los Parques">`:`<div class="sala-nologo">SLEP<br>Los Parques</div>`}</td></tr></table>
+  <table class="sala-meta"><tr><td><b>Sala:</b> ${esc(c.l)}</td><td><b>Profesor(a) jefe:</b> ${esc(jefe)}</td></tr><tr><td colspan="2"><b>Correo:</b> ${esc(c.email)}</td></tr><tr><td colspan="2"><b>Fecha inspección:</b> ${esc(o.date||salaToday())}</td></tr></table>
+  <p class="sala-esc-t"><b><i>Favor anotar según la siguiente escala, cómo se encuentran los objetos a inventariar.</i></b></p>
+  <table class="sala-esc">${SALA_EST.map(([n,l])=>`<tr><td><b>${n}</b></td><td><b>${l}</b></td></tr>`).join('')}</table>
+  <table class="sala-it"><colgroup><col style="width:6%"><col style="width:${ed?34:40}%"><col style="width:${ed?14:16}%"><col style="width:${live?16:14}%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:6%">${ed?'<col class="noprint" style="width:12%">':''}</colgroup><thead><tr><th colspan="4" class="sala-g">Datos generales</th><th colspan="4" class="sala-g">Estado</th>${ed?'<th class="noprint"></th>':''}</tr><tr><th>Nº</th><th>Descripción</th><th>Marca</th><th>Cantidad</th>${SALA_EST.map(s=>`<th title="${s[1]}">${s[0]}</th>`).join('')}${ed?'<th class="noprint"></th>':''}</tr></thead><tbody>
+  ${(st.items||[]).map((it,i)=>`<tr><td class="sala-n">${i+1}</td><td>${ed?`<input data-sd="${i}" value="${esc(it.d)}" placeholder="Descripción">`:esc(it.d)}</td><td>${ed?`<input data-sm="${i}" value="${esc(it.m||'')}" placeholder="Marca">`:esc(it.m||'')}</td>
+    <td class="sala-q">${live?`<button type="button" class="sala-qb" data-sq="${i}" data-dv="-1" title="Restar">−</button><b>${it.q||0}</b><button type="button" class="sala-qb" data-sq="${i}" data-dv="1" title="Sumar">+</button>`:`<b>${it.q||0}</b>`}</td>
+    ${SALA_EST.map(s=>X(it,i,s[0])).join('')}${ed?`<td class="noprint"><button type="button" class="btn ghost sm" data-sa="up" data-i="${i}" title="Subir">▲</button><button type="button" class="btn ghost sm" data-sa="del" data-i="${i}" title="Quitar ítem">🗑</button></td>`:''}</tr>`).join('')}
+  </tbody></table>${ed?`<div class="noprint" style="margin:6px 0"><button type="button" class="btn ghost sm" data-sa="add">➕ Agregar ítem</button></div>`:''}
+  <div class="sala-obs"><b>Observaciones:</b>${live?`${obs.map((x,i)=>`<div class="sala-ob"><textarea data-so="${i}" rows="2" placeholder="Escribe una observación…">${esc(x)}</textarea><button type="button" class="btn ghost sm noprint" data-sa="obdel" data-i="${i}" title="Quitar">✖</button></div>`).join('')}<button type="button" class="btn ghost sm noprint" data-sa="obadd">➕ Agregar observación</button>`:(obs.length?`<ul>${obs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<div class="sala-lines"><div></div><div></div><div></div><div></div></div>')}</div>
+  <div class="sala-end"><table class="sala-ft"><tr><td><b>Responsable del inventariado:</b> ${esc(jefe)}</td></tr><tr><td><b>Recibe inventariado:</b> ${esc(salaRecibe())}</td></tr><tr><td><b>Fecha:</b> ${esc(o.date||salaToday())}</td></tr></table>
+  <table class="sala-sig"><tr>${[['Firma responsable del inventariado',jefe,'Profesor(a) jefe · '+c.l],['Firma de quien recibe',...(salaRecibe().split(/\s+[-–]\s+/).concat(['']).slice(0,2))]].map(([t,n,r])=>`<td valign="top"><div class="sala-sp"></div><div class="sala-line"></div><div class="sala-sg1">${esc(t)}</div><div class="sala-sg2">${esc(n)}</div><div class="sala-sg3">${esc(r||'')}</div></td>`).join('')}</tr></table></div></div>`;}
+const SALA_CSS=`.sala-doc{font-family:Calibri,Arial,sans-serif;color:#111;font-size:12.5pt;max-width:780px;margin:0 auto;background:#fff;box-sizing:border-box;padding:0 4px}.sala-doc *{box-sizing:border-box}.sala-it{table-layout:fixed}.sala-it td{word-wrap:break-word}
+.sala-doc table{border-collapse:collapse;width:100%}.sala-hd td{vertical-align:middle;border:none}.sala-lg{width:110px;text-align:center}.sala-lg img{max-width:100px;max-height:90px;object-fit:contain}
+.sala-nologo{border:2px dashed #94a3b8;border-radius:10px;padding:14px 4px;font-weight:700;color:#475569;font-size:10pt}
+.sala-ti{text-align:center}.sala-t1{font-size:19pt;font-weight:800;font-style:italic}.sala-t2{font-size:11pt;color:#333}
+.sala-meta{margin:10px 0 6px}.sala-meta td{padding:2px 0;border:none;font-style:italic}.sala-esc-t{margin:8px 0 4px}
+.sala-esc{width:46%!important;margin-bottom:10px}.sala-esc td{border:1px solid #333;padding:2px 8px}.sala-esc td:first-child{width:38px;text-align:center}
+.sala-it th,.sala-it td{border:1px solid #333;padding:3px 5px;font-size:11pt}.sala-it th{background:#e5e7eb}.sala-g{font-style:italic}
+.sala-it thead{display:table-header-group}.sala-it tr{page-break-inside:avoid;break-inside:avoid}.sala-n{text-align:center}.sala-q{text-align:center;white-space:nowrap}
+.sala-x{text-align:center;font-weight:800}.sala-obs{margin-top:12px;page-break-inside:avoid}.sala-obs ul{margin:4px 0 0 18px;padding:0}.sala-obs li{margin:3px 0}
+.sala-lines div{border-bottom:1px solid #555;height:24px}.sala-ft{margin-top:14px}.sala-ft td{border:none;padding:3px 0}
+.sala-sig{margin-top:40px;page-break-inside:avoid}.sala-sig td{border:none;text-align:center;font-size:10.5pt;width:50%;vertical-align:top;padding:0 26px}.sala-sg1{font-weight:700}.sala-sg2,.sala-sg3{min-height:1.3em}.sala-line{border-top:1px solid #111;margin:0 6px 4px}.sala-stamp{border:1px dashed #777;height:76px;margin:0 10px 4px;border-radius:8px}.sala-sp{height:76px}.sala-sig{margin-top:22px!important}.sala-end{page-break-inside:avoid;break-inside:avoid}`;
+const SALA_LIVE_CSS=`.sala-wrap{background:#f1f5f9;border-radius:14px;padding:12px}.sala-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:sticky;top:64px;z-index:6;background:#fff;border:2px solid #86efac;border-radius:12px;padding:8px 10px;margin-bottom:10px}
+.sala-bar.dirty{border-color:#fb923c;background:#fff7ed}.sala-cur{display:flex;gap:4px;flex-wrap:wrap}.sala-cur button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;font-weight:600}
+.sala-cur button.on{background:#0f766e;color:#fff;border-color:#0f766e}.sala-paper{background:#fff;padding:22px;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.sala-x[data-sx]{cursor:pointer;user-select:none}.sala-x[data-sx]:hover{background:#ecfeff}.sala-x.on{background:#ccfbf1}
+.sala-qb{border:1px solid #94a3b8;background:#f8fafc;border-radius:6px;width:24px;height:24px;cursor:pointer;margin:0 4px;font-weight:800}
+.sala-doc input{width:100%;border:1px solid #cbd5e1;border-radius:6px;padding:3px 5px;font:inherit}.sala-ob{display:flex;gap:6px;align-items:flex-start;margin:6px 0}.sala-ob textarea{flex:1;font:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:6px}`;
+function salaPrintDoc(st,forWord){const t=salaFileName(st),body=salaDocHTML(st,{date:salaToday()});
+  const pg=forWord?`@page Section1{size:8.5in 11.0in;margin:0.6in 0.6in 0.6in 0.6in;mso-page-orientation:portrait}div.Section1{page:Section1}`:`@page{size:letter portrait;margin:15mm 15mm 16mm}`;
+  return `<!DOCTYPE html><html${forWord?' xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"':''}><head><meta charset="utf-8"><title>${esc(t)}</title>${forWord?'<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->':''}<style>${pg}body{margin:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}${SALA_CSS}.noprint{display:none!important}</style></head><body><div class="Section1">${body}</div></body></html>`;}
+// ---------- editor ----------
+async function salaOpen(host,opt){opt=opt||{};SALA.host=host;SALA.teacher=!!opt.teacher;SALA.edit=false;host.innerHTML='<p class="muted">Cargando inventario…</p>';
+  let st=opt.st||null;if(!st){const ck=opt.ck||(SALA.st&&SALA.st.ck)||salaGuessCk();st=await salaLoadMine(ck);}SALA.st=st;SALA.dirty=false;salaPaint();}
+function salaGuessCk(){const S=STUDENT_SESSION||{},me=salaMe();const e=(me.user||'').toLowerCase();const C=salaCur();const byMail=C.find(c=>c.email.split('@')[0]===e);if(byMail)return byMail.k;
+  const nk=stuNK(S.first||'',S.last||'');const byName=C.find(c=>{const n=salaNameOf(c.email).split(' ');return n.length>1&&stuNK(n[0],n[1])===nk;});return byName?byName.k:C[0].k;}
+function salaPaint(){const h=SALA.host;if(!h)return;const st=SALA.st;const C=salaCur(),ro=!!st.readOnly;
+  h.innerHTML=`<style>${SALA_CSS}${SALA_LIVE_CSS}</style><div class="sala-wrap"><div class="sala-bar${SALA.dirty?' dirty':''}" id="salaBar">
+   <span class="sala-cur">${C.map(c=>`<button type="button" data-sck="${c.k}" class="${c.k===st.ck?'on':''}" title="${esc(c.email)}">${esc(c.l)}</button>`).join('')}</span>
+   <span style="flex:1"></span>${ro?'':`<button type="button" class="btn ghost sm" data-sa="edit">${SALA.edit?'✔ Listo, dejar de editar ítems':'✏️ Editar ítems'}</button><button type="button" class="btn" data-sa="save">💾 Guardar inventario</button>`}
+   <button type="button" class="btn ghost sm" data-sa="print">🖨 Imprimir / PDF</button><button type="button" class="btn ghost sm" data-sa="word">⬇ Descargar Word</button>${SALA.teacher&&SALA.backFn?'<button type="button" class="btn ghost sm" data-sa="back">← Volver</button>':''}
+   <div style="flex-basis:100%;font-size:13px" id="salaMsg">${SALA.dirty?'⚠️ <b>Hay cambios sin guardar.</b> Presiona «💾 Guardar inventario».':st.updated?`✅ Guardado el ${fdate(st.updated)}${st.owner&&st.owner.first?' por '+esc(st.owner.first+' '+st.owner.last):''}.`:'Marca con un clic el estado de cada objeto (1 Bueno · 2 Regular · 3 Malo · 4 No existe) y ajusta la cantidad con − y +.'}${ro?' <b>(solo lectura)</b>':''}</div></div>
+   <div class="sala-paper">${salaDocHTML(st,{live:!ro,edit:SALA.edit&&!ro})}</div></div>`;}
+function salaDirty(){SALA.dirty=true;const b=document.getElementById('salaBar');if(b)b.classList.add('dirty');const m=document.getElementById('salaMsg');if(m)m.innerHTML='⚠️ <b>Hay cambios sin guardar.</b> Presiona «💾 Guardar inventario».';}
+async function salaSave(ev){const st=SALA.st,me=salaMe();st.items=st.items.filter(it=>String(it.d||'').trim()||it.q||it.e);
+  st.log=(st.log||[]);st.log.push({t:Date.now(),ev:ev||'save',by:me.first+' '+me.last,uid:me.uid});if(st.log.length>300)st.log=st.log.slice(-300);
+  if(!st.owner)st.owner={uid:me.uid,first:me.first,last:me.last,user:me.user};st.updated=Date.now();if(!st.id)st.id=`sala_${st.year}_${st.ck}_${st.owner.uid}`;
+  try{localStorage.setItem('tae.sala.'+st.id,JSON.stringify(st));}catch(e){}
+  try{if(!(window.FBX&&FBX.salaPut))throw new Error('Sin conexión con la nube: quedó guardado solo en este navegador.');await FBX.salaPut(st.id,st);if(ev==='save'||!ev){SALA.dirty=false;}return true;}
+  catch(e){const m=document.getElementById('salaMsg');if(m)m.innerHTML='<span class="sc-bad">⚠️ '+esc(e.message||String(e))+'</span>';return false;}}
+// Word no lee bien las clases CSS: se copian los estilos calculados a cada elemento (bordes, anchos, tamaños de logos).
+function salaInline(html){return new Promise(res=>{const f=document.createElement('iframe');f.style.cssText='position:fixed;left:-2000px;top:0;width:820px;height:1100px;border:0';document.body.appendChild(f);
+  f.onload=()=>{try{const d=f.contentDocument,P=['border-top','border-right','border-bottom','border-left','padding','font-size','font-weight','font-style','text-align','vertical-align','background-color','color','width','height','margin-top','margin-bottom'];
+    d.querySelectorAll('.sala-doc *').forEach(el=>{const cs=f.contentWindow.getComputedStyle(el);let st='';P.forEach(k=>{let v=cs.getPropertyValue(k);if(!v||v==='auto')return;if((k==='width'||k==='height')&&!/^(TD|TH|IMG|DIV)$/.test(el.tagName))return;if(k==='background-color'&&v==='rgba(0, 0, 0, 0)')return;st+=k+':'+v+';';});el.setAttribute('style',st);
+      if(el.tagName==='IMG'){const r=el.getBoundingClientRect();el.setAttribute('width',Math.round(r.width));el.setAttribute('height',Math.round(r.height));}
+      if(el.tagName==='TABLE'){el.setAttribute('cellspacing','0');el.setAttribute('cellpadding','4');el.setAttribute('width',el.classList.contains('sala-esc')?'46%':'100%');}if(el.tagName==='TD'||el.tagName==='TH')el.setAttribute('valign',cs.verticalAlign==='top'?'top':'middle');if(el.classList.contains('sala-sp')){el.innerHTML='<br><br><br>';el.setAttribute('style','');}else if(el.classList.contains('sala-line')){el.innerHTML='_______________________________';el.setAttribute('style','text-align:center');}else if(el.tagName==='DIV'&&!el.textContent.trim()&&!el.querySelector('img'))el.innerHTML='&nbsp;';});
+    const out='<!DOCTYPE html>'+d.documentElement.outerHTML;f.remove();res(out);}catch(e){f.remove();res(html);}};f.srcdoc=html;});}
+async function salaOut(kind){const st=SALA.st;if(!st.readOnly){if(SALA.dirty)await salaSave('save');await salaSave(kind);}else if(SALA.teacher){}
+  const html=salaPrintDoc(st,kind==='word'),name=salaFileName(st);
+  if(kind==='word'){const wh=await salaInline(html);const blob=new Blob(['\ufeff'+wh],{type:'application/msword'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.doc';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);salaPaint();return;}
+  const old=document.title;document.title=name;let f=document.getElementById('salaPrintF');if(f)f.remove();f=document.createElement('iframe');f.id='salaPrintF';f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
+  f.srcdoc=html;f.onload=()=>{setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(e){window.print();}setTimeout(()=>{document.title=old;},1500);},300);};salaPaint();}
+document.addEventListener('click',async e=>{const h=SALA.host;if(!h||!h.contains(e.target))return;const st=SALA.st;if(!st)return;
+  const ck=e.target.closest('[data-sck]');if(ck){if(ck.dataset.sck===st.ck)return;if(SALA.dirty&&confirm('Tienes cambios sin guardar en este curso. ¿Guardarlos antes de cambiar?'))await salaSave('save');
+    if(SALA.teacher&&SALA.ownerView){SALA.ownerView=false;}SALA.st=await salaLoadMine(ck.dataset.sck);SALA.dirty=false;salaPaint();return;}
+  if(st.readOnly&&!e.target.closest('[data-sa="print"],[data-sa="word"],[data-sa="back"]'))return;
+  const x=e.target.closest('[data-sx]');if(x){const it=st.items[+x.dataset.sx];it.e=it.e===x.dataset.v?'':x.dataset.v;if(it.e==='4')it.q=0;salaDirty();const tr=x.parentElement;tr.querySelectorAll('[data-sx]').forEach(td=>{const on=td.dataset.v===it.e;td.classList.toggle('on',on);td.textContent=on?'X':'';});const qb=tr.querySelector('.sala-q b');if(qb)qb.textContent=it.q||0;return;}
+  const q=e.target.closest('[data-sq]');if(q){const it=st.items[+q.dataset.sq];it.q=Math.max(0,(it.q||0)+(+q.dataset.dv));salaDirty();q.parentElement.querySelector('b').textContent=it.q;return;}
+  const a=e.target.closest('[data-sa]');if(!a)return;const k=a.dataset.sa,i=+a.dataset.i;
+  if(k==='save'){a.disabled=true;const ok=await salaSave('save');a.disabled=false;if(ok){salaPaint();const m=document.getElementById('salaMsg');if(m)m.innerHTML=`✅ <b>Inventario guardado en la nube</b> (${new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})}).`;}return;}
+  if(k==='print'||k==='word'){salaOut(k);return;}
+  if(k==='back'&&SALA.backFn){SALA.backFn();return;}
+  if(k==='edit'){SALA.edit=!SALA.edit;salaPaint();return;}
+  if(k==='add'){st.items.push({d:'',m:'',q:0,e:''});salaDirty();salaPaint();const L=h.querySelectorAll('[data-sd]');if(L.length)L[L.length-1].focus();return;}
+  if(k==='del'){if(!confirm(`¿Quitar el ítem «${st.items[i].d||'(sin nombre)'}»?`))return;st.items.splice(i,1);salaDirty();salaPaint();return;}
+  if(k==='up'&&i>0){[st.items[i-1],st.items[i]]=[st.items[i],st.items[i-1]];salaDirty();salaPaint();return;}
+  if(k==='obadd'){st.obs=st.obs||[];st.obs.push('');salaDirty();salaPaint();const L=h.querySelectorAll('[data-so]');if(L.length)L[L.length-1].focus();return;}
+  if(k==='obdel'){st.obs.splice(i,1);if(!st.obs.length)st.obs=[''];salaDirty();salaPaint();return;}});
+document.addEventListener('input',e=>{const h=SALA.host;if(!h||!h.contains(e.target)||!SALA.st)return;const t=e.target,st=SALA.st;
+  if(t.dataset.sd!==undefined){st.items[+t.dataset.sd].d=t.value;salaDirty();}else if(t.dataset.sm!==undefined){st.items[+t.dataset.sm].m=t.value;salaDirty();}else if(t.dataset.so!==undefined){st.obs[+t.dataset.so]=t.value;salaDirty();}});
+window.addEventListener('beforeunload',e=>{if(SALA.dirty){e.preventDefault();e.returnValue='';}});
+// ---------- modo teacher: asignar, configurar y revisar ----------
+async function renderSalaTeacher(){const box=document.getElementById('salaTBody');if(!box)return;try{accBox('salaAcc','salaAccess','🏫 Inventario de sala');}catch(e){}
+  const C=salaCur();
+  box.innerHTML=`<div class="sc-box"><h2>⚙️ Datos del membrete</h2><div class="row" style="gap:16px;flex-wrap:wrap;align-items:center">
+    <div><b>Logo izquierdo:</b> Liceo Thomas Alva Edison ${typeof LOGO!=='undefined'?`<img src="${LOGO}" style="height:44px;vertical-align:middle">`:''}</div>
+    <div><b>Logo derecho (SLEP Los Parques):</b> ${CFG.salaLogo?`<img src="${CFG.salaLogo}" style="height:44px;vertical-align:middle;border:1px solid #e2e8f0"> <button type="button" class="btn ghost sm" data-st="logodel">✖ Quitar</button>`:'<span class="sc-bad">falta</span>'} <label class="btn ghost sm" style="cursor:pointer">🖼 ${CFG.salaLogo?'Cambiar':'Subir'} logo<input type="file" accept="image/*" id="salaLogoIn" hidden></label></div></div>
+    <p class="note">Recibe el inventario: <input id="salaRec" value="${esc(salaRecibe())}" style="min-width:330px"> <button type="button" class="btn ghost sm" data-st="rec">💾</button></p>
+    <details><summary><b>👩‍🏫 Profesores jefes por curso</b> (el membrete cambia al elegir el curso)</summary><table class="tt"><thead><tr><th>Curso</th><th>Correo</th><th>Nombre en el informe</th></tr></thead><tbody>${C.map(c=>`<tr><td>${esc(c.l)}</td><td><input data-sj="${c.k}" value="${esc(c.email)}" style="min-width:300px"></td><td>${esc(salaNameOf(c.email))}</td></tr>`).join('')}</tbody></table><button type="button" class="btn ghost sm" data-st="jefes">💾 Guardar correos</button></details></div>
+   <div class="sc-box"><h2>📋 Inventarios ${SALA.year} <button type="button" class="btn ghost sm" data-st="refresh">🔄 Actualizar</button> <button type="button" class="btn ghost sm" data-st="fill">✏️ Llenar / ver uno yo</button></h2><div id="salaList"><p class="muted">Cargando…</p></div></div>
+   <div id="salaTEd"></div>`;
+  salaListPaint(true);}
+async function salaListPaint(fetch){const box=document.getElementById('salaList');if(!box)return;
+  if(fetch||!SALA.list){try{SALA.list=window.FBX&&FBX.salaList?await FBX.salaList():[];}catch(e){box.innerHTML='<p class="sc-bad">⚠️ No se pudieron leer los inventarios: '+esc(e.message||String(e))+'</p>';return;}}
+  const L=SALA.list.filter(d=>+d.year===SALA.year),C=salaCur();
+  box.innerHTML=`<table class="tt"><thead><tr><th>Curso</th><th>Profesor(a) jefe</th><th>Llenado por</th><th>Último guardado</th><th>Ítems</th><th>Bueno / Regular / Malo / No existe / sin marcar</th><th>Guardados</th><th>Impresiones</th><th>Descargas Word</th><th></th></tr></thead><tbody>
+   ${C.map(c=>{const D=L.filter(d=>d.ck===c.k);if(!D.length)return `<tr><td><b>${esc(c.l)}</b></td><td>${esc(salaNameOf(c.email))}</td><td colspan="8" class="muted">⏳ Sin inventario todavía</td></tr>`;
+     return D.map(d=>{const n=salaCounts(d),lg=d.log||[],cnt=k=>lg.filter(x=>x.ev===k).length,last=k=>{const x=lg.filter(y=>y.ev===k).pop();return x?'<br><small class="muted">'+fdate(x.t)+'</small>':'';};
+       return `<tr><td><b>${esc(c.l)}</b></td><td>${esc(salaNameOf(c.email))}</td><td>${esc(((d.owner||{}).first||'')+' '+((d.owner||{}).last||''))}</td><td>${fdate(d.updated)}</td><td>${(d.items||[]).length}</td><td>${n[1]} / ${n[2]} / ${n[3]} / ${n[4]} / ${n['']}</td><td>${cnt('save')}${last('save')}</td><td>${cnt('print')}${last('print')}</td><td>${cnt('word')}${last('word')}</td>
+       <td style="white-space:nowrap"><button type="button" class="btn ghost sm" data-st="open" data-id="${esc(d.id)}">👁 Ver / editar</button> <button type="button" class="btn ghost sm" data-st="hist" data-id="${esc(d.id)}">📜 Historial</button></td></tr>${SALA.openHist===d.id?`<tr><td colspan="10"><b>📜 Historial</b><table class="tt"><thead><tr><th>Fecha y hora</th><th>Acción</th><th>Quién</th></tr></thead><tbody>${lg.slice().reverse().map(x=>`<tr><td>${fdate(x.t)}</td><td>${({save:'💾 Guardó',print:'🖨 Imprimió / PDF',word:'⬇ Descargó Word'})[x.ev]||esc(x.ev)}</td><td>${esc(x.by||'')}</td></tr>`).join('')}</tbody></table></td></tr>`:''}`;}).join('');}).join('')}</tbody></table>
+   <p class="note">«Guardados», «Impresiones» y «Descargas Word» cuentan cada vez que la persona presionó esos botones (con fecha y hora en el historial).</p>`;}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-st]');if(!b||!document.getElementById('sub-sala')||!document.getElementById('sub-sala').contains(b))return;const k=b.dataset.st;
+  if(k==='refresh'){salaListPaint(true);return;}
+  if(k==='hist'){SALA.openHist=SALA.openHist===b.dataset.id?null:b.dataset.id;salaListPaint(false);return;}
+  if(k==='fill'||k==='open'){const host=document.getElementById('salaTEd');SALA.backFn=()=>{host.innerHTML='';SALA.host=null;salaListPaint(true);};let st=null;
+    if(k==='open'){const d=(SALA.list||[]).find(x=>x.id===b.dataset.id);if(!d)return;st=JSON.parse(JSON.stringify(d));SALA.ownerView=true;}
+    await salaOpen(host,{teacher:true,st});host.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(k==='logodel'){if(!confirm('¿Quitar el logo de SLEP Los Parques?'))return;delete CFG.salaLogo;saveCFG();renderSalaTeacher();return;}
+  if(k==='rec'){CFG.salaRecibe=document.getElementById('salaRec').value.trim();saveCFG();alert('✅ Guardado.');return;}
+  if(k==='jefes'){const J={};document.querySelectorAll('[data-sj]').forEach(i=>{const d=(SALA_DEF_CUR.find(x=>x[0]===i.dataset.sj)||[])[2];if(i.value.trim()&&i.value.trim()!==d)J[i.dataset.sj]=i.value.trim();});CFG.salaJefes=J;saveCFG();renderSalaTeacher();return;}});
+document.addEventListener('change',e=>{if(e.target.id!=='salaLogoIn')return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,240/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);CFG.salaLogo=c.toDataURL('image/png');if(CFG.salaLogo.length>180000)CFG.salaLogo=c.toDataURL('image/jpeg',0.85);saveCFG();renderSalaTeacher();};im.src=r.result;};r.readAsDataURL(f);});
 
 function stuAssignForm(c,nsel){const A=STU.assign,groups={};RT_BANK.forEach(r=>{const g=(r.tenses||[]).map(t=>AB_LABEL[t]||t).join(' + ')||'Otras';(groups[g]=groups[g]||[]).push(r);});
   return `<div class="stu-form"><b>📝 Asignar una lectura a ${nsel?`los ${nsel} estudiantes seleccionados`:`todo el curso (${STU.list.filter(s=>s.course===c&&s.estado==='activo').length} activos)`}</b>
