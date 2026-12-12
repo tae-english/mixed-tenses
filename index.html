@@ -1086,7 +1086,7 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
     <div id="axBody"></div>
   </div>
   <div id="sub-cuentas" class="panel hidden">
-    <h1>👤 Cuentas y accesos <small class="muted" style="font-size:.5em">versión 5.98</small></h1>
+    <h1>👤 Cuentas y accesos <small class="muted" style="font-size:.5em">versión 5.99</small></h1>
     <p class="muted">Todas las cuentas de la nube (tu nómina, las que creaste y las que <b>se registraron solas</b>). Aquí puedes <b>crear usuarios y contraseñas</b>, <b>dar o quitar acceso</b> a la Planilla, Promedios y Libro de notas, <b>cambiar la clave</b>, <b>reemplazar</b> una cuenta cuya clave nadie recuerda, <b>bloquear</b> y <b>borrar</b> cuentas.</p>
     <div class="actions"><button type="button" class="btn" data-cu="refresh">🔄 Actualizar</button></div>
     <div id="cuBody"></div>
@@ -19052,7 +19052,7 @@ let PL_PUBT=null,PL_STATUS='';
 function plStatus(t){PL_STATUS=t;const e=document.getElementById('plPubSt');if(e)e.innerHTML=t;}
 function plCanPublish(){return !!(window.FBX&&FBX.role==='teacher'&&FBX.setConfigDoc);}
 async function plPublish(){if(!plCanPublish())return;const d=plLocalData();if(!plHasRows(d)){plStatus('ℹ️ La planilla está vacía en este computador: no se publica nada para no borrar la versión compartida.');return;}
-  plStatus('☁️ Publicando…');try{const json=JSON.stringify(d);if(json.length>950000)throw new Error('la planilla es demasiado grande para publicarla');await FBX.setConfigDoc('planilla_data',{v:2,json,updated:Date.now()});plStatus('✅ Publicada '+new Date().toLocaleString('es-CL')+': las personas con acceso ya ven esta versión.');}
+  plStatus('☁️ Publicando…');try{const json=JSON.stringify(d);if(json.length>950000)throw new Error('la planilla es demasiado grande para publicarla');await FBX.setConfigDoc('planilla_data',{v:2,json,updated:Date.now()});try{localStorage.setItem('tae.svh.planilla',svHash(json));svPaint('planilla');}catch(_){}plStatus('✅ Publicada '+new Date().toLocaleString('es-CL')+': las personas con acceso ya ven esta versión.');}
   catch(e){plStatus('⚠️ No se pudo publicar: '+esc(e.message||String(e)));}}
 function plSchedulePublish(){if(!plCanPublish())return;clearTimeout(PL_PUBT);plStatus('⏳ Hay cambios: se publican solos en unos segundos…');PL_PUBT=setTimeout(plPublish,4000);}
 window.addEventListener('storage',e=>{if(e.key&&PL_PREF.some(p=>e.key.startsWith(p)))plSchedulePublish();});
@@ -19228,9 +19228,9 @@ async function rkImport(file,also){const msg=document.getElementById('rkMsg');ms
   const seen=new Set(),courses=[];sheets.filter(s=>!/todos|promedios|riesgo/i.test(s.name)).forEach(sh=>{const p=rkParseSheet(sh);if(!p||!p.studs.length||seen.has(p.key))return;seen.add(p.key);courses.push(p);});
   if(!courses.length){msg.innerHTML='❌ No encontré pestañas de cursos con «Apellido paterno» y promedios X̄1 / X̄2 / X̄F.';return;}
   courses.sort((a,b)=>a.key.localeCompare(b.key,'es',{numeric:true}));
-  const d=rkFix({v:2,file:file.name,loaded:Date.now(),courses});if(!rkSave(d))return;RK_UI.tab=courses[0].key;RK_UI.honor=false;RK_UI.view=null;rkPublish(d);
+  const d=rkFix({v:2,file:file.name,loaded:Date.now(),courses});if(!rkSave(d))return;RK_UI.tab=courses[0].key;RK_UI.honor=false;RK_UI.view=null;
   msg.innerHTML=`✅ ${courses.length} curso(s), ${courses.reduce((a,c)=>a+c.studs.length,0)} estudiantes. Promedios calculados con 3 decimales (sin Religión ni Orientación) y su nota de libro a 1 decimal.`;renderRanking();
-  if(!also){const r=await nbImport(file,true);msg.innerHTML+=r?'<br>📒 Con el mismo archivo también se actualizó el <b>Libro de notas</b>.':'';}return true;}
+  msg.innerHTML+='<br>⚠️ <b>Todavía no está guardado en la nube.</b> Revisa los datos y presiona «💾 Guardar Promedios». (El Libro de notas y la Planilla no se tocan.)';svPaint('ranking');return true;}
 function rkCourseTable(c){const pl=rkRank(c.studs);const subs=c.subs;
   const L=c.studs.slice();if(RK_UI.sort==='pf'){const r3=v=>v==null?-1:Math.round(v*1000)/1000;L.sort((a,b)=>r3(b.pf)-r3(a.pf)||(a.nl??999)-(b.nl??999));}else L.sort((a,b)=>(a.nl??999)-(b.nl??999));
   return `<div style="overflow:auto"><table class="tt rk-t"><thead><tr><th>N°</th><th>Estudiante</th>${subs.map(s=>`<th title="${esc(s.name)}${s.ex?' (no cuenta para el promedio)':''}" class="${s.ex?'rk-ex':''}">${esc(rkAbbr(s.name))}<br><small>X̄F</small></th>`).join('')}<th>Prom.<br>1er sem.</th><th>Prom.<br>2° sem.</th><th>Promedio<br>final</th><th>Final<br><small>Excel</small></th><th>Mejores<br>promedios</th></tr></thead><tbody>
@@ -19339,8 +19339,8 @@ async function nbImport(file,also){const msg=document.getElementById('nbMsg');ms
   const seen=new Set(),courses=[];sheets.filter(s=>!/todos|promedios|riesgo/i.test(s.name)).forEach(sh=>{const p=nbParseSheet(sh);if(!p||!p.studs.length||seen.has(p.key))return;seen.add(p.key);courses.push(p);});
   if(!courses.length){msg.innerHTML='❌ No encontré pestañas de cursos con «Apellido paterno» y notas N1… / X̄1 / X̄2 / X̄F.';return;}
   courses.sort((a,b)=>a.key.localeCompare(b.key,'es',{numeric:true}));const d={file:file.name,loaded:Date.now(),courses};if(!nbSave(d))return;
-  NB_UI.view=null;NB_UI.tab=courses[0].key;NB_UI.sub=null;msg.innerHTML=`✅ ${courses.length} curso(s), ${courses.reduce((a,c)=>a+c.studs.length,0)} estudiantes, ${courses.reduce((a,c)=>a+c.subs.length,0)} hojas de asignatura.`;renderNotebook();nbPublish(d);
-  if(!also){const r=await rkImport(file,true);msg.innerHTML+=r?'<br>🏆 Con el mismo archivo también se actualizaron los <b>Promedios</b>.':'';}return true;}
+  NB_UI.view=null;NB_UI.tab=courses[0].key;NB_UI.sub=null;msg.innerHTML=`✅ ${courses.length} curso(s), ${courses.reduce((a,c)=>a+c.studs.length,0)} estudiantes, ${courses.reduce((a,c)=>a+c.subs.length,0)} hojas de asignatura.`;renderNotebook();
+  msg.innerHTML+='<br>⚠️ <b>Todavía no está guardado en la nube.</b> Revisa los datos y presiona «💾 Guardar Libro de notas». (Los Promedios y la Planilla no se tocan.)';svPaint('notebook');return true;}
 const NB_RANGES=[['6,1 – 7,0',v=>v>6],['5,1 – 6,0',v=>v>5&&v<=6],['4,1 – 5,0',v=>v>4&&v<=5],['3,1 – 4,0',v=>v>3&&v<=4],['2,1 – 3,0',v=>v>2&&v<=3],['1,0 – 2,0',v=>v<=2]];
 function nbG(v){return v==null?'':`<span class="${v<4?'nb-red':'nb-blue'}">${(+v).toFixed(1).replace('.',',')}</span>`;}
 function nbSheetHTML(c,s){const N1=Math.max(s.n1,0),N2=Math.max(s.n2,0);const CC=s.rows.map(r=>{const k=tCalc(r[0],r[1],r[2],r[3],r[4]);return [null,null,k[0],k[1],k[2],r];});
@@ -19381,6 +19381,35 @@ async function nbOpenViewer(host){axLog('notebook');host.innerHTML='<p class="mu
   host.innerHTML=`<h2>📒 Libro de notas</h2><div class="ro-note">👁 Solo lectura · actualizado el ${new Date(d.loaded).toLocaleString('es-CL')}</div><div class="actions"><button type="button" class="btn ghost sm" data-nb="print">🖨 Imprimir esta asignatura</button><button type="button" class="btn ghost sm" data-nb="printall">🖨 Imprimir todas las asignaturas del curso</button></div><div id="nbViewBody"></div>`;
   host.onclick=nbClick;renderNotebook();}
 {const p=document.getElementById('sub-notebook');if(p){p.addEventListener('click',nbClick);const i=document.getElementById('nbIn');if(i)i.addEventListener('change',()=>{const f=i.files[0];i.value='';if(f)nbImport(f);});}}
+
+// ================= 💾 Guardar por pestaña (Planilla, Promedios, Libro de notas son independientes) =================
+function svHash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return s.length+':'+h;}
+const SV={
+ planilla:{lbl:'Planilla',ico:'📑',local:()=>{try{const d=plLocalData();return plHasRows(d)?JSON.stringify(d):null;}catch(e){return null;}},
+   save:async j=>{await FBX.setConfigDoc('planilla_data',{v:2,json:j,updated:Date.now()});const d=await FBX.getConfigDoc('planilla_data');return d&&d.json===j;},
+   cloud:async()=>{const d=await FBX.getConfigDoc('planilla_data');return d&&d.json?{j:d.json,t:d.updated}:null;},info:()=>''},
+ ranking:{lbl:'Promedios',ico:'🏆',local:()=>{const d=rkLoad();return d?JSON.stringify(d):null;},
+   save:async j=>{if(j.length>950000)throw new Error('los datos son demasiado grandes');await FBX.setConfigDoc('rk_data',{json:j,updated:Date.now()});const d=await FBX.getConfigDoc('rk_data');return d&&d.json===j;},
+   cloud:async()=>{const d=await FBX.getConfigDoc('rk_data');return d&&d.json?{j:d.json,t:d.updated}:null;},info:()=>{const d=rkLoad();return d?`archivo «${esc(d.file||'')}» · ${(d.courses||[]).length} curso(s)`:'';}},
+ notebook:{lbl:'Libro de notas',ico:'📒',local:()=>{const d=nbLoad();return d?JSON.stringify(d):null;},
+   save:async j=>{const d=JSON.parse(j);for(const c of d.courses){const cj=JSON.stringify(c);if(cj.length>950000)throw new Error(`${c.label} es demasiado grande`);await FBX.setConfigDoc('nb_c_'+c.key,{json:cj,updated:Date.now()});}
+     const ix=JSON.stringify({file:d.file,loaded:d.loaded,courses:d.courses.map(c=>c.key)});await FBX.setConfigDoc('nb_index',{json:ix,updated:Date.now()});
+     const r=await FBX.getConfigDoc('nb_index');if(!r||r.json!==ix)return false;for(const c of d.courses){const x=await FBX.getConfigDoc('nb_c_'+c.key);if(!x||x.json!==JSON.stringify(c))return false;}return true;},
+   cloud:async()=>{const r=await nbFromCloud();return r?{j:JSON.stringify(r),t:r.loaded}:null;},info:()=>{const d=nbLoad();return d?`archivo «${esc(d.file||'')}» · ${(d.courses||[]).length} curso(s)`:'';}}};
+const SV_MSG={};
+function svPaint(k){const P=document.getElementById('sub-'+k);if(!P)return;let bar=document.getElementById('svb-'+k);
+  if(!bar){bar=document.createElement('div');bar.id='svb-'+k;bar.className='svbar';const h=P.querySelector('h1');if(h)h.after(bar);else P.prepend(bar);}
+  const X=SV[k],j=X.local(),saved=localStorage.getItem('tae.svh.'+k),dirty=!!j&&svHash(j)!==saved,can=!!(window.FBX&&FBX.role==='teacher'&&FBX.setConfigDoc);
+  bar.style.cssText=`position:sticky;top:64px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:2px solid ${dirty?'#fb923c':'#86efac'};background:${dirty?'#fff7ed':'#f0fdf4'};border-radius:12px;padding:8px 12px;margin:6px 0 10px`;
+  bar.innerHTML=`<span style="flex:1;min-width:240px">${SV_MSG[k]||(!j?`ℹ️ No hay datos de ${X.lbl} cargados en este computador.`:dirty?`⚠️ <b>Hay datos de ${X.lbl} que todavía NO están guardados en la nube.</b> ${X.info()}`:`✅ <b>${X.lbl} guardado en la nube.</b> ${X.info()}`)}</span>${can?`<button type="button" class="btn" data-svsave="${k}"${j?'':' disabled'}>💾 Guardar ${X.lbl}</button>`:''}`;}
+async function svSave(k,btn){const X=SV[k],j=X.local();if(!j)return;if(btn)btn.disabled=true;SV_MSG[k]='☁️ Guardando y comprobando…';svPaint(k);
+  try{const ok=await X.save(j);if(!ok)throw new Error('lo que quedó en la nube no coincide con tus datos; vuelve a presionar Guardar');localStorage.setItem('tae.svh.'+k,svHash(j));
+    SV_MSG[k]=`✅ <b>${X.lbl} guardado en la nube y comprobado</b> (${new Date().toLocaleString('es-CL')}). ${X.info()} Las personas con acceso ya ven esta versión. Solo se actualizó ${X.lbl}.`;}
+  catch(e){SV_MSG[k]=`<span class="sc-bad">⚠️ No se pudo guardar ${X.lbl}: ${esc(e.message||String(e))}</span>`;}svPaint(k);setTimeout(()=>{delete SV_MSG[k];svPaint(k);},20000);}
+async function svCheckCloud(k){if(!(window.FBX&&FBX.role==='teacher'&&FBX.getConfigDoc))return;const X=SV[k],j=X.local();if(!j||localStorage.getItem('tae.svh.'+k))return;
+  try{const c=await X.cloud();if(c&&c.j===j){localStorage.setItem('tae.svh.'+k,svHash(j));svPaint(k);}}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-svsave]');if(b){svSave(b.dataset.svsave,b);return;}const t=e.target.closest('[data-sub]');if(t&&SV[t.dataset.sub])setTimeout(()=>{svPaint(t.dataset.sub);svCheckCloud(t.dataset.sub);},300);});
+setInterval(()=>{Object.keys(SV).forEach(k=>{const P=document.getElementById('sub-'+k);if(P&&!P.classList.contains('hidden')&&!SV_MSG[k])svPaint(k);});},4000);
 // ================= 📊 Accesos: IP y cuántas veces se entra a la página y a cada sección (solo lo ve el profesor) =================
 const AX_SEC={page:'🌐 Entradas a la página',practice:'🛠️ Práctica',juegos:'🎮 Juegos',ecep:'📝 ECEP',planilla:'📑 Planilla',ranking:'🏆 Promedios',notebook:'📒 Libro de notas',sala:'🏫 Inventario sala',cien:'🔬 Inventario ciencias'};
 const AX_UI={open:null,q:'',only:true};
