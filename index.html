@@ -923,7 +923,7 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
 </section>
 
 <section id="v-teacher" class="hidden">
-  <div class="subtabs"><button class="chip on" data-sub="res">📊 Results</button><button class="chip" data-sub="stu">👥 Estudiantes · Students</button><button class="chip" data-sub="test">🎯 Test setup</button><button class="chip" data-sub="sen">📝 Sentences</button><button class="chip" data-sub="bank">📚 Worksheets &amp; answer key</button><button class="chip" data-sub="tensepacks">📘 Tense guides · Guías</button><button class="chip" data-sub="study">📘 Study questionnaires · Cuestionarios</button><button class="chip" data-sub="assess">🧾 Tests &amp; reading</button><button class="chip" data-sub="scan">📷 Corregir hojas · Scan</button><button class="chip" data-sub="asg">📋 Asignaciones · Assignments</button><button class="chip" data-sub="ecep">📝 ECEP</button><button class="chip" data-sub="planilla">📑 Planilla</button><button class="chip" data-sub="ranking">🏆 Promedios</button><button class="chip" data-sub="notebook">📒 Libro de notas</button><button class="chip" data-sub="access">📊 Accesos</button><button class="chip" data-sub="cuentas">👤 Cuentas y accesos</button><button class="chip" data-sub="inventario">🗄️ Inventario</button><button class="chip" data-sub="cien" style="background:#7c3aed;color:#fff;border-color:#7c3aed">🔬 Inventario ciencias</button><button class="chip" data-sub="bak" style="background:#334155;color:#fff;border-color:#334155">🗂️ Copias y respaldos</button><button class="chip" data-sub="sala" style="background:#0f766e;color:#fff;border-color:#0f766e">🏫 Inventario sala de clases</button><button class="chip" data-sub="set">⚙ Settings</button><button class="chip" id="lockBtn" style="margin-left:auto">🔒 Lock</button></div>
+  <div class="subtabs"><button class="chip on" data-sub="res">📊 Results</button><button class="chip" data-sub="stu">👥 Estudiantes · Students</button><button class="chip" data-sub="test">🎯 Test setup</button><button class="chip" data-sub="sen">📝 Sentences</button><button class="chip" data-sub="bank">📚 Worksheets &amp; answer key</button><button class="chip" data-sub="tensepacks">📘 Tense guides · Guías</button><button class="chip" data-sub="study">📘 Study questionnaires · Cuestionarios</button><button class="chip" data-sub="assess">🧾 Tests &amp; reading</button><button class="chip" data-sub="scan">📷 Corregir hojas · Scan</button><button class="chip" data-sub="asg">📋 Asignaciones · Assignments</button><button class="chip" data-sub="ecep">📝 ECEP</button><button class="chip" data-sub="planilla">📑 Planilla</button><button class="chip" data-sub="ranking">🏆 Promedios</button><button class="chip" data-sub="notebook">📒 Libro de notas</button><button class="chip" data-sub="access">📊 Accesos</button><button class="chip" data-sub="cuentas">👤 Cuentas y accesos</button><button class="chip" data-sub="inventario">🗄️ Inventario</button><button class="chip" data-sub="informe" style="background:#b45309;color:#fff;border-color:#b45309">📊 Informe de resultados</button><button class="chip" data-sub="cien" style="background:#7c3aed;color:#fff;border-color:#7c3aed">🔬 Inventario ciencias</button><button class="chip" data-sub="bak" style="background:#334155;color:#fff;border-color:#334155">🗂️ Copias y respaldos</button><button class="chip" data-sub="sala" style="background:#0f766e;color:#fff;border-color:#0f766e">🏫 Inventario sala de clases</button><button class="chip" data-sub="set">⚙ Settings</button><button class="chip" id="lockBtn" style="margin-left:auto">🔒 Lock</button></div>
 
   <div id="sub-res" class="panel">
     <h1>Students' results</h1>
@@ -1086,10 +1086,18 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
     <div id="axBody"></div>
   </div>
   <div id="sub-cuentas" class="panel hidden">
-    <h1>👤 Cuentas y accesos <small class="muted" style="font-size:.5em">versión 5.104</small></h1>
+    <h1>👤 Cuentas y accesos <small class="muted" style="font-size:.5em">versión 5.105</small></h1>
     <p class="muted">Todas las cuentas de la nube (tu nómina, las que creaste y las que <b>se registraron solas</b>). Aquí puedes <b>crear usuarios y contraseñas</b>, <b>dar o quitar acceso</b> a la Planilla, Promedios y Libro de notas, <b>cambiar la clave</b>, <b>reemplazar</b> una cuenta cuya clave nadie recuerda, <b>bloquear</b> y <b>borrar</b> cuentas.</p>
     <div class="actions"><button type="button" class="btn" data-cu="refresh">🔄 Actualizar</button></div>
     <div id="cuBody"></div>
+  </div>
+  <div id="sub-informe" class="panel hidden">
+    <h1>📊 Informe de resultados (Kimche)</h1>
+    <p class="muted">Sube el Excel «Registro de Promedios y Situación Final» de Kimche. El informe muestra por curso los promovidos según promedio (7,0 a 5,0 · 4,9 a 4,0 · menos de 4,0) y la asistencia (bajo 85% · 85% o más), y por colegio la asignatura con más promedios insuficientes y la con más suficientes. Solo se guardan conteos, no nombres ni RUN.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label class="btn" style="cursor:pointer">📤 Subir Excel de Kimche<input type="file" id="infIn" accept=".xlsx,.xls" hidden></label></div>
+    <div class="note" id="infMsg"></div>
+    <details class="sc-box"><summary><b>👥 Quién más puede ver este informe</b> (solo lectura)</summary><div id="infAcc"></div></details>
+    <div id="infBody"></div>
   </div>
   <div id="sub-cien" class="panel hidden">
     <h1>🔬 Inventario Ciencias e Innovación Pedagógica</h1>
@@ -6744,9 +6752,9 @@ async function tryPinFB(){
 $('#pinBtn').onclick = tryPin;
 ['pin1','pin2'].forEach(id => $('#'+id).addEventListener('keydown', e => { if(e.key === 'Enter') tryPin(); }));
 $('#lockBtn').onclick = async () => { unlocked = false; if(window.FBX){ await FBX.signOut(); show('student-login'); } else { renderStart(); show('start'); } };
-function showSub(k){ ['res','stu','test','sen','bank','tensepacks','study','assess','scan','asg','ecep','planilla','ranking','notebook','access','cuentas','inventario','sala','cien','bak','set'].forEach(x => $('#sub-'+x).classList.toggle('hidden', x !== k));
+function showSub(k){ ['res','stu','test','sen','bank','tensepacks','study','assess','scan','asg','ecep','planilla','ranking','notebook','access','cuentas','inventario','sala','cien','bak','informe','set'].forEach(x => $('#sub-'+x).classList.toggle('hidden', x !== k));
   $$('.subtabs .chip[data-sub]').forEach(c => c.classList.toggle('on', c.dataset.sub === k));
-  if(k === 'res') renderResults(); if(k === 'test'){ renderTestSetup(); renderGSetup(); } if(k === 'sen') renderTable(); if(k === 'bank') renderSheet(); if(k === 'tensepacks'){} if(k === 'study') renderStudyQuestionnaire(); if(k === 'assess') initAssessmentBuilder(); if(k === 'set') renderSettings(); if(k === 'asg') renderAsgPanel(); if(k === 'scan') renderScan(); if(k === 'ecep') renderEcep(); if(k === 'planilla') renderPlanilla(); if(k === 'ranking') rkOpenSection(); if(k === 'notebook') nbOpenSection(); if(k === 'access') renderAccess(); if(k === 'inventario') invMount(); if(k === 'sala') renderSalaTeacher(); if(k === 'cien') renderCienTeacher(); if(k === 'bak') renderBak(); if(k === 'cuentas') renderCuentas(); if(k === 'stu') renderStu(); if(k === 'bank') stuMatRender('worksheet'); if(k === 'tensepacks') stuMatRender('guide'); if(k === 'study') stuMatRender('study'); if(k === 'bank' || k === 'assess') renderAsgBoxes(); }
+  if(k === 'res') renderResults(); if(k === 'test'){ renderTestSetup(); renderGSetup(); } if(k === 'sen') renderTable(); if(k === 'bank') renderSheet(); if(k === 'tensepacks'){} if(k === 'study') renderStudyQuestionnaire(); if(k === 'assess') initAssessmentBuilder(); if(k === 'set') renderSettings(); if(k === 'asg') renderAsgPanel(); if(k === 'scan') renderScan(); if(k === 'ecep') renderEcep(); if(k === 'planilla') renderPlanilla(); if(k === 'ranking') rkOpenSection(); if(k === 'notebook') nbOpenSection(); if(k === 'access') renderAccess(); if(k === 'inventario') invMount(); if(k === 'sala') renderSalaTeacher(); if(k === 'cien') renderCienTeacher(); if(k === 'informe'){ INF_UI.view=false; renderInforme(); } if(k === 'bak') renderBak(); if(k === 'cuentas') renderCuentas(); if(k === 'stu') renderStu(); if(k === 'bank') stuMatRender('worksheet'); if(k === 'tensepacks') stuMatRender('guide'); if(k === 'study') stuMatRender('study'); if(k === 'bank' || k === 'assess') renderAsgBoxes(); }
 $$('.subtabs .chip[data-sub]').forEach(c => c.onclick = () => showSub(c.dataset.sub));
 
 // ---------- results ----------
@@ -17626,7 +17634,7 @@ $('#asgFilter').onchange=renderAsgPanel;$('#asgRefresh').onclick=()=>{ASG_FETCH=
 // ---------- lado del estudiante ----------
 var ASG_READY,ASG_REFRESHED=0;
 function renderStudentAssign(){const box=$('#studentAssign');if(!ASG_READY)return;if(!box||!STUDENT_SESSION){if(box)box.innerHTML='';document.body.classList.remove('ecep-only');try{plStudentCard();}catch(e){}return;}try{plStudentCard();}catch(e){}
-  if(window.FBX&&FBX.refreshConfig&&(Date.now()-ASG_REFRESHED>20000||window.__asgWho!==asgStudentKey())){ASG_REFRESHED=Date.now();window.__asgWho=asgStudentKey();FBX.refreshConfig().then(c=>{if(!c)return;CFG.assign=Array.isArray(c.assign)?c.assign:[];['test','exig','min','planillaAccess','ecep','ecepPeople','rankAccess','bookAccess','staffUids','fullUids','salaAccess','salaLogo','salaJefes','salaRecibe','salaTpl','salaNames','cienAccess','cienTpl'].forEach(k=>{if(c[k]!==undefined)CFG[k]=c[k];});if(CURRENT_VIEW==='student')renderStudentAssign();}).catch(()=>{});}
+  if(window.FBX&&FBX.refreshConfig&&(Date.now()-ASG_REFRESHED>20000||window.__asgWho!==asgStudentKey())){ASG_REFRESHED=Date.now();window.__asgWho=asgStudentKey();FBX.refreshConfig().then(c=>{if(!c)return;CFG.assign=Array.isArray(c.assign)?c.assign:[];['test','exig','min','planillaAccess','ecep','ecepPeople','rankAccess','bookAccess','staffUids','fullUids','salaAccess','salaLogo','salaJefes','salaRecibe','salaTpl','salaNames','cienAccess','cienTpl','infAccess'].forEach(k=>{if(c[k]!==undefined)CFG[k]=c[k];});if(CURRENT_VIEW==='student')renderStudentAssign();}).catch(()=>{});}
   const ck=courseKey(STUDENT_SESSION.course),mine=ecepOnlyFilter(asgList().filter(a=>a.kind==='ecep'?!!(a.only&&a.only.length&&asgForMe(a)):(a.ck===ck||sameCourse(a.course,STUDENT_SESSION.course))&&asgForMe(a)).sort((a,b)=>b.created-a.created));
   if(!mine.length){box.innerHTML=window.__noAcc?'<div class="card" style="padding:16px"><h2>🔒 Tu cuenta todavía no tiene accesos</h2><p class="muted">Tu profesor debe darte acceso a la planilla, los promedios, el libro de notas o una prueba ECEP. Cuando lo haga, aparecerá aquí.</p></div>':'';asgPendingModal([]);return;}
   box.innerHTML=`<h2>📋 Evaluaciones asignadas · Assigned work</h2>`+mine.map(a=>{const x=asgSubmissions(a).get(asgStudentKey()),parts=a.kind==='ecep'?['ecep']:a.kind==='reading'?['reading']:(a.parts||[]);
@@ -19000,7 +19008,7 @@ function ecepInput(e){const t=e.target;if(t.id==='ecepQ'){ECEP_UI.q=t.value;ecep
 function isRestrictedUid(u,first,last){if(!u&&!first)return false;if(u&&(CFG.fullUids||[]).includes(u))return false;if(u&&(CFG.staffUids||[]).includes(u))return true;
   const nk=first?stuNK(first,last):'';return (CFG.ecepPeople||[]).some(p=>p&&((p.uid&&p.uid===u)||(nk&&stuNK(p.first,p.last)===nk)));}
 function isRestrictedMe(){const S=STUDENT_SESSION;if(!S)return false;return isRestrictedUid(S.uid||(window.FBX&&FBX.uid)||null,S.first,S.last);}
-function ecepOnlyFilter(L){const em=L.filter(a=>a.kind==='ecep');let pl=false;try{pl=plHasAccess()||accHas(CFG.rankAccess)||accHas(CFG.bookAccess)||accHas(CFG.salaAccess)||accHas(CFG.cienAccess);}catch(e){}const r=!!STUDENT_SESSION&&isRestrictedMe();document.body.classList.toggle('ecep-only',r);window.__noAcc=r&&!em.length&&!pl;return r?em:L;}
+function ecepOnlyFilter(L){const em=L.filter(a=>a.kind==='ecep');let pl=false;try{pl=plHasAccess()||accHas(CFG.rankAccess)||accHas(CFG.bookAccess)||accHas(CFG.salaAccess)||accHas(CFG.cienAccess)||accHas(CFG.infAccess);}catch(e){}const r=!!STUDENT_SESSION&&isRestrictedMe();document.body.classList.toggle('ecep-only',r);window.__noAcc=r&&!em.length&&!pl;return r?em:L;}
 {const _sh=show;show=function(v){if(!STUDENT_SESSION)document.body.classList.remove('ecep-only');else if(document.body.classList.contains('ecep-only')&&['start','pstart','gstart','game','play','end'].includes(v))v='student';return _sh(v);};}
 
 // ================= 📑 Planilla de notas y promoción (riesgo de repitencia) =================
@@ -19293,7 +19301,7 @@ function accBox(boxId,key,label){const box=document.getElementById(boxId);if(!bo
   const L=ecepRegistered().map(p=>Object.assign({},p,{pk:plPeopleKey(p)}));cur.forEach(p=>{const k=plPeopleKey(p);if(!L.some(x=>x.pk===k))L.push(Object.assign({},p,{pk:k}));});st.all=L;
   const q=st.q.trim().toLowerCase(),vis=L.filter(p=>!q||`${p.first} ${p.last} ${p.user||''} ${p.course||''}`.toLowerCase().includes(q));const fb=!!(window.FBX&&FBX.role==='teacher');
   box.innerHTML=`<summary><b>🔐 Acceso de otras personas</b> · ${cur.length?`${cur.length} persona(s) con acceso`:'nadie más tiene acceso'}</summary>
-   <p class="note">${key==='cienAccess'?'Marca a las personas registradas que podrán <b>llenar, guardar, imprimir y descargar</b> el inventario de ciencias: les aparecerá el botón «🔬 Abrir inventario de ciencias» al entrar con su usuario.':key==='salaAccess'?'Marca a las personas registradas (profesores jefes) que podrán <b>llenar, guardar, imprimir y descargar</b> el inventario de su sala: les aparecerá el botón «🏫 Abrir inventario sala de clases» al entrar con su usuario.':`Solo tú (modo profesor) puedes cargar o cambiar ${esc(label)}. Marca a las personas registradas que podrán <b>verlo</b> (solo lectura): les aparecerá el botón en su espacio al entrar con su usuario.`} Lo que ya tengan asignado (ECEP, planilla, etc.) se mantiene. ${fb?'':'<b>Archivo sin conexión:</b> ven los datos de este mismo computador.'}</p>
+   <p class="note">${key==='infAccess'?'Marca a las personas registradas que podrán <b>ver</b> este informe (solo lectura): les aparecerá el botón «📊 Ver informe» al entrar con su usuario.':key==='cienAccess'?'Marca a las personas registradas que podrán <b>llenar, guardar, imprimir y descargar</b> el inventario de ciencias: les aparecerá el botón «🔬 Abrir inventario de ciencias» al entrar con su usuario.':key==='salaAccess'?'Marca a las personas registradas (profesores jefes) que podrán <b>llenar, guardar, imprimir y descargar</b> el inventario de su sala: les aparecerá el botón «🏫 Abrir inventario sala de clases» al entrar con su usuario.':`Solo tú (modo profesor) puedes cargar o cambiar ${esc(label)}. Marca a las personas registradas que podrán <b>verlo</b> (solo lectura): les aparecerá el botón en su espacio al entrar con su usuario.`} Lo que ya tengan asignado (ECEP, planilla, etc.) se mantiene. ${fb?'':'<b>Archivo sin conexión:</b> ven los datos de este mismo computador.'}</p>
    ${cur.length?`<div class="ecep-card"><b>Con acceso ahora:</b> ${cur.map(p=>`<span class="pl-chip">${esc(p.last+', '+p.first)}${p.course?' · '+esc(p.course):''} <button type="button" class="btn ghost sm" data-acc="rm" data-key="${key}" data-k="${esc(plPeopleKey(p))}" title="Quitar acceso">✖</button></span>`).join(' ')}</div>`:''}
    <div style="margin-top:8px"><label class="lbl">Buscar persona registrada</label><input data-accq="${key}" placeholder="nombre, apellido o usuario" value="${esc(st.q)}" style="width:100%"></div>
    <div class="ecep-pick">${vis.length?vis.map(p=>`<label><input type="checkbox" data-acck="${key}" data-pk="${esc(p.pk)}"${st.pick.has(p.pk)?' checked':''}> <span><b>${esc(p.last)}, ${esc(p.first)}</b> <small class="muted">· ${esc(p.course||'sin curso')}${p.user?' · usuario '+esc(p.user):''}</small></span></label>`).join(''):'<p class="muted">No hay personas registradas con ese nombre.</p>'}</div>
@@ -19308,12 +19316,14 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset
 function accCardsHTML(){let h='';
   if(accHas(CFG.rankAccess))h+=`<div class="asg-card"><b>🏆 Promedios y mejores promedios</b><div class="note">Promedios de cada estudiante por semestre con 3 decimales y cuadro de honor. Solo lectura.</div><div class="actions"><button class="btn" type="button" data-opentool="rank">🏆 Abrir promedios</button></div></div>`;
   if(accHas(CFG.bookAccess))h+=`<div class="asg-card"><b>📒 Libro de notas</b><div class="note">Notas por asignatura de ambos semestres, promedios y cuadro de rendimiento. Solo lectura.</div><div class="actions"><button class="btn" type="button" data-opentool="book">📒 Abrir libro de notas</button></div></div>`;
+  if(accHas(CFG.infAccess))h+=`<div class="asg-card"><b>📊 Informe de resultados</b><div class="note">Resultados finales por curso (promedios y asistencia) y por asignatura.</div><div class="actions"><button class="btn" type="button" data-opentool="informe">📊 Ver informe</button></div></div>`;
   if(accHas(CFG.cienAccess))h+=`<div class="asg-card"><b>🔬 Inventario ciencias e innovación pedagógica</b><div class="note">Inventario de los artículos de ciencias de la Sala de Proyectos: llénalo, guárdalo e imprímelo en hoja carta.</div><div class="actions"><button class="btn" type="button" data-opentool="cien">🔬 Abrir inventario de ciencias</button></div></div>`;
   if(accHas(CFG.salaAccess))h+=`<div class="asg-card"><b>🏫 Inventario sala de clases</b><div class="note">Llena por clics el inventario de tu sala, guárdalo e imprímelo en hoja carta o descárgalo en Word.</div><div class="actions"><button class="btn" type="button" data-opentool="sala">🏫 Abrir inventario sala de clases</button></div></div>`;
   return h;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-opentool]');if(!b)return;const t=b.dataset.opentool,host=document.getElementById('plHostS');
   if(t==='rank'&&accHas(CFG.rankAccess)){show('planilla');rkOpenViewer(host);}
   if(t==='book'&&accHas(CFG.bookAccess)){show('planilla');nbOpenViewer(host);}
+  if(t==='informe'&&accHas(CFG.infAccess)){show('planilla');INF_UI.view=true;host.innerHTML='<div id="infViewBody"><p class="muted">Cargando informe…</p></div>';renderInforme();}
   if(t==='cien'&&accHas(CFG.cienAccess)){show('planilla');SALA.backFn=null;salaOpen(host,{type:'cien'});}
   if(t==='sala'&&accHas(CFG.salaAccess)){show('planilla');SALA.backFn=null;salaOpen(host,{});}});
 // ================= 📒 Libro de notas (notas N1…, X̄1, X̄2, X̄F por asignatura + cuadro de rendimiento) =================
@@ -19402,6 +19412,67 @@ const SV={
      const r=await FBX.getConfigDoc('nb_index');if(!r||r.json!==ix)return false;for(const c of d.courses){const x=await FBX.getConfigDoc('nb_c_'+c.key);if(!x||x.json!==JSON.stringify(c))return false;}return true;},
    cloud:async()=>{const r=await nbFromCloud();return r?{j:JSON.stringify(r),t:r.loaded}:null;},info:()=>{const d=nbLoad();return d?`archivo «${esc(d.file||'')}» · ${(d.courses||[]).length} curso(s)`:'';}}};
 const SV_MSG={};
+// ================= 📊 Informe de resultados (Kimche) · 5.105 =================
+// Solo guarda conteos por curso y por asignatura (no nombres ni RUN).
+const INF_KEY='tae.inf.v1',INF_UI={view:false,data:null};
+function infNum(v){if(v==null||v==='')return null;const n=parseFloat(String(v).replace('%','').replace(',','.').trim());return isNaN(n)?null:n;}
+function infSubName(n){const k=String(n||'').toLowerCase().replace(/\s+/g,' ').trim();if(/ingl[eé]s/.test(k))return 'Inglés';if(/^lenguaje y comunicaci|^lengua y literatura/.test(k))return 'Lenguaje (Lenguaje y Comunicación / Lengua y Literatura)';
+  return String(n).trim().toLowerCase().replace(/(^|\s|,)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/ (Y|De|En) /g,m=>m.toLowerCase());}
+function infParse(sheets,file){const courses=[],SUB={};const EXC=/orientaci|religi/i;
+  sheets.filter(s=>!/todos|promedios|riesgo/i.test(s.name)).forEach(sh=>{const R=sh.rows||[];let hi=-1;for(let i=0;i<Math.min(R.length,25);i++){if((R[i]||[]).some(v=>/^apellido paterno$/i.test(String(v||'').trim()))){hi=i;break;}}if(hi<0)return;
+    const H=(R[hi]||[]).map(v=>String(v??'').trim()),H2=(R[hi+1]||[]).map(v=>String(v??'').trim()),ix=re=>H.findIndex(h=>re.test(h));
+    const iAp=ix(/^apellido paterno$/i),iPG=ix(/^promedio general$/i),iA=ix(/^asistencia/i),iS=ix(/^situaci/i),iO=ix(/^observaciones$/i),iC=ix(/^curso$/i);if(iPG<0||iA<0)return;
+    const subs=[];for(let j=(iO>=0?iO:iS)+1;j<H.length;j++){if(!H[j])continue;let k=-1;for(let x=j;x<Math.min(j+4,H2.length);x++){if(/F/.test(H2[x])&&!/sin/i.test(H2[x])){k=x;break;}}if(k>=0&&!EXC.test(H[j]))subs.push([infSubName(H[j]),k]);}
+    const c={key:sh.name,label:'',N:0,b:[0,0,0],rep:0,ret:0,lo:0,hi:0,sd:0};
+    R.slice(hi+2).forEach(r=>{if(!r||!String(r[iAp]??'').trim())return;if(!c.label&&iC>=0)c.label=String(r[iC]||'').trim();const sit=String(r[iS]??'');
+      if(/retir/i.test(sit)){c.ret++;return;}c.N++;const pg=infNum(r[iPG]),a=infNum(r[iA]);
+      if(/reprob/i.test(sit))c.rep++;else if(pg!=null)c.b[pg>=5?0:pg>=4?1:2]++;
+      if(a==null)c.sd++;else if(a<85)c.lo++;else c.hi++;
+      subs.forEach(([nm,k])=>{const v=infNum(r[k]);if(v==null)return;const S=SUB[nm]=SUB[nm]||{name:nm,ins:0,suf:0};if(v<4)S.ins++;else S.suf++;});});
+    if(c.N||c.ret){if(!c.label)c.label=sh.name;courses.push(c);}});
+  courses.sort((a,b)=>a.key.localeCompare(b.key,'es',{numeric:true}));
+  return courses.length?{v:1,file,loaded:Date.now(),courses,subs:Object.values(SUB)}:null;}
+function infLoad(){try{return JSON.parse(localStorage.getItem(INF_KEY)||'null');}catch(e){return null;}}
+function infPct(n,t){return t?(n/t*100).toFixed(1).replace('.',','):'0,0';}
+async function infImport(file){const msg=document.getElementById('infMsg');msg.innerHTML='📊 Leyendo el Excel de Kimche…';let sheets;
+  try{sheets=await plXlsxSheets(file);}catch(e){msg.innerHTML='❌ No se pudo leer el archivo: '+esc(e.message||String(e));return;}
+  const d=infParse(sheets,file.name);if(!d){msg.innerHTML='❌ No encontré pestañas de cursos con «Apellido paterno», «Promedio General» y «Asistencia anual». ¿Es el «Registro de Promedios y Situación Final» de Kimche?';return;}
+  try{localStorage.setItem(INF_KEY,JSON.stringify(d));}catch(e){msg.innerHTML='❌ No se pudo guardar en este navegador.';return;}
+  msg.innerHTML=`✅ ${d.courses.length} curso(s) y ${d.courses.reduce((a,c)=>a+c.N,0)} estudiantes leídos de «${esc(file.name)}».<br>⚠️ <b>Todavía no está guardado en la nube.</b> Revisa el informe y presiona «💾 Guardar Informe».`;renderInforme();svPaint('informe');}
+async function infData(){if(!INF_UI.view){const d=infLoad();if(d)return d;}try{const c=await FBX.getConfigDoc('inf_data');if(c&&c.json){const d=JSON.parse(c.json);if(!INF_UI.view)try{localStorage.setItem(INF_KEY,c.json);}catch(e){}return d;}}catch(e){}return null;}
+function infHTML(d){const T={N:0,b:[0,0,0],rep:0,ret:0,lo:0,hi:0,sd:0};d.courses.forEach(c=>{T.N+=c.N;T.rep+=c.rep;T.ret+=c.ret;T.lo+=c.lo;T.hi+=c.hi;T.sd+=c.sd;c.b.forEach((x,i)=>T.b[i]+=x);});
+  const cell=(n,t)=>`<td><b>${n}</b></td><td>${infPct(n,t)}%</td>`;
+  const row=(lab,c,cls)=>`<tr${cls?` class="${cls}"`:''}><td class="inf-c">${esc(lab)}</td><td><b>${c.N}</b></td>${cell(c.b[0],c.N)}${cell(c.b[1],c.N)}${cell(c.b[2],c.N)}${cell(c.rep,c.N)}${cell(c.lo,c.N)}${cell(c.hi,c.N)}</tr>`;
+  const S=d.subs.map(s=>Object.assign({tot:s.ins+s.suf},s)).filter(s=>s.tot);const maxI=Math.max(...S.map(s=>s.ins)),maxS=Math.max(...S.map(s=>s.suf));
+  const topI=S.filter(s=>s.ins===maxI),topS=S.filter(s=>s.suf===maxS);const byI=S.slice().sort((a,b)=>b.ins-a.ins||b.ins/b.tot-a.ins/a.tot||a.name.localeCompare(b.name));
+  const nm=L=>L.map(s=>`<b>${esc(s.name)}</b>`).join(', ');
+  return `<div class="inf-doc"><div class="inf-hd"><h2>📊 Informe de resultados finales</h2><div class="muted">Liceo Thomas Alva Edison · Fuente: ${esc(d.file||'')} · cargado el ${new Date(d.loaded).toLocaleString('es-CL')}</div></div>
+  <h3>1. Resultados por curso</h3>
+  <div style="overflow:auto"><table class="inf-t"><thead><tr><th rowspan="2">Curso</th><th rowspan="2">Estudiantes</th><th colspan="6">Promovidos según promedio general</th><th colspan="2" rowspan="2">Reprobados</th><th colspan="4">Asistencia anual</th></tr>
+   <tr><th colspan="2">7,0 a 5,0</th><th colspan="2">4,9 a 4,0</th><th colspan="2">menos de 4,0</th><th colspan="2">bajo 85%</th><th colspan="2">85% o más</th></tr>
+   <tr class="inf-sub"><th></th><th></th><th>N°</th><th>%</th><th>N°</th><th>%</th><th>N°</th><th>%</th><th>N°</th><th>%</th><th>N°</th><th>%</th><th>N°</th><th>%</th></tr></thead>
+   <tbody>${d.courses.map(c=>row(c.label||c.key,c)).join('')}${row('Total colegio',T,'inf-tot')}</tbody></table></div>
+  <p class="note">El % es sobre los estudiantes del curso (sin retirados${T.ret?`: ${T.ret} retirado(s) no se cuentan`:''}). Las columnas de promedio + Reprobados suman el 100% del curso; las dos de asistencia también.${T.sd?` ${T.sd} estudiante(s) sin dato de asistencia.`:''}</p>
+  <h3>2. Asignaturas del colegio</h3>
+  <div class="inf-cards"><div class="inf-card inf-bad"><div class="inf-k">Asignatura con más promedios insuficientes (menos de 4,0)</div><div class="inf-v">${maxI?nm(topI):'Ninguna'}</div><div class="muted">${maxI?`${maxI} promedio(s) insuficiente(s) · ${topI.map(s=>infPct(s.ins,s.tot)+'% de sus '+s.tot+' estudiantes').join(' · ')}`:'No hay promedios finales bajo 4,0.'}</div></div>
+   <div class="inf-card inf-good"><div class="inf-k">Asignatura con más promedios suficientes (4,0 o más)</div><div class="inf-v">${nm(topS)}</div><div class="muted">${maxS} promedio(s) suficiente(s) · ${[...new Set(topS.map(s=>infPct(s.suf,s.tot)+'%'))].join(' · ')} de sus estudiantes${topS.length>1?' (empate)':''}</div></div></div>
+  <table class="inf-t inf-s"><thead><tr><th>Asignatura</th><th>Insuficientes (&lt;4,0)</th><th>%</th><th>Suficientes (≥4,0)</th><th>%</th><th>Total</th></tr></thead><tbody>${byI.map(s=>`<tr${s.ins===maxI&&maxI?' class="inf-hl"':''}><td class="inf-c">${esc(s.name)}</td><td><b>${s.ins}</b></td><td>${infPct(s.ins,s.tot)}%</td><td><b>${s.suf}</b></td><td>${infPct(s.suf,s.tot)}%</td><td>${s.tot}</td></tr>`).join('')}</tbody></table>
+  <p class="note">Se usa el promedio final (X̄F) de cada asignatura. Religión y Orientación no se cuentan porque se califican con conceptos y no inciden en la promoción. «Inglés» junta Inglés (1° a 4°) e Idioma Extranjero: Inglés (5° a 8°), y «Lenguaje» junta Lenguaje y Comunicación con Lengua y Literatura.</p></div>`;}
+const INF_CSS=`.inf-doc{font-family:Calibri,Arial,sans-serif;color:#111}.inf-t{border-collapse:collapse;width:100%;background:#fff;margin:6px 0}.inf-t th,.inf-t td{border:1px solid #94a3b8;padding:4px 6px;text-align:center;font-size:.9em}.inf-t th{background:#e2e8f0}.inf-sub th{background:#f1f5f9;font-size:.8em}
+.inf-c{text-align:left!important;white-space:nowrap}.inf-tot td{background:#fef9c3;font-weight:700}.inf-hl td{background:#fee2e2}.inf-cards{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}.inf-card{flex:1;min-width:260px;border-radius:12px;padding:12px 14px;border:2px solid}
+.inf-bad{border-color:#fca5a5;background:#fef2f2}.inf-good{border-color:#86efac;background:#f0fdf4}.inf-k{font-size:.85em;color:#475569}.inf-v{font-size:1.15em;margin:4px 0}.inf-s{max-width:760px}`;
+document.head.insertAdjacentHTML('beforeend',`<style>${INF_CSS}@media print{body.inf-printing *{visibility:hidden}body.inf-printing .inf-doc,body.inf-printing .inf-doc *{visibility:visible}body.inf-printing .inf-doc{position:absolute;left:0;top:0;width:100%}}</style>`);
+async function renderInforme(){const box=document.getElementById(INF_UI.view?'infViewBody':'infBody');if(!box)return;if(!INF_UI.view){try{accBox('infAcc','infAccess','📊 Informe de resultados');}catch(e){}}
+  const d=await infData();INF_UI.data=d;if(!d){box.innerHTML='<p class="muted">Sube el Excel «Registro de Promedios y Situación Final» de Kimche para ver el informe.</p>';return;}
+  box.innerHTML=`<div class="actions" style="margin:6px 0"><button type="button" class="btn ghost sm" data-inf="print">🖨 Imprimir / PDF (hoja carta)</button></div>${infHTML(d)}`;}
+function infPrint(){const d=INF_UI.data;if(!d)return;const w=window.open('','_blank');if(!w){alert('Permite las ventanas emergentes para imprimir.');return;}
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Informe de resultados ${new Date().getFullYear()}</title><style>@page{size:letter landscape;margin:12mm}body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.muted{color:#555;font-size:.85em}.note{font-size:.8em;color:#444}${INF_CSS}</style></head><body>${infHTML(d)}<script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-inf]');if(b&&b.dataset.inf==='print')infPrint();});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='infIn'&&e.target.files[0]){infImport(e.target.files[0]);e.target.value='';}});
+SV.informe={lbl:'Informe',ico:'📊',local:()=>{const d=infLoad();return d?JSON.stringify(d):null;},
+  save:async j=>{await FBX.setConfigDoc('inf_data',{json:j,updated:Date.now()});const d=await FBX.getConfigDoc('inf_data');return d&&d.json===j;},
+  cloud:async()=>{const d=await FBX.getConfigDoc('inf_data');return d&&d.json?{j:d.json,t:d.updated}:null;},info:()=>{const d=infLoad();return d?`archivo «${esc(d.file||'')}» · ${d.courses.length} curso(s)`:'';}};
+
 function svPaint(k){const P=document.getElementById('sub-'+k);if(!P)return;let bar=document.getElementById('svb-'+k);
   if(!bar){bar=document.createElement('div');bar.id='svb-'+k;bar.className='svbar';const h=P.querySelector('h1');if(h)h.after(bar);else P.prepend(bar);}
   const X=SV[k],j=X.local(),saved=localStorage.getItem('tae.svh.'+k),dirty=!!j&&svHash(j)!==saved,can=!!(window.FBX&&FBX.role==='teacher'&&FBX.setConfigDoc);
@@ -19490,8 +19561,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#studentPw
   catch(err){alert('⚠️ '+(err.message||err));}});
 // ================= 👤 Cuentas: crear, dar/quitar acceso, cambiar clave, bloquear y borrar (TODAS las cuentas de la nube) =================
 const CU_UI={q:'',course:'',data:null,msg:'',showDel:false};
-const CU_ACC=[['planillaAccess','📑 Planilla'],['rankAccess','🏆 Promedios'],['bookAccess','📒 Libro de notas'],['salaAccess','🏫 Inventario de sala'],['cienAccess','🔬 Inventario ciencias']];
-const CU_KEYS=['planillaAccess','rankAccess','bookAccess','salaAccess','cienAccess','ecepPeople','assign','disabledUids','deletedUids','staffUids','fullUids','createdUids'];
+const CU_ACC=[['planillaAccess','📑 Planilla'],['rankAccess','🏆 Promedios'],['bookAccess','📒 Libro de notas'],['salaAccess','🏫 Inventario de sala'],['cienAccess','🔬 Inventario ciencias'],['infAccess','📊 Informe de resultados']];
+const CU_KEYS=['planillaAccess','rankAccess','bookAccess','salaAccess','cienAccess','infAccess','ecepPeople','assign','disabledUids','deletedUids','staffUids','fullUids','createdUids'];
 function cuBase(){CU_UI.snap=JSON.stringify(CU_KEYS.map(k=>CFG[k]===undefined?null:CFG[k]));}
 function cuStage(){if(!CU_UI.snap)cuBase();CU_UI.dirty=(CU_UI.dirty||0)+1;CU_UI.savedMsg='';cuBar();}
 function cuBar(){const b=document.getElementById('cuSaveBar');if(!b)return;const d=CU_UI.dirty||0;b.style.background=d?'#fff7ed':'#f0fdf4';b.style.borderColor=d?'#fb923c':'#86efac';
@@ -19554,9 +19625,9 @@ function cuPaint(){const box=document.getElementById('cuBody');if(!box||!CU_UI.d
       <td style="white-space:nowrap">${dl?`<button type="button" class="btn ghost sm" data-cu="undel" data-uid="${esc(p.uid)}">↩ Recuperar</button>`:`<button type="button" class="btn ghost sm" data-cu="pw" data-uid="${esc(p.uid)}" title="Requiere la clave actual">🔁 Clave</button> <button type="button" class="btn ghost sm" data-cu="repl" data-uid="${esc(p.uid)}" title="Si nadie recuerda la clave">♻️ Reemplazar</button><br>${bl?`<button type="button" class="btn ghost sm" data-cu="unblock" data-uid="${esc(p.uid)}">✅ Desbloquear</button>`:`<button type="button" class="btn ghost sm" data-cu="block" data-uid="${esc(p.uid)}">⛔ Bloquear</button>`} <button type="button" class="btn ghost sm" data-cu="del" data-uid="${esc(p.uid)}" title="Borrar la cuenta">🗑 Borrar</button>`}</td></tr>`;}).join('')||'<tr><td colspan="8" class="muted">No hay cuentas con ese filtro.</td></tr>'}
     </tbody></table></div>`;if(!CU_UI.dirty)cuBase();cuBar();}
 function cuMsg(h){CU_UI.msg=h;const m=document.getElementById('cuMsg');if(m)m.innerHTML=h;}
-function cuMoveAccess(oldU,newU,newUser){['staffUids','fullUids'].forEach(k=>{if(Array.isArray(CFG[k])&&CFG[k].includes(oldU))CFG[k]=CFG[k].map(x=>x===oldU?newU:x);});['planillaAccess','rankAccess','bookAccess','salaAccess','cienAccess','ecepPeople'].forEach(k=>{(CFG[k]||[]).forEach(p=>{if(p&&p.uid===oldU){p.uid=newU;p.user=newUser;}});});
+function cuMoveAccess(oldU,newU,newUser){['staffUids','fullUids'].forEach(k=>{if(Array.isArray(CFG[k])&&CFG[k].includes(oldU))CFG[k]=CFG[k].map(x=>x===oldU?newU:x);});['planillaAccess','rankAccess','bookAccess','salaAccess','cienAccess','infAccess','ecepPeople'].forEach(k=>{(CFG[k]||[]).forEach(p=>{if(p&&p.uid===oldU){p.uid=newU;p.user=newUser;}});});
   (CFG.assign||[]).forEach(A=>{if(Array.isArray(A.only))A.only=A.only.map(x=>x===oldU?newU:x);(A.people||[]).forEach(p=>{if(p&&p.uid===oldU){p.uid=newU;p.user=newUser;}});});}
-function cuRemoveAccess(uid){['planillaAccess','rankAccess','bookAccess','salaAccess','cienAccess','ecepPeople'].forEach(k=>{if(Array.isArray(CFG[k]))CFG[k]=CFG[k].filter(p=>!(p&&p.uid===uid));});
+function cuRemoveAccess(uid){['planillaAccess','rankAccess','bookAccess','salaAccess','cienAccess','infAccess','ecepPeople'].forEach(k=>{if(Array.isArray(CFG[k]))CFG[k]=CFG[k].filter(p=>!(p&&p.uid===uid));});
   (CFG.assign||[]).forEach(A=>{if(Array.isArray(A.only))A.only=A.only.filter(x=>x!==uid);if(Array.isArray(A.people))A.people=A.people.filter(p=>!(p&&p.uid===uid));});}
 function cuSetAccess(key,p,on){const L=Array.isArray(CFG[key])?CFG[key]:[];const rest=L.filter(x=>!(x&&x.uid===p.uid));CFG[key]=on?rest.concat([{uid:p.uid,first:p.first||'',last:p.last||'',course:p.course||'',user:p.username||''}]):rest;}
 async function cuClick(e){const b=e.target.closest('[data-cu]');if(!b)return;const a=b.dataset.cu,uid=b.dataset.uid;
