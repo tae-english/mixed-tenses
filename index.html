@@ -1086,7 +1086,7 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
     <div id="axBody"></div>
   </div>
   <div id="sub-cuentas" class="panel hidden">
-    <h1>👤 Cuentas y accesos <small class="muted" style="font-size:.5em">versión 5.106</small></h1>
+    <h1>👤 Cuentas y accesos <small class="muted" style="font-size:.5em">versión 5.107</small></h1>
     <p class="muted">Todas las cuentas de la nube (tu nómina, las que creaste y las que <b>se registraron solas</b>). Aquí puedes <b>crear usuarios y contraseñas</b>, <b>dar o quitar acceso</b> a la Planilla, Promedios y Libro de notas, <b>cambiar la clave</b>, <b>reemplazar</b> una cuenta cuya clave nadie recuerda, <b>bloquear</b> y <b>borrar</b> cuentas.</p>
     <div class="actions"><button type="button" class="btn" data-cu="refresh">🔄 Actualizar</button></div>
     <div id="cuBody"></div>
@@ -18788,7 +18788,7 @@ async function ecepStartAssigned(a){axLog('ecep');const f=await ecepGet(a.ecep).
 // ---------- estudiantes registrados (para elegir a quién se asigna) ----------
 function ecepRegistered(){const m=[];const add=(uid,first,last,course,user)=>{first=String(first||'').trim();last=String(last||'').trim();if(!first&&!last)return;const dk=ckLoose(course)+'|'+stuNK(first,last);let x=m.find(y=>y.dk===dk||(uid&&y.uid===uid));
     if(x){if(uid&&!x.uid)x.uid=uid;if(user&&!x.user)x.user=user;return;}m.push({dk,uid:uid||null,first,last,course:String(course||'').trim(),user:user||''});};
-  (ASG_STUDENTS||[]).forEach(p=>add(p.uid,p.first,p.last,p.course,p.username));
+  const DEL=new Set(CFG.deletedUids||[]);(ASG_STUDENTS||[]).forEach(p=>{if(!DEL.has(p.uid))add(p.uid,p.first,p.last,p.course,p.username);});
   try{if(STU.ready)STU.list.filter(s=>s.estado==='activo').forEach(s=>add(s.uid,acTitle(s.nom),acTitle(s.ap),s.course,s.user));}catch(e){}
   try{loadRes().forEach(s=>{if(s.first)add(s.uid,s.first,s.last,s.course);});}catch(e){}
   (CFG.ecepPeople||[]).forEach(p=>add(null,p.first,p.last,p.course));
@@ -19296,7 +19296,9 @@ async function rkOpenViewer(host){axLog('ranking');host.innerHTML='<p class="mut
 const ACC_UI={};
 function accHas(list){const S=STUDENT_SESSION;if(!S||!Array.isArray(list))return false;const u=S.uid||(window.FBX&&FBX.uid)||null;
   return list.some(p=>p.uid?(u&&p.uid===u):stuNK(p.first,p.last)===stuNK(S.first,S.last)&&(!p.course||!S.course||sameCourse(p.course,S.course)));}
-function accBox(boxId,key,label){const box=document.getElementById(boxId);if(!box)return;const st=ACC_UI[key]=ACC_UI[key]||{pick:null,q:''};
+function accBox(boxId,key,label){const box=document.getElementById(boxId);if(!box)return;
+  // 5.107: trae TODAS las cuentas de la nube (también las creadas por ti, p. ej. curso TAE), no solo las que ya tienen resultados
+  if(window.FBX&&FBX.role==='teacher'&&FBX.listStudents&&!(ACC_UI.__w&&ACC_UI.__w[boxId])){ACC_UI.__w=ACC_UI.__w||{};ACC_UI.__w[boxId]=1;ASG_FETCH=0;asgLoadStudents(()=>{accBox(boxId,key,label);setTimeout(()=>{ACC_UI.__w[boxId]=0;},60000);});}const st=ACC_UI[key]=ACC_UI[key]||{pick:null,q:''};
   const cur=Array.isArray(CFG[key])?CFG[key]:[];if(!st.pick)st.pick=new Set(cur.map(plPeopleKey));
   const L=ecepRegistered().map(p=>Object.assign({},p,{pk:plPeopleKey(p)}));cur.forEach(p=>{const k=plPeopleKey(p);if(!L.some(x=>x.pk===k))L.push(Object.assign({},p,{pk:k}));});st.all=L;
   const q=st.q.trim().toLowerCase(),vis=L.filter(p=>!q||`${p.first} ${p.last} ${p.user||''} ${p.course||''}`.toLowerCase().includes(q));const fb=!!(window.FBX&&FBX.role==='teacher');
