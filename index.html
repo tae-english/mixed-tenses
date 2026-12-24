@@ -1086,7 +1086,7 @@ mark{background:#FFE58A;color:inherit;border-radius:5px;padding:0 3px;box-shadow
     <div id="axBody"></div>
   </div>
   <div id="sub-cuentas" class="panel hidden">
-    <h1>👤 Cuentas y accesos <small class="muted" style="font-size:.5em">versión 5.113</small></h1>
+    <h1>👤 Cuentas y accesos <small class="muted" style="font-size:.5em">versión 5.114</small></h1>
     <p class="muted">Todas las cuentas de la nube (tu nómina, las que creaste y las que <b>se registraron solas</b>). Aquí puedes <b>crear usuarios y contraseñas</b>, <b>dar o quitar acceso</b> a la Planilla, Promedios y Libro de notas, <b>cambiar la clave</b>, <b>reemplazar</b> una cuenta cuya clave nadie recuerda, <b>bloquear</b> y <b>borrar</b> cuentas.</p>
     <div class="actions"><button type="button" class="btn" data-cu="refresh">🔄 Actualizar</button></div>
     <div id="cuBody"></div>
@@ -19917,7 +19917,7 @@ function salaGuessCk(){const S=STUDENT_SESSION||{},me=salaMe();const e=(me.user|
 function salaPaint(){const h=SALA.host;if(!h)return;const st=SALA.st;const C=salaCur(),ro=!!st.readOnly;
   h.innerHTML=`<style>${SALA_CSS}${SALA_LIVE_CSS}</style><div class="sala-wrap"><div class="sala-bar${SALA.dirty?' dirty':''}" id="salaBar">
    <span class="sala-cur">${st.type==='cien'?'<b>🔬 Inventario Ciencias e Innovación Pedagógica · Sala de Proyectos</b>':C.map(c=>`<button type="button" data-sck="${c.k}" class="${c.k===st.ck?'on':''}" title="${esc(c.email)}">${esc(c.l)}</button>`).join('')}</span>
-   <span style="flex:1"></span>${ro?'':`${st.type==='cien'?`<label class="btn ghost sm" style="cursor:pointer" title="Carga los artículos desde un Excel">📥 Subir Excel<input type="file" id="cienXls" accept=".xlsx,.xls,.csv" hidden></label>`:''}<button type="button" class="btn ghost sm" data-sa="add">➕ Agregar ítem</button><button type="button" class="btn" data-sa="save">💾 Guardar inventario</button>`}
+   <span style="flex:1"></span>${ro?'':`${st.type==='cien'?`<label class="btn ghost sm" style="cursor:pointer" title="Carga los artículos desde un Excel">📥 Subir Excel o PDF<input type="file" id="cienXls" accept=".xlsx,.xls,.csv,.pdf,application/pdf" hidden></label>`:''}<button type="button" class="btn ghost sm" data-sa="add">➕ Agregar ítem</button><button type="button" class="btn" data-sa="save">💾 Guardar inventario</button>`}
    <button type="button" class="btn ghost sm" data-sa="print">🖨 Imprimir / PDF</button><button type="button" class="btn ghost sm" data-sa="word">⬇ Descargar Word</button>${SALA.teacher&&SALA.backFn?'<button type="button" class="btn ghost sm" data-sa="back">← Volver</button>':''}
    <div style="flex-basis:100%;font-size:13px" id="salaMsg">${SALA.dirty?'⚠️ <b>Hay cambios sin guardar.</b> Presiona «💾 Guardar inventario».':st.updated?`✅ Guardado el ${fdate(st.updated)}${st.owner&&st.owner.first?' por '+esc(st.owner.first+' '+st.owner.last):''}.`:'Marca con un clic el estado de cada objeto (1 Bueno · 2 Regular · 3 Malo · 4 No existe) y ajusta la cantidad con − y +. Para cambiar el nombre o la marca de un ítem, haz clic sobre él y escribe; agrega ítems con «➕ Agregar ítem» y quítalos con 🗑.'}${ro?' <b>(solo lectura)</b>':''}</div></div>
    <div class="sala-paper">${salaDocHTML(st,{live:!ro})}</div></div>`;}
@@ -20011,10 +20011,32 @@ function cienParseSheets(sheets){const K={d:/(articulo|descripcion|detalle|item|
   const {sh,hi,col}=best,items=[];(sh.rows||[]).slice(hi+1).forEach(r=>{const g=k=>col[k]!=null?String(r[col[k]]??'').trim():'';const d=g('d');if(!d||/^total/i.test(d)||cienNorm(d)===cienNorm(((sh.rows[hi]||[])[col.d])||'x'))return;
     const qm=g('q').replace(',','.').match(/\d+(\.\d+)?/);items.push({d,m:g('m'),q:qm?Math.round(parseFloat(qm[0])):0,e:cienEst(g('e')),o:g('o')});});
   return items.length?{items,sheet:sh.name,cols:Object.keys(col)}:null;}
+// 5.114: también desde PDF (con texto; un PDF escaneado como imagen no trae texto)
+async function cienPdfRows(file){const lib=await omrPdfLib(),doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;const lines=[];
+  for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent(),segs=[];
+    tc.items.forEach(it=>{const t=String(it.str||'');if(!t.trim())return;const tr=it.transform,h=Math.hypot(tr[2],tr[3])||10;segs.push({t,x:tr[4],r:tr[4]+(it.width||t.length*h*0.5),y:(p-1)*10000+vp.height-tr[5],h});});
+    segs.sort((a,b)=>a.y-b.y||a.x-b.x);segs.forEach(sg=>{let l=lines.find(z=>Math.abs(z.y-sg.y)<=Math.max(3,sg.h*0.45));if(!l){l={y:sg.y,h:sg.h,segs:[]};lines.push(l);}l.segs.push(sg);});}
+  lines.sort((a,b)=>a.y-b.y);lines.forEach(l=>{l.segs.sort((a,b)=>a.x-b.x);const c=[];l.segs.forEach(sg=>{const pr=c[c.length-1];if(pr&&sg.x-pr.r<Math.max(6,sg.h*0.9)){pr.t+=(sg.x-pr.r>1?' ':'')+sg.t;pr.r=sg.r;}else c.push({t:sg.t,x:sg.x,r:sg.r});});l.cells=c.map(z=>Object.assign(z,{t:z.t.replace(/\s+/g,' ').trim()}));});
+  if(!lines.length)return null;
+  const K=/(articulo|descripcion|detalle|item|nombre|material|producto|elemento|objeto|insumo|equipo|recurso)/,KH=/(cantidad|unidades|estado|condicion|marca|modelo|observ|^n°$|^n$|^no$|^#$)/;
+  const isHead=l=>l.cells.some(c=>K.test(cienNorm(c.t))||KH.test(cienNorm(c.t)));let hi=lines.findIndex(l=>l.cells.some(c=>K.test(cienNorm(c.t)))&&true);
+  if(hi<0)hi=lines.findIndex(l=>l.cells.filter(c=>KH.test(cienNorm(c.t))).length>=2);if(hi<0)return lines.map(l=>l.cells.map(c=>c.t));
+  let a=hi,b=hi;while(a>0&&lines[hi].y-lines[a-1].y<lines[hi].h*2.4&&!lines[a-1].cells.some(c=>/\d{2,}/.test(c.t))&&lines[a-1].cells.length<=lines[hi].cells.length+2)a--;
+  while(b<lines.length-1&&lines[b+1].y-lines[hi].y<lines[hi].h*2.4&&!lines[b+1].cells.some(c=>/^\d+$/.test(c.t)))b++;
+  const cols=[];lines.slice(a,b+1).forEach(l=>l.cells.forEach(c=>{let k=cols.find(z=>c.x<z.r+4&&c.r>z.x-4);if(k){k.t.push(c.t);k.x=Math.min(k.x,c.x);k.r=Math.max(k.r,c.r);}else cols.push({t:[c.t],x:c.x,r:c.r});}));
+  cols.sort((x,y)=>x.x-y.x);const H=cols.map(c=>c.t.join(' ')),N=cols.length,cen=cols.map(c=>(c.x+c.r)/2);
+  const bnd=cols.map((z,i)=>i?(cols[i-1].r+z.x)/2:-1e9),colOf=c=>{let k=0;for(let i=0;i<N;i++){if(c.x>=bnd[i]-2)k=i;}return k;};
+  const iN=H.findIndex(h=>/^(n°|n|no|nº|#|item)$/i.test(cienNorm(h))),iQ=H.findIndex(h=>/(cantidad|unidades|stock)/.test(cienNorm(h)));
+  const body=lines.slice(b+1).map(l=>({y:l.y,h:l.h,cells:l.cells.map(c=>({k:colOf(c),t:c.t}))})).filter(l=>!(l.cells.length>=N-1&&l.cells.every(c=>cienNorm(c.t)===cienNorm(H[c.k]))));
+  const anc=l=>l.cells.some(c=>(c.k===iN&&/^\d+$/.test(c.t))||(c.k===iQ&&/\d/.test(c.t)));const A=body.filter(anc);
+  const rows=[H],grp=A.length?A.map(x=>({y:x.y,ls:[x]})):body.map(x=>({y:x.y,ls:[x]}));
+  if(A.length)body.filter(l=>!anc(l)).forEach(l=>{let g=null,bd=1e9;grp.forEach(G=>{const dd=Math.abs(G.y-l.y);if(dd<bd){bd=dd;g=G;}});if(g&&bd<l.h*2.6)g.ls.push(l);else grp.push({y:l.y,ls:[l]});});
+  grp.sort((x,y)=>x.y-y.y).forEach(G=>{const row=H.map(()=>'');G.ls.sort((x,y)=>x.y-y.y).forEach(l=>l.cells.forEach(c=>{row[c.k]=(row[c.k]?row[c.k]+' ':'')+c.t;}));if(row.some(Boolean))rows.push(row);});
+  return rows;}
 async function cienImportXls(file){const st=SALA.st;if(!st||st.type!=='cien'||st.readOnly)return;const m=document.getElementById('salaMsg');if(m)m.innerHTML='📥 Leyendo el Excel…';let sheets;
-  try{sheets=/\.csv$/i.test(file.name)?[{name:'CSV',rows:(await file.text()).split(/\r?\n/).map(l=>l.split(/[;,\t]/))}]:await plXlsxSheets(file);}catch(e){alert('No se pudo leer el archivo: '+(e.message||e));return;}
-  const r=cienParseSheets(sheets);if(!r){alert('No encontré artículos en el Excel. La primera fila debe tener encabezados como «Artículo» o «Descripción», «Marca», «Cantidad», «Estado», «Observación».');salaPaint();return;}
-  const has=(st.items||[]).some(it=>String(it.d||'').trim());let mode='rep';if(has)mode=confirm(`El Excel trae ${r.items.length} artículo(s).\n\nAceptar = REEMPLAZAR los artículos actuales por los del Excel.\nCancelar = AGREGARLOS al final de la lista.`)?'rep':'add';
+  try{if(/\.pdf$/i.test(file.name)){const rows=await cienPdfRows(file);if(!rows){alert('Este PDF no tiene texto que se pueda leer (parece una imagen escaneada). Súbelo como Excel o escribe los artículos.');salaPaint();return;}sheets=[{name:'PDF',rows}];}else sheets=/\.csv$/i.test(file.name)?[{name:'CSV',rows:(await file.text()).split(/\r?\n/).map(l=>l.split(/[;,\t]/))}]:await plXlsxSheets(file);}catch(e){alert('No se pudo leer el archivo: '+(e.message||e));return;}
+  const r=cienParseSheets(sheets);if(!r){alert('No encontré artículos en el archivo. La tabla debe tener encabezados como «Artículo» o «Descripción», «Marca», «Cantidad», «Estado», «Observación».');salaPaint();return;}
+  const has=(st.items||[]).some(it=>String(it.d||'').trim());let mode='rep';if(has)mode=confirm(`El archivo trae ${r.items.length} artículo(s).\n\nAceptar = REEMPLAZAR los artículos actuales por los del archivo.\nCancelar = AGREGARLOS al final de la lista.`)?'rep':'add';
   st.items=mode==='rep'?r.items:(st.items||[]).filter(it=>String(it.d||'').trim()).concat(r.items);salaDirty();salaPaint();
   const sinE=r.items.filter(x=>!x.e).length,lab={d:'artículo',m:'marca/modelo',q:'cantidad',e:'estado',o:'observación'};
   const m2=document.getElementById('salaMsg');if(m2)m2.innerHTML=`✅ Se cargaron <b>${r.items.length}</b> artículo(s) desde «${esc(file.name)}» (hoja «${esc(r.sheet)}»; columnas leídas: ${r.cols.map(k=>lab[k]).join(', ')}).${sinE?` ${sinE} sin estado: elígelo en la lista.`:''} ⚠️ <b>Revisa y presiona «💾 Guardar inventario».</b>`;}
